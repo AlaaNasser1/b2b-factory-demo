@@ -1151,17 +1151,27 @@ function fillHome(d) {
   (d.cfg.sectors || []).forEach(s => { if (s.id === 's6' && s.tile == null) s.tile = 'meal'; });
   d.content.banners.forEach(b => { if (b.tile == null) { const s = BANNERS.find(x => x.id === b.id); b.tile = s ? s.tile : ''; } });
 }
+let fromOtherTab = false;
 function saveData() {
+  if (fromOtherTab) return;
   try { localStorage.setItem(DATA_KEY, JSON.stringify(D)); } catch (e) { /* private mode */ }
 }
 function resetAll() {
   try { Object.keys(localStorage).filter(k => k.indexOf('masnaak-') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
 }
-/* another tab (mobile app or admin panel) changed the data */
+/* another tab (mobile app or admin panel) changed the data: show it, but never write it back. Writing it back makes
+   two tabs answer each other forever when they differ (an older version still open, or both saving at the same moment) */
 let onDataFromOtherTab = null;
 window.addEventListener('storage', e => {
   if (e.key !== DATA_KEY) return;
-  try { const d = JSON.parse(e.newValue || 'null'); if (d && d.v === 3) { D = d; fillHome(D); syncConfig(); onDataFromOtherTab && onDataFromOtherTab(); } } catch (err) { /* ignore */ }
+  try { const d = JSON.parse(e.newValue || 'null'); if (d && d.v === 3) {
+    const before = JSON.stringify(D);
+    fillHome(d);
+    if (JSON.stringify(d) === before) return;
+    D = d; syncConfig();
+    fromOtherTab = true;
+    if (onDataFromOtherTab) onDataFromOtherTab();
+  } } catch (err) { /* ignore */ } finally { fromOtherTab = false; }
 });
 
 const clone = o => JSON.parse(JSON.stringify(o));
