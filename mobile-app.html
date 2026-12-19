@@ -1985,12 +1985,20 @@ function seedData() {
 ;
 /* ===== Shared helpers: data store, formatting, icons, images ===== */
 
-const DATA_KEY = 'masnaak-data-v5';
+/* tabs on the same key answer each other, so a release that changes what the data holds takes a new key:
+   tabs still open on the old release then can't touch the new one. The old data is moved over once */
+const DATA_KEY = 'masnaak-data-v6', OLD_KEY = 'masnaak-data-v5';
 let D = null;
 
 function loadData() {
   let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(DATA_KEY) || 'null'); } catch (e) { saved = null; }
+  try {
+    saved = JSON.parse(localStorage.getItem(DATA_KEY) || 'null');
+    if (!saved && (saved = JSON.parse(localStorage.getItem(OLD_KEY) || 'null'))) {
+      if (saved.content && saved.content.home) saved.content.home = saved.content.home.filter(x => x.k !== 'guide');
+      localStorage.removeItem(OLD_KEY);
+    }
+  } catch (e) { saved = null; }
   D = (saved && saved.v === 3) ? saved : seedData();
   fillHome(D);
   syncConfig();
@@ -2001,7 +2009,12 @@ function fillHome(d) {
   if (!d.cfg.secOrder) d.cfg.secOrder = HOME_ORDER.slice();
   const known = (d.content.home || []).filter(x => HOME_PARTS.some(p => p.k === x.k));
   if (typeof fillGuides === 'function') fillGuides(d);
-  d.content.home = known.concat(HOME_PARTS.filter(p => !known.some(x => x.k === p.k)).map(p => ({ k: p.k, on: true })));
+  /* a part added later goes after the one it follows by default, not to the bottom of the page */
+  HOME_PARTS.forEach((p, i) => {
+    if (known.some(x => x.k === p.k)) return;
+    known.splice(i ? known.findIndex(x => x.k === HOME_PARTS[i - 1].k) + 1 : 0, 0, { k: p.k, on: true });
+  });
+  d.content.home = known;
   (d.cfg.sectors || []).forEach(s => { if (s.id === 's6' && s.tile == null) s.tile = 'meal'; });
   d.content.banners.forEach(b => { if (b.tile == null) { const s = BANNERS.find(x => x.id === b.id); b.tile = s ? s.tile : ''; } });
 }
