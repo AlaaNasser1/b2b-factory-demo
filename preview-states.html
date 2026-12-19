@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>مصنعك · دليل المراجعة</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231747C9'/%3E%3Cpath d='M7 24V13l5.5 3.5V13l5.5 3.5V9l7 3.5V24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239E3B26'/%3E%3Cpath d='M7 24V13l5.5 3.5V13l5.5 3.5V9l7 3.5V24z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root { --bg: #F5F6F8; --surface: #fff; --ink: #0F172A; --ink2: #334155; --muted: #64748B; --line: #E2E8F0; --primary: #1747C9; --primary-50: #EEF3FF; --ok: #15803D; --warn: #A15C00; --bad: #C0321D; --gold: #A86B12; --font: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif; color-scheme: light; }
+:root { --bg: #F5F6F8; --surface: #fff; --ink: #0F172A; --ink2: #334155; --muted: #64748B; --line: #E2E8F0; --primary: #9E3B26; --primary-50: #F9EAE5; --ok: #15803D; --warn: #A15C00; --bad: #C0321D; --gold: #A86B12; --font: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif; color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font); font-size: 15px; line-height: 1.7; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p { margin: 0; }
@@ -62,7 +62,7 @@ h2 { font-size: 20px; margin-bottom: 14px; }
 .gh { font-size: 15px; margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; }
 .gh small { background: var(--line); color: var(--ink2); padding: 0 8px; border-radius: 999px; font-size: 12px; }
 .gh::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
-.tbd { --c: #1747C9; } .prop { --c: #15803D; } .open { --c: #A15C00; } .risk { --c: #C0321D; }
+.tbd { --c: #9E3B26; } .prop { --c: #15803D; } .open { --c: #A15C00; } .risk { --c: #C0321D; }
 .decs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .dec { background: var(--surface); border-radius: 14px; padding: 16px; border: 1px solid var(--line); border-top: 3px solid var(--c); display: flex; flex-direction: column; gap: 8px; }
 .dec-h { display: flex; gap: 10px; align-items: flex-start; }
@@ -151,7 +151,7 @@ const IMG = {
   s3c4t2: ['photo-1605718317361-f9326fd262ca', 'photo-1640090330138-4360e82a690c', 'photo-1580481072645-022f9a6dbf27', 'photo-1629134287416-1403dd88b791', 'photo-1771848194199-873beaa7c1dc'],
   s3c4t3: ['photo-1698932646779-916299619ad2', 'photo-1770468588099-66528e67b1b7', 'photo-1698934219783-3c002a192aab', 'photo-1774907323951-c055721aca18', 'photo-1542272606-fe889704e0f6'],
   s4c1t1: ['photo-1668069226492-508742b03147', 'photo-1641893843833-a006778dc00b', 'photo-1614252235316-8c857d38b5f4', 'photo-1603191659812-ee978eeeef76', 'photo-1625357165350-bdbcb6d7d524'],
-  s4c1t2: ['photo-1542291026-7eec264c27ff', 'photo-1761777939781-2fb1b636d5fc', 'photo-1606107557195-0e29a4b5b4aa', 'photo-1759306188476-99169b6259e3', 'photo-1595950653106-6c9ebd614d3a'],
+  s4c1t2: ['photo-1608379743498-ac08f6d022ba', 'photo-1586556694812-fdae68467216', 'photo-1636262900147-fb56689b61c5', 'photo-1627361673902-c80df14aecdd', 'photo-1601393708831-166d1c933387'],
   s4c1t3: ['photo-1585120824848-8a5cd41493d2', 'photo-1628375385879-1af64230c2e1', 'photo-1625318880248-a7cc6bcf0c0f', 'photo-1625318880107-49baad6765fd', 'photo-1559766084-38c917374a9a'],
   s4c1t4: ['photo-1520639888713-7851133b1ed0', 'photo-1613325267798-05214c4d65f1', 'photo-1509099074304-74309ab2af3d', 'photo-1556912743-2c65cced7221', 'photo-1606036525923-525fa3b35465'],
   s4c2t1: ['photo-1560769629-975ec94e6a86', 'photo-1622760806364-5ccac8096b59', 'photo-1689357642277-65228ee23680', 'photo-1739138053555-13321c306033', 'photo-1596565206601-eb1c83627d49'],
@@ -593,7 +593,7 @@ const UNIT_NAMES = { piece: 'بالقطعة', dozen: 'بالدستة', series: '
 
 const SECTORS = [
   {
-    id: 's1', name: 'الملابس والمنسوجات', short: 'ملابس', tint: '#EAF1FF', ink: '#1D4ED8', icon: 'shirt',
+    id: 's1', name: 'الملابس والمنسوجات', tile: 'jeans', short: 'ملابس', tint: '#EAF1FF', ink: '#1D4ED8', icon: 'shirt',
     img: 'photo-1489987707025-afc232f7ea0f',
     pool: ['photo-1581655353564-df123a1eb820', 'photo-1574180566232-aaad1b5b8450', 'photo-1489987707025-afc232f7ea0f', 'photo-1620799140188-3b2a02fd9a77', 'photo-1671438118097-479e63198629', 'photo-1601561446301-fecc99036f4b'],
     units: ['piece', 'dozen', 'series', 'set', 'meter', 'kilo', 'bolt', 'k1000', 'gross'],
@@ -621,7 +621,7 @@ const SECTORS = [
     }
   },
   {
-    id: 's2', name: 'البلاستيك والتغليف', short: 'بلاستيك', tint: '#E7F8EE', ink: '#15803D', icon: 'bottle',
+    id: 's2', name: 'البلاستيك والتغليف', tile: 'jar', short: 'بلاستيك', tint: '#E7F8EE', ink: '#15803D', icon: 'bottle',
     img: 'photo-1616118132534-381148898bb4',
     pool: ['photo-1616118132534-381148898bb4', 'photo-1783309529184-75986d6e472a', 'photo-1543352632-5a4b24e4d2a6', 'photo-1597348989645-46b190ce4918'],
     units: ['piece', 'k1000', 'kilo', 'ton', 'roll', 'carton'],
@@ -645,7 +645,7 @@ const SECTORS = [
     }
   },
   {
-    id: 's3', name: 'الورق والكرتون', short: 'كرتون', tint: '#FFF4DE', ink: '#B45309', icon: 'box',
+    id: 's3', name: 'الورق والكرتون', tile: 'box', short: 'كرتون', tint: '#FFF4DE', ink: '#B45309', icon: 'box',
     img: 'photo-1656543802898-41c8c46683a7',
     pool: ['photo-1656543802898-41c8c46683a7', 'photo-1577705998148-6da4f3963bc8', 'photo-1648544365094-3e3e35108a68', 'photo-1511558721361-3e5af54fd5a4'],
     units: ['piece', 'carton', 'box', 'k1000', 'roll', 'kilo'],
@@ -670,7 +670,7 @@ const SECTORS = [
     }
   },
   {
-    id: 's4', name: 'الأحذية والجلود', short: 'أحذية وجلود', tint: '#FDEDE4', ink: '#C2410C', icon: 'shoe',
+    id: 's4', name: 'الأحذية والجلود', tile: 'bag', short: 'أحذية وجلود', tint: '#FDEDE4', ink: '#C2410C', icon: 'shoe',
     img: 'photo-1501851602203-f40cf2f11ba9',
     pool: ['photo-1585120824848-8a5cd41493d2', 'photo-1657603719375-8ffdacaac790', 'photo-1664286074176-5206ee5dc878', 'photo-1562273138-f46be4ebdf33'],
     units: ['pair', 'series', 'dozen', 'piece'],
@@ -693,7 +693,7 @@ const SECTORS = [
     }
   },
   {
-    id: 's5', name: 'الأثاث والأخشاب', short: 'أثاث', tint: '#F1ECFF', ink: '#6D28D9', icon: 'chair',
+    id: 's5', name: 'الأثاث والأخشاب', tile: 'sofa', short: 'أثاث', tint: '#F1ECFF', ink: '#6D28D9', icon: 'chair',
     img: 'photo-1598300042247-d088f8ab3a91',
     pool: ['photo-1598300042247-d088f8ab3a91', 'photo-1616486029423-aaa4789e8c9a', 'photo-1506439773649-6e0eb8cfb237', 'photo-1774294067819-91abcd349372'],
     units: ['piece', 'set', 'sqm'],
@@ -995,11 +995,23 @@ const PLANS = [
   { id: 'max', name: 'الاحترافية', price: 1900, max: null, limit: 'منتجات بلا حدود', perks: ['أعلى ترتيب في البحث', 'بانر في الرئيسية مرة في الشهر', 'مدير حساب'] }
 ];
 
+/* the buyer home is built from these parts; the admin shows, hides and reorders them (D.content.home) */
+const HOME_PARTS = [
+  { k: 'sectors', n: 'الأقسام', fixed: true },
+  { k: 'quick', n: 'فلاتر سريعة' },
+  { k: 'tours', n: 'شوف المصنع من جوه' },
+  { k: 'feed', n: 'جديد من المصانع اللي بتتابعها' },
+  { k: 'products', n: 'أسعار الجملة' },
+  { k: 'banners', n: 'البانرات' },
+  { k: 'join', n: 'عندك مصنع أو ورشة؟' }
+];
+const HOME_ORDER = ['s1', 's5', 's3', 's2', 's4'];
+
 const BANNERS = [
-  { id: 'b1', t: 'موسم الشتا بدأ', s: 'هوديز وميلتون بسعر المصنع', cta: 'تسوّق الشتوي', img: 'photo-1555529771-835f59fc5efe', go: ['type', 's1c1t5'], on: true },
-  { id: 'b2', t: 'كراتين شحن لمتجرك', s: 'من 500 كرتونة وبطباعة اللوجو', cta: 'شوف الكراتين', img: 'photo-1553413077-190dd305871c', go: ['cat', 's3c1'], on: true },
-  { id: 'b3', t: 'مصانع موثّقة بالفيديو', s: 'شوف المصنع من جوه قبل ما تتفق', cta: 'تصفّح المصانع', img: 'photo-1607718330023-64d147bac374', go: ['factories'], on: true },
-  { id: 'b4', t: 'أثاث دمياط من المصنع', s: 'غرف نوم وتجهيز كافيهات', cta: 'شوف الأثاث', img: 'photo-1616486029423-aaa4789e8c9a', go: ['sector', 's5'], on: true }
+  { id: 'b2', t: 'كراتين شحن لمتجرك', s: 'من 500 كرتونة وبطباعة اللوجو', cta: 'شوف الكراتين', tile: 'shoebox', img: 'photo-1553413077-190dd305871c', go: ['cat', 's3c1'], on: true },
+  { id: 'b1', t: 'موسم الشتا بدأ', s: 'هوديز وميلتون بسعر المصنع', cta: 'تسوّق الشتوي', tile: '', img: 'photo-1555529771-835f59fc5efe', go: ['type', 's1c1t5'], on: true },
+  { id: 'b3', t: 'مصانع موثّقة بالفيديو', s: 'شوف المصنع من جوه قبل ما تتفق', cta: 'تصفّح المصانع', tile: '', img: 'photo-1607718330023-64d147bac374', go: ['factories'], on: true },
+  { id: 'b4', t: 'أثاث دمياط من المصنع', s: 'غرف نوم وتجهيز كافيهات', cta: 'شوف الأثاث', tile: 'sofa', img: 'photo-1616486029423-aaa4789e8c9a', go: ['sector', 's5'], on: true }
 ];
 
 const STAFF = [
@@ -1033,7 +1045,7 @@ function seedData() {
     v: 3,
     /* a sixth sector the admin is still preparing: a draft, invisible in the app until published */
     cfg: {
-      sectors: [{ id: 's6', name: 'الأغذية والمشروبات', short: 'أغذية', icon: 'food', tint: '#FDF2E3', ink: '#B45309', img: 'photo-1509440159596-0249088772ff', units: ['carton', 'kilo', 'piece', 'ton'],
+      sectors: [{ id: 's6', name: 'الأغذية والمشروبات', tile: 'meal', short: 'أغذية', icon: 'food', tint: '#FDF2E3', ink: '#B45309', img: 'photo-1509440159596-0249088772ff', units: ['carton', 'kilo', 'piece', 'ton'],
         fields: [
           { k: 'shelf', l: 'مدة الصلاحية', t: 'text', hint: 'مثلًا: 12 شهر', req: false, filter: false },
           { k: 'pack', l: 'التعبئة', t: 'select', o: ['كرتونة', 'عبوة بلاستيك', 'برطمان زجاج', 'أكياس', 'صفيح'], req: true, filter: true },
@@ -1124,7 +1136,17 @@ function loadData() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(DATA_KEY) || 'null'); } catch (e) { saved = null; }
   D = (saved && saved.v === 3) ? saved : seedData();
+  fillHome(D);
   syncConfig();
+}
+/* home page settings: defaults for data saved before they existed */
+function fillHome(d) {
+  d.cfg = d.cfg || {};
+  if (!d.cfg.secOrder) d.cfg.secOrder = HOME_ORDER.slice();
+  const known = (d.content.home || []).filter(x => HOME_PARTS.some(p => p.k === x.k));
+  d.content.home = known.concat(HOME_PARTS.filter(p => !known.some(x => x.k === p.k)).map(p => ({ k: p.k, on: true })));
+  (d.cfg.sectors || []).forEach(s => { if (s.id === 's6' && s.tile == null) s.tile = 'meal'; });
+  d.content.banners.forEach(b => { if (b.tile == null) { const s = BANNERS.find(x => x.id === b.id); b.tile = s ? s.tile : ''; } });
 }
 function saveData() {
   try { localStorage.setItem(DATA_KEY, JSON.stringify(D)); } catch (e) { /* private mode */ }
@@ -1136,7 +1158,7 @@ function resetAll() {
 let onDataFromOtherTab = null;
 window.addEventListener('storage', e => {
   if (e.key !== DATA_KEY) return;
-  try { const d = JSON.parse(e.newValue || 'null'); if (d && d.v === 3) { D = d; syncConfig(); onDataFromOtherTab && onDataFromOtherTab(); } } catch (err) { /* ignore */ }
+  try { const d = JSON.parse(e.newValue || 'null'); if (d && d.v === 3) { D = d; fillHome(D); syncConfig(); onDataFromOtherTab && onDataFromOtherTab(); } } catch (err) { /* ignore */ }
 });
 
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -1223,6 +1245,8 @@ function qtyText(u, n) {
 const priceLabel = u => (UNITS[u] || UNITS.piece).price;
 const perUnit = u => (UNITS[u] || UNITS.piece).f[0];
 function minPrice(p) { return p.t ? Math.min.apply(null, p.t.map(x => x[1])) : null; }
+/* the price shown on cards is the one a buyer gets at the minimum order */
+const startPrice = p => p.t ? p.t[0][1] : null;
 function tierFor(p, q) {
   if (!p.t) return null;
   let best = p.t[0];
@@ -1287,6 +1311,30 @@ function pic(id, opts) {
 function productPic(p, cls, w) {
   const ti = typeInfo(p.type);
   return pic(p.img && p.img[0], { sector: ti ? ti.s.id : 's1', cls: cls, w: w || 400, alt: p.name });
+}
+/* cut-out picture of a sector or a banner: a key from TILES or an image the admin uploaded */
+const tileSrc = t => !t ? '' : t.indexOf('data:') === 0 ? t : (typeof TILES !== 'undefined' && TILES[t] ? TILES[t].src : '');
+const tileImg = t => { const s = tileSrc(t); return s ? '<img class="cut" src="' + s + '" alt="">' : ''; };
+/* a banner that leads to a hidden or deleted part of the tree stays out of the app */
+function bannerLive(b) {
+  const g = b.go || ['products'];
+  if (g[0] === 'sector') return secIsLive(g[1]);
+  if (g[0] === 'cat') { const ci = catInfo(g[1]); return !!ci && secIsLive(ci.s.id); }
+  if (g[0] === 'type') { const ti = typeInfo(g[1]); return !!ti && secIsLive(ti.s.id); }
+  return true;
+}
+/* how wide each sector tile is on a 6-column grid: two big ones first, then three in a row with no gap left at the end */
+function tileSpans(n) {
+  if (n < 3) return Array(n).fill(n === 1 ? 6 : 3);
+  const out = [3, 3].concat(Array(n - 2).fill(2)), left = (n - 2) % 3;
+  if (left === 1 && n === 3) out[2] = 6;
+  else if (left === 1) for (let i = n - 4; i < n; i++) out[i] = 3;
+  else if (left === 2) { out[n - 1] = 3; out[n - 2] = 3; }
+  return out;
+}
+function sectorTile(s, span, attrs) {
+  return '<button type="button" class="ctile' + (span > 2 ? ' wide' : '') + '" style="grid-column:span ' + span + '"' + (attrs || '') + '><b>' + esc(s.short) + '</b>' +
+    (tileImg(s.tile) || '<span class="ct-ic" style="color:' + s.ink + '">' + ic(s.icon, 44) + '</span>') + '</button>';
 }
 function logoOf(f, size) {
   const s = SEC(f.sector) || SECTORS[0];
@@ -1542,8 +1590,8 @@ const KIND_LABEL = { tbd: 'قرار مفتوح في السكوب', open: 'نقط
 /* ===== Review guide: states + open decisions (separate from the app) ===== */
 
 const STATES = [
-  { t: 'مستخدم جديد', s: 'من أول شاشة: رقم الموبايل والكود ونوع الحساب.', q: 'reset=1', img: 'photo-1610891015188-5369212db097', tag: 'البداية' },
-  { t: 'زائر من غير تسجيل', s: 'بيتصفّح المنتجات والمصانع، ولما يدوس واتساب أو مفضلة بنطلب منه يسجّل.', q: 'demo=guest', img: 'photo-1581655353564-df123a1eb820', tag: 'زائر' },
+  { t: 'أول مرة يفتح التطبيق', s: 'بيدخل على الرئيسية على طول ويتصفّح براحته، ولما يدوس واتساب أو مفضلة بنطلب منه يسجّل.', q: 'reset=1', img: 'photo-1581655353564-df123a1eb820', tag: 'البداية' },
+  { t: 'التسجيل', s: 'شيت فوق الشاشة اللي كان فيها: الرقم والكود، وبيرجع يكمّل نفس اللي كان بيعمله.', q: 'demo=guest&s=product&x=p208&sheet=join&why=contact', img: 'photo-1610891015188-5369212db097', tag: 'زائر' },
   { t: 'مشتري', s: 'أحمد سامي، صاحب براند ملابس. الرئيسية والبحث والتواصل.', q: 'demo=buyer', img: 'photo-1555529771-835f59fc5efe', tag: 'مشتري' },
   { t: 'مصنع موثّق', s: 'مصنع النور للملابس: الداشبورد والمنتجات والعملاء.', q: 'demo=factory', img: 'photo-1589793463357-5fb813435467', tag: 'مصنع' },
   { t: 'مصنع تحت المراجعة', s: 'بعد ما يبعت بياناته ومستني رد الإدارة.', q: 'demo=pending', img: 'photo-1577894947058-cfdae4276bef', tag: 'حالة' },
@@ -1605,7 +1653,7 @@ function renderReview() {
     '<section class="reset"><div><b>عايز تبدأ من الأول؟</b><span>بيمسح أي حاجة جرّبتها ويرجّع بيانات العرض زي ما كانت.</span></div><a class="btn" href="mobile-app.html?reset=1" target="_blank" rel="noopener">' + ic('back', 16) + ' ابدأ من الأول</a></section>' +
     '</main><footer class="wrap">نسخة عرض للمراجعة. الصور من Unsplash والبيانات كلها تجريبية.</footer>';
 }
-function mark() { return '<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1747C9"/><path d="M7 24V13l5.5 3.5V13l5.5 3.5V9l7 3.5V24z" fill="#fff"/><rect x="20.4" y="19.5" width="2.6" height="2.2" rx=".6" fill="#FF8A3D"/></svg>'; }
+function mark() { return '<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#9E3B26"/><path d="M7 24V13l5.5 3.5V13l5.5 3.5V9l7 3.5V24z" fill="#fff"/><rect x="20.4" y="19.5" width="2.6" height="2.2" rx=".6" fill="#F0B429"/></svg>'; }
 
 renderReview();
 </script>
