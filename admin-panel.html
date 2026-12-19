@@ -227,6 +227,30 @@ img { display: block; }
 .sw { display: inline-flex; gap: 4px; }
 .sw i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
 
+/* official papers */
+.prow { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; padding: 18px 0; border-top: 1px solid var(--line2); }
+.ph + .prow { border-top: 0; padding-top: 0; }
+.pshot { position: relative; display: block; width: 100%; padding: 16px; border-radius: 10px; background: #E7EAEE; text-align: start; cursor: zoom-in; }
+.pz { position: absolute; bottom: 10px; left: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px; background: rgba(21, 23, 28, .82); color: #fff; font-size: 13px; }
+.paper { position: relative; display: block; padding: 18px 20px 22px; background: #FFFEFA; color: #23262D; box-shadow: 0 2px 8px rgba(15, 23, 42, .16); overflow: hidden; }
+.paper > b { display: block; text-align: center; font-size: 17px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 2px solid #23262D; }
+.pr { display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding: 5px 0; font-size: 14px; }
+.pr i { font-style: normal; color: #5E6470; }
+.pr > span { font-weight: 500; text-align: right; }
+.stamp { position: absolute; bottom: 14px; left: 84px; color: #2F4E9E; opacity: .2; transform: rotate(-14deg); }
+.paper.big { padding: 28px 34px 40px; border: 1px solid var(--line); box-shadow: none; }
+.paper.big > b { font-size: 22px; }
+.paper.big .pr { font-size: 17px; grid-template-columns: 150px 1fr; padding: 8px 0; }
+.paper.big .stamp { left: 34px; }
+.pside h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; margin: 0 0 10px; }
+.pcmp { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+.pside .kv > div { grid-template-columns: 80px 1fr; }
+.pwhy { display: flex; gap: 6px; align-items: center; margin-top: 10px; color: var(--bad); font-weight: 600; }
+.pacts { display: flex; gap: 8px; margin-top: 14px; }
+.phead .pa .muted { align-self: center; }
+.fopen { text-align: start; }
+.fopen:hover b { text-decoration: underline; }
+
 /* modal */
 .mscrim { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); z-index: 40; animation: fade .15s; }
 .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 64px); background: var(--surface); border-radius: 16px; z-index: 41; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(15, 23, 42, .25); animation: pop .18s ease-out; }
@@ -561,6 +585,7 @@ td.num, th.num { text-align: center; }
   .mprev { max-width: 340px; margin: 0 auto; }
 }
 @media (max-width: 1100px) {
+  .prow { grid-template-columns: 1fr; }
   .sb-info { grid-template-columns: 1fr; }
   .nstats { grid-template-columns: repeat(2, 1fr); }
   .queue, .kpis { grid-template-columns: repeat(2, 1fr); }
@@ -1315,7 +1340,8 @@ const COLOR_NAMES = { '#FFFFFF': 'أبيض', '#111827': 'أسود', '#1E3A8A': '
 
 const REJECT_REASONS = {
   factory: ['الفيديو مش من جوه المصنع', 'الفيديو مش واضح', 'صورة البطاقة مش واضحة', 'الموقع مش مطابق للعنوان', 'ده محل أو مخزن مش مصنع'],
-  product: ['الصور مش واضحة', 'صور من النت مش للمنتج نفسه', 'القسم غلط', 'السعر مش منطقي', 'المنتج مش من تصنيع المصنع']
+  product: ['الصور مش واضحة', 'صور من النت مش للمنتج نفسه', 'القسم غلط', 'السعر مش منطقي', 'المنتج مش من تصنيع المصنع'],
+  paper: ['الصورة مش واضحة', 'الورقة منتهية', 'الاسم مش اسم المصنع ولا صاحبه', 'النشاط تجارة مش تصنيع', 'العنوان مختلف']
 };
 
 const REPORT_REASONS = ['تاجر مش مصنع', 'بيانات أو صور مش حقيقية', 'السعر مختلف عن المكتوب', 'أسلوب تعامل مش كويس', 'حاجة تانية'];
@@ -1580,7 +1606,7 @@ function seedData() {
   const T = Date.now();
   const facs = seedFactories().concat(moreFactories(T));
   const f5 = facs.find(f => f.id === 'f2');
-  if (f5 && f5.status === 'verified') { f5.l2 = 'pending'; f5.l2files = ['سجل تجاري', 'بطاقة ضريبية']; f5.l2at = T - 5 * HOUR; }
+  if (f5 && f5.status === 'verified') { f5.l2 = 'pending'; f5.l2files = ['سجل تجاري', 'بطاقة ضريبية']; f5.l2at = T - 5 * HOUR; f5.paperEnd = { 'بطاقة ضريبية': T - 80 * DAY }; }
   /* factory identity: logo (some factories only, the rest show their initial), photo gallery, tour video */
   const LOGO_OF = { f1: 0, f2: 1, f3: 2, f5: 4, f6: 3, f8: 5 };
   const more = catalogProducts(T), products = seedProducts().concat(more);
@@ -2214,15 +2240,14 @@ PAGES.verify = x => {
       '</td><td><span class="link">راجع ' + ic('fwd', 16) + '</span></td></tr>').join('') + '</tbody></table>' : empty('check', 'مفيش مصانع مستنية', 'الطابور فاضي دلوقتي.');
   } else if (t === 'papers') {
     const list = qPapers();
-    body = list.length ? '<table class="tbl"><thead><tr><th>المصنع</th><th>الأوراق</th><th>اتبعتت</th><th></th></tr></thead><tbody>' + list.map(f =>
-      '<tr><td>' + facCell(f) + '</td><td>' + esc((f.l2files || []).join('، ')) + '</td><td class="nowrap">' + ago(f.l2at) + '</td><td class="acts"><button type="button" class="btn sm ghost" data-a="papersReject" data-x="' + f.id + '">رفض</button><button type="button" class="btn sm gold" data-a="papersOk" data-x="' + f.id + '">' + ic('crown', 16) + ' اعتماد الشارة الدهبي</button></td></tr>').join('') + '</tbody></table>' : empty('file', 'مفيش أوراق مستنية', '');
+    body = list.length ? '<table class="tbl click"><thead><tr><th>المصنع</th><th>الأوراق</th><th>اتبعتت</th><th></th></tr></thead><tbody>' + list.map(f =>
+      '<tr data-a="openVerify" data-x="' + f.id + '" tabindex="0"><td>' + facCell(f) + '</td><td>' + esc(paperList(f).join('، ')) + '</td><td class="nowrap">' + ago(f.l2at) + '</td><td><span class="link">راجع ' + ic('fwd', 16) + '</span></td></tr>').join('') + '</tbody></table>' : empty('file', 'مفيش أوراق مستنية', '');
   } else if (t === 'sectors') {
     const list = qSectors();
-    body = list.length ? '<table class="tbl"><thead><tr><th>المصنع</th><th>قطاعاته دلوقتي</th><th>عايز يضيف</th><th>ملاحظة المصنع</th><th>الفيديو</th><th>اتطلب</th><th></th></tr></thead><tbody>' + list.map(f => {
+    body = list.length ? '<table class="tbl click"><thead><tr><th>المصنع</th><th>قطاعاته دلوقتي</th><th>عايز يضيف</th><th>ملاحظة المصنع</th><th>اتطلب</th><th></th></tr></thead><tbody>' + list.map(f => {
       const r = f.sectorReq;
-      return '<tr><td>' + facCell(f) + '</td><td>' + facSectors(f).map(x => esc(SEC(x).short)).join('، ') + '</td><td><b>' + esc(SEC(r.s).name) + '</b></td><td class="note-c">' + esc(r.note || '—') + '</td>' +
-        '<td><button type="button" class="link" data-a="srVideo" data-x="' + f.id + '">' + ic('play', 14) + ' شغّل</button></td><td class="nowrap">' + ago(r.at) + '</td>' +
-        '<td class="acts"><button type="button" class="btn sm ghost" data-a="srReject" data-x="' + f.id + '">رفض</button><button type="button" class="btn sm primary" data-a="srOk" data-x="' + f.id + '">' + ic('check', 16) + ' وافق</button></td></tr>';
+      return '<tr data-a="srVideo" data-x="' + f.id + '" tabindex="0"><td>' + facCell(f) + '</td><td>' + facSectors(f).map(x => esc(SEC(x).short)).join('، ') + '</td><td><b>' + esc(SEC(r.s).name) + '</b></td><td class="note-c">' + esc(r.note || '—') + '</td>' +
+        '<td class="nowrap">' + ago(r.at) + '</td><td><span class="link">راجع ' + ic('fwd', 16) + '</span></td></tr>';
     }).join('') + '</tbody></table>' : empty('layers', 'مفيش طلبات قطاعات', 'لما مصنع موثّق يطلب يضيف قطاع إنتاج تاني هيظهر هنا.');
   } else {
     const list = D.factories.filter(f => f.status !== 'pending').sort((a, b) => b.since - a.since).slice(0, 12);
@@ -2268,11 +2293,13 @@ function verifyDetail(f) {
   const phone = (acc && acc.phone) || f.phone || '01xxxxxxxxx';
   const idShown = S.idOpen[f.id];
   const playing = S.playing === f.id;
-  const pending = f.status === 'pending';
+  const pending = f.status === 'pending', l2 = f.l2 === 'pending';
+  const pv = paperState(f);
   return back('طابور التوثيق', 'verify') +
-    head(esc(f.name), 'اتقدّم ' + ago(f.submitted || f.since) + ' · ' + esc(f.ownerName || ''), pending ? '<button type="button" class="btn outline danger" data-a="rejectF" data-x="' + f.id + '">' + ic('close', 18) + ' رفض</button><button type="button" class="btn primary" data-a="approveF" data-x="' + f.id + '" data-y="verified">' + ic('check', 18) + ' توثيق المصنع</button>' : statusPill(f)) +
+    head(esc(f.name), (l2 ? 'بعت الأوراق ' + ago(f.l2at) : 'اتقدّم ' + ago(f.submitted || f.since)) + (f.ownerName ? ' · ' + esc(f.ownerName) : ''), l2 ? paperActs(f, pv) : pending ? '<button type="button" class="btn outline danger" data-a="rejectF" data-x="' + f.id + '">' + ic('close', 18) + ' رفض</button><button type="button" class="btn primary" data-a="approveF" data-x="' + f.id + '">' + ic('check', 18) + (pv.done && pv.ok.length ? ' توثيق + مسجّل رسميًا' : ' توثيق المصنع') + '</button>' : statusPill(f)) +
     (f.idMatch ? '<div class="alert-red" role="alert">' + ic('alert', 24) + '<div><b>تنبيه: الرقم القومي ده متسجّل على حساب موقوف</b><p>الحساب: <b>' + esc(f.idMatch.name) + '</b> · اتوقف ' + esc(f.idMatch.when) + '</p><p>السبب: ' + esc(f.idMatch.why) + '</p><small>راجع كويس قبل ما تاخد القرار. السيستم مش بيرفض لوحده.</small></div></div>' : '') +
     (f.resubmit ? '<div class="alert-amber">' + ic('info', 20) + '<span>إعادة تقديم. سبب الرفض اللي فات: ' + esc(f.resubmit) + '</span></div>' : '') +
+    papersPanel(f, pv) +
     '<div class="vgrid">' +
     '<section class="panel"><div class="ph"><h2>' + ic('video', 20) + ' فيديو المصنع</h2><span class="muted">2:10 دقيقة · ' + ago(f.videoAt) + '</span></div><button type="button" class="video' + (playing ? ' playing' : '') + '" data-a="play" data-x="' + f.id + '" aria-label="شغّل الفيديو">' + pic(f.cover, { w: 900, sector: f.sector, cls: 'cover' }) +
     (playing ? '<span class="vprog"><i></i></span><span class="vtime">0:42 / 2:10</span>' : '<span class="play">' + ic('play', 30) + '</span>') + '</button>' +
@@ -2283,9 +2310,60 @@ function verifyDetail(f) {
     '<section class="panel"><div class="ph"><h2>' + ic('pin', 20) + ' الموقع</h2><span class="ok-t">' + esc(f.gpsNote || 'الموقع مطابق للعنوان') + '</span></div><div class="map">' + '<span class="mp">' + ic('pin', 34) + '</span><span class="ml">' + esc(f.addr) + '</span></div></section>' +
     '<section class="panel"><div class="ph"><h2>' + ic('factory', 20) + ' بيانات المصنع</h2></div><dl class="kv">' +
     kv('القطاع', SEC(f.sector).name) + kv('المحافظة', f.gov) + kv('المنطقة الصناعية', f.zone || '—') + kv('العنوان', f.addr) + kv('سنة التأسيس', f.founded) + kv('الطاقة الإنتاجية', f.capacity || '—') + kv('عدد العمال', f.workers || '—') + kv('موبايل صاحب المصنع', '<span dir="ltr">' + esc(phone) + '</span>', true) +
-    kv('أوراق رسمية', f.papers.length ? f.papers.join('، ') : 'مفيش') + '</dl>' +
-    (pending && f.papers.length ? '<button type="button" class="btn gold block" data-a="approveF" data-x="' + f.id + '" data-y="official">' + ic('crown', 18) + ' توثيق + مسجّل رسميًا</button>' : '') + '</section></div>';
+    (pv.list.length ? '' : kv('أوراق رسمية', 'مفيش')) + '</dl></section></div>';
 }
+
+/* official papers: each one is opened, compared with the factory's data and judged on its own */
+const paperList = f => (f.l2 === 'pending' ? f.l2files : f.papers) || [];
+const papersOpen = f => f.l2 === 'pending' || f.status === 'pending';
+function paperState(f) {
+  const list = paperList(f), rev = f.l2rev || {};
+  return { list: list, rev: rev, left: list.filter(n => !rev[n]).length, done: list.length > 0 && list.every(n => rev[n]), ok: list.filter(n => rev[n] && rev[n].ok), bad: list.filter(n => rev[n] && !rev[n].ok) };
+}
+function facOwner(f) { const acc = D.accounts.find(a => a.fid === f.id); return f.ownerName || (acc && acc.name) || ''; }
+function paperDoc(f, n, big) {
+  const no = (k, len) => seq(f.id + n + k, len, 0, 9).join('');
+  const place = f.addr + (f.addr.includes(f.gov) ? '' : '، ' + f.gov), work = 'تصنيع ' + SEC(f.sector).name;
+  const end = (f.paperEnd || {})[n] || Date.now() + (200 + seq(f.id + n, 1, 0, 500)[0]) * DAY;
+  const rows = {
+    'سجل تجاري': [['رقم القيد', no('a', 6), 1], ['الاسم التجاري', f.name], ['النشاط', work], ['العنوان', place], ['ساري لحد', dateText(end)]],
+    'بطاقة ضريبية': [['رقم التسجيل', no('a', 9).replace(/(...)(...)(...)/, '$1-$2-$3'), 1], ['اسم الممول', f.name], ['النشاط', work], ['العنوان', place], ['صالحة لحد', dateText(end)]],
+    'سجل صناعي': [['رقم السجل', no('a', 7), 1], ['اسم المنشأة', f.name], ['النشاط', work], ['الطاقة الإنتاجية', f.capacity || ''], ['العنوان', place], ['ساري لحد', dateText(end)]]
+  }[n] || [];
+  return '<span class="paper' + (big ? ' big' : '') + '"><b>' + esc(n) + '</b>' + rows.filter(r => r[1]).map(r => '<span class="pr"><i>' + r[0] + '</i><span' + (r[2] ? ' dir="ltr"' : '') + '>' + esc(r[1]) + '</span></span>').join('') + '<span class="stamp" aria-hidden="true">' + ic('verified', big ? 56 : 38) + '</span></span>';
+}
+function papersPanel(f, pv) {
+  if (!pv.list.length) return '';
+  const open = papersOpen(f), owner = facOwner(f);
+  return '<section class="panel"><div class="ph"><h2>' + ic('file', 20) + ' الأوراق الرسمية</h2>' + (open ? '<span class="muted">اتراجع ' + (pv.list.length - pv.left) + ' من ' + pv.list.length + '</span>' : '') + '</div>' +
+    pv.list.map(n => {
+      const r = pv.rev[n];
+      return '<article class="prow"><button type="button" class="pshot" data-a="paperBig" data-x="' + f.id + '" data-y="' + esc(n) + '" aria-label="كبّر ' + esc(n) + '">' + paperDoc(f, n) + '<span class="pz">' + ic('eye', 16) + ' كبّر</span></button>' +
+        '<div class="pside"><h3>' + esc(n) + (r ? r.ok ? pill('سليمة', 'ok') : pill('مرفوضة', 'bad') : '') + '</h3>' +
+        (open ? '<b class="pcmp">لازم تطابق</b><dl class="kv">' + kv('الاسم', f.name + (owner ? ' أو ' + owner : '')) + kv('النشاط', 'تصنيع، مش تجارة ولا استيراد') + kv('العنوان', f.addr + (f.addr.includes(f.gov) ? '' : '، ' + f.gov)) + kv('الصلاحية', 'سارية يوم ' + dateText(Date.now())) + '</dl>' +
+          (r && !r.ok ? '<p class="pwhy">' + ic('alert', 16) + ' ' + esc(r.why) + '</p>' : '') +
+          '<div class="pacts">' + (r ? '<button type="button" class="btn sm ghost" data-a="paperUndo" data-x="' + f.id + '" data-y="' + esc(n) + '">غيّر القرار</button>'
+            : '<button type="button" class="btn sm outline danger" data-a="paperBad" data-x="' + f.id + '" data-y="' + esc(n) + '">' + ic('close', 16) + ' فيها مشكلة</button><button type="button" class="btn sm primary" data-a="paperOk" data-x="' + f.id + '" data-y="' + esc(n) + '">' + ic('check', 16) + ' سليمة</button>') + '</div>' : '') +
+        '</div></article>';
+    }).join('') + '</section>';
+}
+function paperActs(f, pv) {
+  if (pv.done && !pv.ok.length) return '<button type="button" class="btn danger" data-a="papersReject" data-x="' + f.id + '">ابعت الرفض للمصنع</button>';
+  return (pv.done ? '' : '<span class="muted">' + (pv.left === 1 ? 'فاضل ورقة' : pv.left === 2 ? 'فاضل ورقتين' : 'فاضل ' + pv.left + ' ورقات') + '</span>') +
+    '<button type="button" class="btn gold" data-a="papersOk" data-x="' + f.id + '"' + (pv.done ? '' : ' disabled') + '>' + ic('crown', 18) + ' اعتماد الشارة الدهبي</button>';
+}
+A.paperBig = el => { S.modal = { t: 'paper', id: el.dataset.x, n: el.dataset.y }; };
+MODALS.paper = m => ({ title: m.n + ' · ' + F(m.id).name, wide: true, body: paperDoc(F(m.id), m.n, true) });
+function setPaper(id, n, v) { const f = F(id); f.l2rev = Object.assign({}, f.l2rev); if (v) f.l2rev[n] = v; else delete f.l2rev[n]; }
+A.paperOk = el => { setPaper(el.dataset.x, el.dataset.y, { ok: true }); };
+A.paperUndo = el => { setPaper(el.dataset.x, el.dataset.y, null); };
+A.paperBad = el => { S.modal = { t: 'reject', kind: 'paper', id: el.dataset.x, n: el.dataset.y, picks: [], note: '' }; };
+/* keep what was accepted on the factory, and tell the factory why each refused paper was refused */
+function closePapers(f, pv) {
+  f.papers = pv.ok; f.l2bad = {}; pv.bad.forEach(n => { f.l2bad[n] = pv.rev[n].why; });
+  f.l2 = null; delete f.l2files; delete f.l2rev;
+}
+const badText = pv => pv.bad.map(n => n + ': ' + pv.rev[n].why).join('. ');
 function kv(k, v, raw) { return '<div><dt>' + k + '</dt><dd>' + (raw ? v : esc(v)) + '</dd></div>'; }
 function idCard(f, phone) {
   return '<div class="idcard"><div class="idc-top"><span>جمهورية مصر العربية</span><span>بطاقة تحقيق الشخصية</span></div><div class="idc-body"><span class="idc-ph">' + ic('user', 40) + '</span><div><b>' + esc(f.ownerName || '') + '</b><span>' + esc(f.addr) + '</span><span dir="ltr" class="nid">2 90 05 12 01 •••• •</span></div></div></div><p class="muted sm">' + ic('log', 14) + ' اتسجّل في السجل: ' + ME.n + ' فتح البطاقة دلوقتي.</p>';
@@ -2294,28 +2372,44 @@ A.play = el => { S.playing = S.playing === el.dataset.x ? null : el.dataset.x; }
 A.showId = el => { const f = F(el.dataset.x); S.idOpen[f.id] = true; logAct(ME.n, 'فتح صورة بطاقة "' + f.name + '"'); };
 A.hideId = el => { S.idOpen[el.dataset.x] = false; };
 A.approveF = el => {
-  const f = F(el.dataset.x), lvl = el.dataset.y;
-  f.status = lvl; delete f.resubmit; f.since = f.since || Date.now();
-  notifyFactory(f.id, lvl === 'official' ? 'مبروك! مصنعك اتوثّق وخد الشارة الدهبي' : 'مبروك! مصنعك اتوثّق وبقى ظاهر للمشترين', ['verify']);
-  logAct(ME.n, 'وثّق "' + f.name + '"' + (lvl === 'official' ? ' كمسجّل رسميًا' : ''));
-  S.x = null; toast('المصنع اتوثّق');
+  const f = F(el.dataset.x), pv = paperState(f), gold = pv.done && pv.ok.length > 0;
+  f.status = gold ? 'official' : 'verified'; delete f.resubmit; f.since = f.since || Date.now();
+  if (pv.done) closePapers(f, pv);
+  else if (pv.list.length) { f.l2 = 'pending'; f.l2files = pv.list; f.l2at = f.submitted || Date.now(); f.papers = []; }
+  notifyFactory(f.id, (gold ? 'مبروك! مصنعك اتوثّق وخد الشارة الدهبي' : 'مبروك! مصنعك اتوثّق وبقى ظاهر للمشترين') + (pv.done && pv.bad.length ? '. ' + badText(pv) : ''), ['verify']);
+  logAct(ME.n, 'وثّق "' + f.name + '"' + (gold ? ' كمسجّل رسميًا' : ''));
+  S.x = null; toast(f.l2 === 'pending' ? 'المصنع اتوثّق، وأوراقه مستنية في أوراق رسمية' : 'المصنع اتوثّق');
 };
 A.rejectF = el => { S.modal = { t: 'reject', kind: 'factory', id: el.dataset.x, picks: [], note: '' }; };
-A.papersOk = el => { const f = F(el.dataset.x); f.status = 'official'; f.papers = (f.l2files || []).slice(); f.l2 = null; notifyFactory(f.id, 'مبروك! مصنعك بقى مسجّل رسميًا وخد الشارة الدهبي', ['verify']); logAct(ME.n, 'اعتمد أوراق "' + f.name + '"'); toast('الشارة الدهبي اتفعّلت'); };
-A.papersReject = el => { const f = F(el.dataset.x); f.l2 = null; notifyFactory(f.id, 'الأوراق الرسمية محتاجة تتبعت تاني بصورة أوضح', ['verify']); logAct(ME.n, 'رفض أوراق "' + f.name + '"'); toast('اترفضت'); };
+A.papersOk = el => {
+  const f = F(el.dataset.x), pv = paperState(f);
+  if (!pv.done || !pv.ok.length) return;
+  f.status = 'official';
+  notifyFactory(f.id, 'مبروك! مصنعك بقى مسجّل رسميًا وخد الشارة الدهبي' + (pv.bad.length ? '. ' + badText(pv) : ''), ['verify']);
+  logAct(ME.n, 'اعتمد ' + pv.ok.join(' و') + ' لـ "' + f.name + '"' + (pv.bad.length ? '، ورفض ' + pv.bad.join(' و') : ''));
+  closePapers(f, pv); S.x = null; toast('الشارة الدهبي اتفعّلت');
+};
+A.papersReject = el => {
+  const f = F(el.dataset.x), pv = paperState(f);
+  if (!pv.done || pv.ok.length) return;
+  notifyFactory(f.id, 'أوراقك محتاجة تتبعت تاني. ' + badText(pv), ['verify']);
+  logAct(ME.n, 'رفض أوراق "' + f.name + '": ' + badText(pv));
+  closePapers(f, pv); S.x = null; toast('الرفض اتبعت بالسبب');
+};
 
 MODALS.reject = m => {
   const reasons = REJECT_REASONS[m.kind];
   return {
-    title: m.kind === 'factory' ? 'رفض توثيق المصنع' : 'رفض المنتج',
+    title: m.kind === 'factory' ? 'رفض توثيق المصنع' : m.kind === 'paper' ? 'مشكلة في ' + m.n : 'رفض المنتج',
     body: '<p class="muted">السبب هيوصل لصاحب المصنع عشان يعدّل.</p><div class="checks-pick">' + reasons.map(r => '<label class="cbx"><input type="checkbox" data-c="pickReason" value="' + esc(r) + '"' + (m.picks.includes(r) ? ' checked' : '') + '><span>' + esc(r) + '</span></label>').join('') + '</div>' +
       '<label class="fld"><span>ملاحظة للمصنع (اختياري)</span><textarea id="rj-note" rows="3" data-b="modal.note">' + esc(m.note) + '</textarea></label>',
-    foot: '<button type="button" class="btn ghost" data-a="closeModal">إلغاء</button><button type="button" class="btn danger" data-a="confirmReject"' + (m.picks.length || m.note.trim() ? '' : ' disabled') + '>ابعت الرفض</button>'
+    foot: '<button type="button" class="btn ghost" data-a="closeModal">إلغاء</button><button type="button" class="btn danger" data-a="confirmReject"' + (m.picks.length || m.note.trim() ? '' : ' disabled') + '>' + (m.kind === 'paper' ? 'ارفض الورقة' : 'ابعت الرفض') + '</button>'
   };
 };
 A.pickReason = el => { const a = S.modal.picks, i = a.indexOf(el.value); if (el.checked && i < 0) a.push(el.value); if (!el.checked && i >= 0) a.splice(i, 1); };
 A.confirmReject = () => {
   const m = S.modal; const why = m.picks.join('، ') + (m.note.trim() ? (m.picks.length ? '. ' : '') + m.note.trim() : '');
+  if (m.kind === 'paper') { setPaper(m.id, m.n, { ok: false, why: why }); S.modal = null; return; }
   if (m.kind === 'factory') {
     const f = F(m.id); f.status = 'rejected'; f.rejectReason = why; f.rejectWhat = m.picks.some(r => r.includes('فيديو')) ? 'video' : null;
     notifyFactory(f.id, 'محتاجين تعديل بسيط في بيانات مصنعك', ['verify']); logAct(ME.n, 'رفض توثيق "' + f.name + '"'); S.x = null;
@@ -2938,10 +3032,10 @@ A.restoreU = el => { const a = ACC(el.dataset.x); a.st = 'active'; logAct(ME.n, 
 PAGES.plans = () => {
   const reqs = D.planReqs.slice().sort((a, b) => (a.status !== 'pending') - (b.status !== 'pending') || b.at - a.at);
   return head('الباقات والاشتراكات', '') +
-    '<section class="panel flush"><div class="ph pad"><h2>طلبات التفعيل</h2></div>' + (reqs.length ? '<table class="tbl"><thead><tr><th>المصنع</th><th>الباقة</th><th>المبلغ</th><th>الطريقة</th><th>رقم العملية</th><th>الإيصال</th><th>اتطلب</th><th></th></tr></thead><tbody>' + reqs.map(q => {
+    '<section class="panel flush"><div class="ph pad"><h2>طلبات التفعيل</h2></div>' + (reqs.length ? '<table class="tbl click"><thead><tr><th>المصنع</th><th>الباقة</th><th>المبلغ</th><th>الطريقة</th><th>رقم العملية</th><th>اتطلب</th><th></th></tr></thead><tbody>' + reqs.map(q => {
       const f = F(q.f), p = PLANS.find(x => x.id === q.plan);
-      return '<tr><td>' + facCell(f) + '</td><td>' + p.name + '</td><td class="nowrap">' + money(q.amount) + '</td><td>' + esc(q.method) + '</td><td dir="ltr" class="mono">' + esc(q.ref) + '</td><td><button type="button" class="link" data-a="receipt" data-x="' + q.id + '">' + ic('receipt', 16) + ' اعرض</button></td><td class="nowrap">' + ago(q.at) + '</td>' +
-        '<td class="acts">' + (q.status === 'pending' ? '<button type="button" class="btn sm ghost" data-a="planReject" data-x="' + q.id + '">رفض</button><button type="button" class="btn sm primary" data-a="planOk" data-x="' + q.id + '">فعّل الباقة</button>' : q.status === 'ok' ? pill('اتفعّلت', 'ok') : pill('اترفضت', 'bad')) + '</td></tr>';
+      return '<tr data-a="receipt" data-x="' + q.id + '" tabindex="0"><td>' + facCell(f) + '</td><td>' + p.name + '</td><td class="nowrap">' + money(q.amount) + '</td><td>' + esc(q.method) + '</td><td dir="ltr" class="mono">' + esc(q.ref) + '</td><td class="nowrap">' + ago(q.at) + '</td>' +
+        '<td>' + (q.status === 'pending' ? '<span class="link">راجع الإيصال ' + ic('fwd', 16) + '</span>' : q.status === 'ok' ? pill('اتفعّلت', 'ok') : pill('اترفضت', 'bad')) + '</td></tr>';
     }).join('') + '</tbody></table>' : empty('crown', 'مفيش طلبات', '')) + '</section>' +
     '<div class="grid2"><section class="panel"><div class="ph"><h2>الباقات</h2><button type="button" class="link" data-a="editPlans">' + ic('edit', 16) + ' تعديل</button></div><table class="tbl"><thead><tr><th>الباقة</th><th>السعر</th><th>المنتجات</th><th>مصانع عليها</th></tr></thead><tbody>' +
     PLANS.map(p => '<tr><td><b>' + p.name + '</b></td><td>' + money(p.price) + ' / شهر</td><td>' + p.limit + '</td><td>' + D.factories.filter(f => f.plan === p.id).length + '</td></tr>').join('') + '</tbody></table></section>' +
@@ -2991,11 +3085,11 @@ MODALS.receipt = m => {
   return {
     title: 'إيصال التحويل',
     body: '<div class="rcpt"><div class="rc-h">' + ic('check', 22) + '<b>تم التحويل بنجاح</b></div><dl class="kv">' + kv('المبلغ', money(q.amount)) + kv('من', f.name) + kv('إلى', q.method === 'إنستاباي' ? APP.pay.insta : q.method === 'محفظة' ? APP.pay.wallet : APP.pay.bankHolder) + kv('رقم العملية', '<span dir="ltr">' + esc(q.ref) + '</span>', true) + kv('التاريخ', dateText(q.at)) + '</dl></div>',
-    foot: '<button type="button" class="btn ghost" data-a="closeModal">قفل</button>' + (q.status === 'pending' ? '<button type="button" class="btn primary" data-a="planOk" data-x="' + q.id + '">فعّل الباقة</button>' : '')
+    foot: q.status === 'pending' ? '<button type="button" class="btn outline danger" data-a="planReject" data-x="' + q.id + '">رفض</button><button type="button" class="btn primary" data-a="planOk" data-x="' + q.id + '">فعّل الباقة</button>' : '<button type="button" class="btn ghost" data-a="closeModal">قفل</button>'
   };
 };
 A.planOk = el => { const q = D.planReqs.find(x => x.id === el.dataset.x), f = F(q.f); q.status = 'ok'; f.plan = q.plan; S.modal = null; notifyFactory(f.id, 'باقة ' + PLANS.find(p => p.id === q.plan).name + ' اتفعّلت. شكرًا!', ['plan']); logAct(ME.n, 'فعّل باقة "' + f.name + '"'); toast('الباقة اتفعّلت'); };
-A.planReject = el => { const q = D.planReqs.find(x => x.id === el.dataset.x), f = F(q.f); q.status = 'no'; notifyFactory(f.id, 'مقدرناش نتأكد من التحويل. كلّم الدعم', ['plan']); logAct(ME.n, 'رفض طلب باقة "' + f.name + '"'); toast('الطلب اترفض'); };
+A.planReject = el => { const q = D.planReqs.find(x => x.id === el.dataset.x), f = F(q.f); q.status = 'no'; S.modal = null; notifyFactory(f.id, 'مقدرناش نتأكد من التحويل. كلّم الدعم', ['plan']); logAct(ME.n, 'رفض طلب باقة "' + f.name + '"'); toast('الطلب اترفض'); };
 
 /* ---------- reviews & reports ---------- */
 PAGES.reviews = () => {
@@ -3008,7 +3102,7 @@ PAGES.reviews = () => {
       '<div class="acts"><button type="button" class="btn sm ghost" data-a="revNo" data-x="' + r.id + '">اخفي</button><button type="button" class="btn sm primary" data-a="revOk" data-x="' + r.id + '">انشر</button></div></article>').join('') + '</div>' : empty('check', 'مفيش تقييمات مستنية', '');
   } else {
     const list = D.reports.slice().sort((a, b) => (a.status !== 'open') - (b.status !== 'open') || b.at - a.at);
-    body = list.length ? '<table class="tbl"><thead><tr><th>المصنع</th><th>السبب</th><th>التفاصيل</th><th>من</th><th>إمتى</th><th></th></tr></thead><tbody>' + list.map(r => '<tr><td>' + facCell(F(r.f)) + '</td><td>' + pill(esc(r.why), 'bad') + '</td><td class="wrap">' + esc(r.text || '—') + '</td><td>' + esc(r.by) + '</td><td class="nowrap">' + ago(r.at) + '</td><td class="acts">' +
+    body = list.length ? '<table class="tbl"><thead><tr><th>المصنع</th><th>السبب</th><th>التفاصيل</th><th>من</th><th>إمتى</th><th></th></tr></thead><tbody>' + list.map(r => '<tr><td><button type="button" class="fopen" data-a="openFac" data-x="' + r.f + '">' + facCell(F(r.f)) + '</button></td><td>' + pill(esc(r.why), 'bad') + '</td><td class="wrap">' + esc(r.text || '—') + '</td><td>' + esc(r.by) + '</td><td class="nowrap">' + ago(r.at) + '</td><td class="acts">' +
       (r.status === 'open' ? '<button type="button" class="btn sm ghost" data-a="repClose" data-x="' + r.id + '">اقفل</button><button type="button" class="btn sm ghost" data-a="repWarn" data-x="' + r.id + '">إنذار</button><button type="button" class="btn sm ghost danger-t" data-a="suspendF" data-x="' + r.f + '">إيقاف المصنع</button>' : pill(r.status === 'warned' ? 'اتبعت إنذار' : 'اتقفل', 'mute')) + '</td></tr>').join('') + '</tbody></table>' : empty('flag', 'مفيش بلاغات', '');
   }
   return head('التقييمات والبلاغات', '') + tabs('reviews', [['reviews', 'تقييمات مستنية', qReviews().length], ['reports', 'البلاغات', qReports().length]]) + '<section class="panel flush' + (t === 'reviews' ? ' bare' : '') + '">' + body + '</section>';

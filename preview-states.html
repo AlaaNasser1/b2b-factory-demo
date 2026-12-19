@@ -760,7 +760,8 @@ const COLOR_NAMES = { '#FFFFFF': 'أبيض', '#111827': 'أسود', '#1E3A8A': '
 
 const REJECT_REASONS = {
   factory: ['الفيديو مش من جوه المصنع', 'الفيديو مش واضح', 'صورة البطاقة مش واضحة', 'الموقع مش مطابق للعنوان', 'ده محل أو مخزن مش مصنع'],
-  product: ['الصور مش واضحة', 'صور من النت مش للمنتج نفسه', 'القسم غلط', 'السعر مش منطقي', 'المنتج مش من تصنيع المصنع']
+  product: ['الصور مش واضحة', 'صور من النت مش للمنتج نفسه', 'القسم غلط', 'السعر مش منطقي', 'المنتج مش من تصنيع المصنع'],
+  paper: ['الصورة مش واضحة', 'الورقة منتهية', 'الاسم مش اسم المصنع ولا صاحبه', 'النشاط تجارة مش تصنيع', 'العنوان مختلف']
 };
 
 const REPORT_REASONS = ['تاجر مش مصنع', 'بيانات أو صور مش حقيقية', 'السعر مختلف عن المكتوب', 'أسلوب تعامل مش كويس', 'حاجة تانية'];
@@ -1025,7 +1026,7 @@ function seedData() {
   const T = Date.now();
   const facs = seedFactories().concat(moreFactories(T));
   const f5 = facs.find(f => f.id === 'f2');
-  if (f5 && f5.status === 'verified') { f5.l2 = 'pending'; f5.l2files = ['سجل تجاري', 'بطاقة ضريبية']; f5.l2at = T - 5 * HOUR; }
+  if (f5 && f5.status === 'verified') { f5.l2 = 'pending'; f5.l2files = ['سجل تجاري', 'بطاقة ضريبية']; f5.l2at = T - 5 * HOUR; f5.paperEnd = { 'بطاقة ضريبية': T - 80 * DAY }; }
   /* factory identity: logo (some factories only, the rest show their initial), photo gallery, tour video */
   const LOGO_OF = { f1: 0, f2: 1, f3: 2, f5: 4, f6: 3, f8: 5 };
   const more = catalogProducts(T), products = seedProducts().concat(more);

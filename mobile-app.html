@@ -622,6 +622,7 @@ h1, h2, h3, p { margin: 0; }
 .gold-card > b { display: flex; gap: 6px; align-items: center; color: #6F4A0E; }
 .up-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; border-bottom: 1px solid var(--line2); color: var(--primary); }
 .up-row span { flex: 1; color: var(--ink); font-weight: 500; text-align: start; }
+.up-row em { display: block; font-style: normal; font-weight: 400; font-size: 13px; color: var(--bad); }
 .up-row small { color: var(--muted); }
 .up-row.done { color: var(--ok); }
 .gold-card .btn { margin-top: 12px; }
@@ -1551,7 +1552,8 @@ const COLOR_NAMES = { '#FFFFFF': 'أبيض', '#111827': 'أسود', '#1E3A8A': '
 
 const REJECT_REASONS = {
   factory: ['الفيديو مش من جوه المصنع', 'الفيديو مش واضح', 'صورة البطاقة مش واضحة', 'الموقع مش مطابق للعنوان', 'ده محل أو مخزن مش مصنع'],
-  product: ['الصور مش واضحة', 'صور من النت مش للمنتج نفسه', 'القسم غلط', 'السعر مش منطقي', 'المنتج مش من تصنيع المصنع']
+  product: ['الصور مش واضحة', 'صور من النت مش للمنتج نفسه', 'القسم غلط', 'السعر مش منطقي', 'المنتج مش من تصنيع المصنع'],
+  paper: ['الصورة مش واضحة', 'الورقة منتهية', 'الاسم مش اسم المصنع ولا صاحبه', 'النشاط تجارة مش تصنيع', 'العنوان مختلف']
 };
 
 const REPORT_REASONS = ['تاجر مش مصنع', 'بيانات أو صور مش حقيقية', 'السعر مختلف عن المكتوب', 'أسلوب تعامل مش كويس', 'حاجة تانية'];
@@ -1816,7 +1818,7 @@ function seedData() {
   const T = Date.now();
   const facs = seedFactories().concat(moreFactories(T));
   const f5 = facs.find(f => f.id === 'f2');
-  if (f5 && f5.status === 'verified') { f5.l2 = 'pending'; f5.l2files = ['سجل تجاري', 'بطاقة ضريبية']; f5.l2at = T - 5 * HOUR; }
+  if (f5 && f5.status === 'verified') { f5.l2 = 'pending'; f5.l2files = ['سجل تجاري', 'بطاقة ضريبية']; f5.l2at = T - 5 * HOUR; f5.paperEnd = { 'بطاقة ضريبية': T - 80 * DAY }; }
   /* factory identity: logo (some factories only, the rest show their initial), photo gallery, tour video */
   const LOGO_OF = { f1: 0, f2: 1, f3: 2, f5: 4, f6: 3, f8: 5 };
   const more = catalogProducts(T), products = seedProducts().concat(more);
@@ -2557,7 +2559,7 @@ function wire() {
   onDataFromOtherTab = () => { checkSession(); navDir = 'none'; render(); };
 }
 
-/* ---------- links from the review page: ?demo=guest|buyer|factory|new|pending|rejected|suspended &platform=ios &s=screen&x=id ---------- */
+/* ---------- links from the review page: ?demo=guest|buyer|factory|new|pending|rejected|suspended|verified|papers &platform=ios &s=screen&x=id ---------- */
 function ensureDemoFactory(status) {
   const T = Date.now();
   let f = F('f11');
@@ -2568,8 +2570,9 @@ function ensureDemoFactory(status) {
     D.factories.push(f);
   }
   if (!ACC('u9')) D.accounts.push({ id: 'u9', phone: '01287654321', name: 'مصطفى حسن', business: f.name, btype: 'مصنع', gov: 'الجيزة', interests: ['s1'], follows: [], likes: [], contacted: {}, fid: 'f11', joined: T - 2 * HOUR, st: 'active' });
-  f.status = status;
-  delete f.rejectReason; delete f.suspendReason;
+  f.status = status === 'papers' ? 'verified' : status;
+  delete f.rejectReason; delete f.suspendReason; delete f.l2; delete f.l2files; delete f.l2rev; delete f.l2bad; f.papers = [];
+  if (status === 'papers') f.l2bad = { 'بطاقة ضريبية': 'الورقة منتهية' };
   if (status === 'rejected') { f.rejectReason = 'الفيديو مش واضح. محتاجين نشوف مكن الإنتاج والعمال وإنتوا شغالين.'; f.rejectWhat = 'video'; }
   if (status === 'suspended') f.suspendReason = 'وصلنا أكتر من بلاغ إن المنتجات مش من تصنيعكم.';
   if (status === 'pending') f.submitted = T - 2 * HOUR;
@@ -2588,7 +2591,7 @@ function applyLinkParams() {
     else if (demo === 'guest') S.session = { guest: true, mode: 'buyer' };
     else if (demo === 'factory') S.session = { uid: 'u2', mode: 'factory' };
     else if (demo === 'limit') { const f = F('f1'); if (!f.demoMax) f.planWas = f.plan; f.plan = 'basic'; f.demoMax = D.products.filter(p => p.f === 'f1').length; S.session = { uid: 'u2', mode: 'factory' }; S.nav.factory = [{ s: 'products' }]; }
-    else if (['pending', 'rejected', 'suspended'].includes(demo)) { ensureDemoFactory(demo); S.session = { uid: 'u9', mode: 'factory' }; }
+    else if (['pending', 'rejected', 'suspended', 'verified', 'papers'].includes(demo)) { ensureDemoFactory(demo); S.session = { uid: 'u9', mode: 'factory' }; }
   }
   /* sign-up: ?auth=phone|otp|name opens the sheet over the home page, ?auth=freg&x=1|2|3 the factory steps */
   const au = q.get('auth');
@@ -4002,11 +4005,12 @@ SCREENS.factory.verify = () => {
   else head = '<div class="badge-hero bad">' + ic('alert', 40) + '<b>محتاج تعديل</b><span>' + esc(f.rejectReason || '') + '</span><button type="button" class="btn primary sm" data-a="fixReg">عدّل وابعت تاني</button></div>';
   const l2 = S.l2 = S.l2 || { files: [] };
   let gold = '';
+  const bad = f.l2bad || {};
   if (f.status === 'verified') {
     gold = f.l2 === 'pending'
       ? '<div class="card gold-card"><b>' + ic('clock', 18) + ' أوراقك تحت المراجعة</b><p class="muted sm">هنبلغك أول ما نخلص.</p></div>'
       : '<div class="card gold-card"><b>' + ic('crown', 18) + ' خد الشارة الدهبي</b><p class="muted sm">ارفع ورقة رسمية واحدة على الأقل.</p>' +
-      ['سجل تجاري', 'سجل صناعي', 'بطاقة ضريبية'].map(n => '<button type="button" class="up-row' + (l2.files.includes(n) ? ' done' : '') + '" data-a="l2File" data-x="' + n + '">' + ic(l2.files.includes(n) ? 'check' : 'upload', 20) + '<span>' + n + '</span><small>' + (l2.files.includes(n) ? 'اترفع' : 'ارفع صورة') + '</small></button>').join('') +
+      ['سجل تجاري', 'سجل صناعي', 'بطاقة ضريبية'].map(n => '<button type="button" class="up-row' + (l2.files.includes(n) ? ' done' : '') + '" data-a="l2File" data-x="' + n + '">' + ic(l2.files.includes(n) ? 'check' : 'upload', 20) + '<span>' + n + (bad[n] && !l2.files.includes(n) ? '<em>' + esc(bad[n]) + '</em>' : '') + '</span><small>' + (l2.files.includes(n) ? 'اترفع' : bad[n] ? 'ارفعها تاني' : 'ارفع صورة') + '</small></button>').join('') +
       '<button type="button" class="btn primary block" data-a="l2Send"' + (l2.files.length ? '' : ' disabled') + '>ابعت الأوراق</button></div>';
   }
   return layout({
@@ -4019,7 +4023,7 @@ SCREENS.factory.verify = () => {
   });
 };
 A.l2File = el => { const a = S.l2.files, i = a.indexOf(el.dataset.x); if (i < 0) a.push(el.dataset.x); else a.splice(i, 1); };
-A.l2Send = () => { const f = myF(); f.l2 = 'pending'; f.l2files = S.l2.files.slice(); f.l2at = Date.now(); S.l2 = null; toast('الأوراق اتبعتت للمراجعة'); };
+A.l2Send = () => { const f = myF(); f.l2 = 'pending'; f.l2files = S.l2.files.slice(); f.l2at = Date.now(); delete f.l2bad; delete f.l2rev; S.l2 = null; toast('الأوراق اتبعتت للمراجعة'); };
 A.reVideo = () => { toast('الفيديو الجديد هيتراجع ويظهر على صفحتك'); };
 
 /* ---------- reviews & replies ---------- */
