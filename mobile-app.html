@@ -856,6 +856,65 @@ h1, h2, h3, .btn { font-weight: 600; }
 .type { min-height: 44px; font-size: 14px; background: #fff; }
 .chip { min-height: 40px; }
 
+/* ---------- how-to guide ---------- */
+.guide .content { background: var(--surface); }
+.gd-top { flex: none; display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 4px 16px; background: var(--surface); }
+.gd-bar { flex: 1; display: flex; gap: 5px; }
+.gd-bar i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+.gd-bar i.on { background: var(--ink); }
+.gd-top .link { color: var(--ink2); min-height: 44px; }
+.gd-s { padding: 8px 20px 24px; }
+.gd-s .ga { height: clamp(250px, 46vh, 380px); animation: gdin .25s ease-out; } .gd-s .ga-c { zoom: 1.2; }
+.gd-s h1 { font: 700 23px/1.5 var(--head); margin-top: 26px; }
+.gd-s p { margin-top: 8px; font-size: 16px; line-height: 1.8; color: var(--ink2); }
+.guide .cta { border-top: 0; }
+.guide .cta .grow { flex: 1; }
+@keyframes gdin { from { opacity: 0; transform: translateX(-16px); } }
+@media (prefers-reduced-motion: reduce) { .gd-s .ga { animation: none; } } @media (max-height: 700px) { .gd-s .ga-c { zoom: 1; } }
+.gd-card { margin: 18px 16px 0; display: flex; align-items: center; border-radius: 18px; background: var(--primary-50); padding-inline-end: 4px; }
+.gd-go { flex: 1; display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-width: 0; }
+.gd-go > span:last-child { display: flex; flex-direction: column; font-size: 13px; color: var(--ink2); }
+.gd-go b { font: 600 15px/1.6 var(--head); color: var(--ink); }
+.gd-ic { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; flex: none; }
+
+/* ===== how-to guide: the pictures (small pieces of the real app) shared by the app and the admin preview ===== */
+.ga { position: relative; display: grid; place-items: center; width: 100%; height: 300px; border-radius: 24px; background: #F9EAE5; overflow: hidden; color: #15171C; font-size: 13px; line-height: 1.5; text-align: start; }
+.ga > img { width: 100%; height: 100%; object-fit: cover; }
+.ga-c { width: 244px; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(60, 25, 15, .14); }
+.ga-p { padding: 12px 14px; }
+.ga .pic { display: grid; place-items: center; position: relative; overflow: hidden; background: #F3F4F5; color: #9AA0AA; border-radius: 0; }
+.ga .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ga-cover { display: block; height: 104px; position: relative; }
+.ga-cover .pic { width: 100%; height: 100%; }
+.ga b { font-weight: 600; font-size: 15px; }
+.ga-row { display: flex; align-items: center; gap: 8px; }
+.ga-row + .ga-row { margin-top: 8px; }
+.ga-mut { color: #62666F; }
+.ga-gold { color: #B7791F; display: inline-flex; }
+.ga-ok { color: #13803D; display: inline-flex; }
+.ga-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.ga-three .pic { height: 56px; border-radius: 10px; }
+.ga-dot { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #F9EAE5; color: #9E3B26; flex: none; }
+.ga-dot.ok { background: #E7F6EC; color: #13803D; }
+.ga-btn { display: flex; align-items: center; justify-content: center; gap: 6px; height: 38px; border-radius: 11px; background: #15171C; color: #fff; font-weight: 600; margin-top: 10px; }
+.ga-btn.wa { background: #12873E; }
+.ga-search { display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border: 1.5px solid #15171C; border-radius: 12px; color: #62666F; background: #fff; }
+.ga-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.ga-tiles > span { position: relative; height: 74px; border-radius: 12px; background: #F3F4F5; padding: 6px 10px; font-weight: 600; overflow: hidden; }
+.ga-tiles .cut { position: absolute; left: 6px; bottom: 4px; width: 68px; height: 44px; object-fit: contain; }
+.ga-tier { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; text-align: center; }
+.ga-tier > span { border: 1.5px solid #E6E7EA; border-radius: 10px; padding: 6px 2px; display: flex; flex-direction: column; }
+.ga-tier > .on { border-color: #15171C; background: #F3F4F5; }
+.ga-play { position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .94); display: grid; place-items: center; }
+.ga-video { position: relative; height: 236px; }
+.ga-video .ga-cover { height: 100%; }
+.ga-rec { position: absolute; top: 10px; right: 10px; display: flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 99px; background: rgba(21, 23, 28, .78); color: #fff; }
+.ga-rec i { width: 9px; height: 9px; border-radius: 50%; background: #F04438; }
+.ga-shut { position: absolute; bottom: 12px; left: 0; right: 0; margin: auto; width: 46px; height: 46px; border-radius: 50%; border: 4px solid #fff; padding: 4px; background: #F04438 content-box; }
+.ga-bub { background: #DDF6E3; border-radius: 14px 14px 4px 14px; padding: 10px 12px; margin-bottom: 8px; }
+.ga-bub.me { background: #F3F4F5; border-radius: 14px 14px 14px 4px; margin: 0 0 0 34px; }
+.ga-line { width: 2px; height: 12px; background: #E6E7EA; margin: 3px 15px; }
+
 </style>
 </head>
 <body>
@@ -1792,6 +1851,7 @@ const PLANS = [
 const HOME_PARTS = [
   { k: 'sectors', n: 'الأقسام', fixed: true },
   { k: 'quick', n: 'فلاتر سريعة' },
+  { k: 'guide', n: 'أول مرة على مصنعك؟' },
   { k: 'tours', n: 'شوف المصنع من جوه' },
   { k: 'feed', n: 'جديد من المصانع اللي بتتابعها' },
   { k: 'products', n: 'أسعار الجملة' },
@@ -1937,6 +1997,7 @@ function fillHome(d) {
   d.cfg = d.cfg || {};
   if (!d.cfg.secOrder) d.cfg.secOrder = HOME_ORDER.slice();
   const known = (d.content.home || []).filter(x => HOME_PARTS.some(p => p.k === x.k));
+  if (typeof fillGuides === 'function') fillGuides(d);
   d.content.home = known.concat(HOME_PARTS.filter(p => !known.some(x => x.k === p.k)).map(p => ({ k: p.k, on: true })));
   (d.cfg.sectors || []).forEach(s => { if (s.id === 's6' && s.tile == null) s.tile = 'meal'; });
   d.content.banners.forEach(b => { if (b.tile == null) { const s = BANNERS.find(x => x.id === b.id); b.tile = s ? s.tile : ''; } });
@@ -2311,6 +2372,46 @@ function getPath(obj, path) {
 }
 
 ;
+/* ===== how-to guide: default slides, pictures and helpers. The admin edits D.content.guides ===== */
+
+const GUIDE_NAMES = { factory: 'دليل المصنع', buyer: 'دليل المشتري' };
+const GUIDES = {
+  factory: { auto: true, slides: [
+    { id: 'g1', art: 'page', t: 'اعرض مصنعك للمشترين', d: 'محلات وبراندات وشركات بيدوّروا على مصنع يتعاملوا معاه على طول. صفحتك فيها منتجاتك وأسعارك وبيانات مصنعك.' },
+    { id: 'g2', art: 'steps', t: 'سجّل في 3 خطوات', d: 'بيانات المصنع، وبعدها التوثيق، وبعدها راجع وابعت. جهّز بطاقة صاحب المصنع، وسجّل وإنت جوه المصنع عشان الموقع.' },
+    { id: 'g3', art: 'video', t: 'صوّر المصنع من جوه', d: 'فيديو من دقيقة لـ 3 دقايق بموبايلك. ورّينا المكن والعمال وهما شغالين. ده اللي بيطمّن المشتري إنك بتصنّع فعلًا.' },
+    { id: 'g4', art: 'review', t: 'بنراجع ونرد عليك', d: 'غالبًا خلال 24 ساعة، وهيوصلك إشعار. لو فيه حاجة ناقصة هنقولك هي إيه بالظبط، وتعدّلها وتبعت تاني.' },
+    { id: 'g5', art: 'product', t: 'ضيف منتجاتك', d: 'صور واضحة، وسعر لكل كمية، وأقل طلب، ومدة التجهيز. أول منتجاتك بنراجعها قبل ما تظهر للمشترين.' },
+    { id: 'g6', art: 'chat', t: 'المشتري بيكلّمك على طول', d: 'واتساب أو مكالمة على رقمك، ورسالة الواتساب فيها المنتج والكمية. تتفقوا مع بعض، وتتابع اللي كلّموك من "العملاء".' }
+  ] },
+  buyer: { auto: false, slides: [
+    { id: 'g1', art: 'search', t: 'دوّر على اللي محتاجه', d: 'من الأقسام أو البحث. وصفّي النتايج بالمحافظة وأقل طلب والسعر.' },
+    { id: 'g2', art: 'price', t: 'السعر على قد الكمية', d: 'كل ما الكمية تزيد السعر بيقل. اختار كميتك في صفحة المنتج، وشوف أقل طلب ومدة التجهيز.' },
+    { id: 'g3', art: 'trust', t: 'اعرف مين قدامك', d: 'علامة "موثّق" معناها إننا راجعنا فيديو من جوه المصنع وبطاقة صاحبه وموقعه. الدهبي معناها إن معاه أوراق رسمية كمان.' },
+    { id: 'g4', art: 'chat', t: 'كلّم المصنع على طول', d: 'واتساب أو مكالمة، والرسالة بتتكتب لوحدها بالمنتج والكمية. التصفّح من غير حساب، وبنطلب رقمك بس لما تيجي تتواصل.' }
+  ] }
+};
+const GUIDE_PIC = { cover: 'photo-1589793463357-5fb813435467', inside: 'photo-1607718330023-64d147bac374', p: ['photo-1555529771-835f59fc5efe', 'photo-1577894947058-cfdae4276bef', 'photo-1607718330023-64d147bac374'] };
+const gaTiers = on => '<div class="ga-tier">' + [[240, 50], [215, 200], [190, 500]].map((x, i) => '<span' + (i === on ? ' class="on"' : '') + '><b>' + x[0] + '</b>من ' + x[1] + '</span>').join('') + '</div>';
+const GUIDE_ART = {
+  page: { n: 'صفحة المصنع', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.cover, { w: 500 }) + '</span><div class="ga-p"><div class="ga-row"><b>مصنع النور للملابس</b><span class="ga-gold">' + ic('verified', 18) + '</span></div><span class="ga-mut">ملابس · شبرا الخيمة</span><div class="ga-three">' + GUIDE_PIC.p.map(x => pic(x, { w: 200 })).join('') + '</div></div></div>' },
+  steps: { n: 'خطوات التسجيل', h: () => '<div class="ga-c"><div class="ga-p">' + [['list', 'بيانات المصنع'], ['video', 'الفيديو والبطاقة والموقع'], ['check', 'راجع وابعت']].map((x, i) => (i ? '<div class="ga-line"></div>' : '') + '<div class="ga-row"><span class="ga-dot">' + ic(x[0], 18) + '</span><b>' + x[1] + '</b></div>').join('') + '</div></div>' },
+  video: { n: 'تصوير الفيديو', h: () => '<div class="ga-c ga-video"><span class="ga-cover">' + pic(GUIDE_PIC.inside, { w: 500 }) + '</span><span class="ga-rec"><i></i><span dir="ltr">1:20</span></span><span class="ga-shut"></span></div>' },
+  review: { n: 'المراجعة والرد', h: () => '<div class="ga-c"><div class="ga-p"><div class="ga-row"><span class="ga-dot ok">' + ic('check', 18) + '</span><b>طلبك وصلنا</b></div><div class="ga-line"></div><div class="ga-row"><span class="ga-dot">' + ic('clock', 18) + '</span><span><b>بنراجع مصنعك</b><br><span class="ga-mut">غالبًا خلال 24 ساعة</span></span></div><div class="ga-line"></div><div class="ga-row"><span class="ga-dot ok">' + ic('bell', 18) + '</span><b>مصنعك اتوثّق</b><span class="ga-gold">' + ic('verified', 20) + '</span></div></div></div>' },
+  product: { n: 'إضافة منتج', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.p[0], { w: 500 }) + '</span><div class="ga-p"><b>هودي ميلتون</b>' + gaTiers(-1) + '<div class="ga-btn">انشر المنتج</div></div></div>' },
+  chat: { n: 'رسالة واتساب', h: () => '<div class="ga-c"><div class="ga-p"><div class="ga-bub">السلام عليكم، محتاج <b>500 قطعة</b> من <b>هودي ميلتون</b>. السعر والتسليم إيه؟</div><div class="ga-bub me">وعليكم السلام، أهلًا بيك</div><div class="ga-btn wa">' + ic('wa', 18) + ' واتساب</div></div></div>' },
+  search: { n: 'البحث والأقسام', h: () => '<div class="ga-c"><div class="ga-p"><div class="ga-search"><span>كرتون، تيشيرتات…</span>' + ic('search', 18) + '</div><div class="ga-tiles">' + [['jeans', 'ملابس'], ['sofa', 'أثاث'], ['box', 'كرتون'], ['jar', 'بلاستيك']].map(x => '<span>' + x[1] + tileImg(x[0]) + '</span>').join('') + '</div></div></div>' },
+  price: { n: 'السعر حسب الكمية', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.p[0], { w: 500 }) + '</span><div class="ga-p"><b>190 ج.م للقطعة</b>' + gaTiers(2) + '</div></div>' },
+  trust: { n: 'شارة التوثيق', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.inside, { w: 500 }) + '<span class="ga-play">' + ic('play', 22) + '</span></span><div class="ga-p">' + ['فيديو من جوه المصنع', 'بطاقة صاحب المصنع', 'الموقع على الخريطة'].map(x => '<div class="ga-row"><span class="ga-ok">' + ic('check', 18) + '</span><span>' + x + '</span></div>').join('') + '</div></div>' }
+};
+/* a slide's picture: one of the ready ones, or a photo the admin uploaded */
+const guideArt = s => '<div class="ga" aria-hidden="true">' + (s.img ? '<img src="' + s.img + '" alt="">' : GUIDE_ART[s.art] ? GUIDE_ART[s.art].h() : '') + '</div>';
+function fillGuides(d) {
+  const g = d.content.guides = d.content.guides || {};
+  Object.keys(GUIDES).forEach(k => { if (!g[k] || !g[k].slides || !g[k].slides.length) g[k] = JSON.parse(JSON.stringify(GUIDES[k])); });
+}
+
+;
 /* ===== Mobile app core: UI state, navigation, render, sheets, events ===== */
 
 const UI_KEY = 'masnaak-mobile-ui';
@@ -2638,7 +2739,11 @@ function applyLinkParams() {
 }
 
 function boot() {
-  loadData(); loadUI(); applyLinkParams();
+  loadData(); loadUI();
+  const linked = location.search.length > 1;
+  applyLinkParams();
+  /* the admin can make the buyer guide open by itself the first time */
+  if (!linked && isGuest() && cur().s === 'home' && guideDue('buyer')) openGuide('buyer');
   try { history.replaceState({ root: 1 }, ''); } catch (e) { /* ignore */ }
   wire(); render();
 }
@@ -2671,7 +2776,7 @@ function guestNeeds(el) {
   if (a === 'like') return 'fav';
   if (a === 'follow') return 'follow';
   if (a === 'reportGo') return 'report';
-  if (a === 'startFactoryReg') return 'factory';
+  if (a === 'startFactoryReg') return guideDue('factory') ? null : 'factory';
   if (a === 'go' && x === 'notifs') return 'notifs';
   if (a === 'go' && (x === 'review' || x === 'report')) return 'report';
   return null;
@@ -2848,7 +2953,7 @@ function fregScreen(x) {
       '<div class="tip">' + ic('crown', 20) + '<span>عندك سجل تجاري أو بطاقة ضريبية؟ ارفعهم بعد التوثيق وخد الشارة الدهبي.</span></div></div>';
     foot = '<button type="button" class="btn primary block lg" data-a="regSubmit">ابعت للمراجعة</button>';
   }
-  return layout({ top: topbar('سجّل مصنعك'), body: body, bottom: '<div class="cta">' + foot + '</div>' });
+  return layout({ top: topbar('سجّل مصنعك', { end: '<button type="button" class="icon-btn" data-a="guide" data-x="factory" aria-label="إزاي أسجّل؟">' + ic('help', 24) + '</button>' }), body: body, bottom: '<div class="cta">' + foot + '</div>' });
 }
 SCREENS.buyer.freg = fregScreen;
 SCREENS.factory.freg = fregScreen;
@@ -2915,12 +3020,51 @@ function pageScreen(x) {
   const titles = { terms: 'الشروط والأحكام', privacy: 'سياسة الخصوصية', about: 'عن مصنعك' };
   if (x === 'help') {
     return layout({ top: topbar('المساعدة'), body: '<div class="pad"><div class="help-hero">' + ic('help', 36) + '<h2>محتاج مساعدة؟</h2><p class="muted">فريقنا موجود من السبت للخميس، من 9 الصبح لـ 6 المسا.</p></div>' +
+      '<div class="group">' + row('play', 'إزاي تلاقي مصنع وتكلّمه', 'guide', 'buyer') + row('play', 'إزاي تعرض مصنعك', 'guide', 'factory') + '</div>' +
       '<div class="list">' + FAQ.map(([q, a]) => '<details class="faq"><summary>' + q + ic('down', 18) + '</summary><p>' + a + '</p></details>').join('') + '</div></div>',
       bottom: '<div class="cta"><button type="button" class="btn wa block lg" data-a="supportWa">' + ic('wa', 22) + ' كلّمنا على واتساب</button></div>' });
   }
   return layout({ top: topbar(titles[x] || ''), body: '<article class="pad prose"><p>' + esc(D.content.pages[x] || '') + '</p><p class="muted sm">آخر تحديث: ' + dateText(Date.now() - 20 * DAY) + '</p></article>' });
 }
 SCREENS.buyer.page = pageScreen; SCREENS.factory.page = pageScreen;
+
+/* ---------- how-to guide: picture + title + text, next / back / skip. Slides come from the admin (D.content.guides) ---------- */
+const guideOf = k => D.content.guides[k] || D.content.guides.buyer;
+const seenGuide = k => !!(S.seen && S.seen[k]);
+const guideDue = k => guideOf(k).auto && !seenGuide(k) && cur().s !== 'guide';
+function markGuide(k) { S.seen = Object.assign({}, S.seen); S.seen[k] = true; }
+/* from 'reg' the guide is on the way to the sign-up, so skipping or finishing goes on to it */
+function openGuide(k, from) {
+  [GUIDE_PIC.cover, GUIDE_PIC.inside, GUIDE_PIC.p[0]].forEach(x => { new Image().src = imgUrl(x, 500); });
+  markGuide(k); S.guide = { i: 0, from: from || '' }; go('guide', k); }
+/* opened again from inside the sign-up form, the guide only goes back to the form */
+const guideReg = k => k === 'factory' && !me().fid && !stack().some(x => x.s === 'freg');
+function guideScreen(k) {
+  const sl = guideOf(k).slides, st = S.guide = S.guide || { i: 0, from: '' }, i = st.i = Math.min(st.i, sl.length - 1), s = sl[i], last = i === sl.length - 1;
+  return layout({
+    cls: 'guide',
+    top: '<header class="gd-top"><div class="gd-bar" role="progressbar" aria-label="صفحة ' + (i + 1) + ' من ' + sl.length + '" aria-valuemin="1" aria-valuemax="' + sl.length + '" aria-valuenow="' + (i + 1) + '">' + sl.map((x, j) => '<i class="' + (j <= i ? 'on' : '') + '"></i>').join('') + '</div><button type="button" class="link" data-a="guideSkip">' + (st.from === 'reg' ? 'تخطّي' : 'إغلاق') + '</button></header>',
+    body: '<div class="gd-s" aria-live="polite">' + guideArt(s) + '<h1>' + esc(s.t) + '</h1><p>' + esc(s.d) + '</p></div>',
+    bottom: '<div class="cta">' + (i ? '<button type="button" class="btn ghost lg" data-a="guideMove" data-x="-1">السابق</button>' : '') +
+      (last ? '<button type="button" class="btn primary lg grow" data-a="guideEnd">' + (guideReg(k) ? 'سجّل مصنعك' : 'تمام') + '</button>' : '<button type="button" class="btn primary lg grow" data-a="guideMove" data-x="1">التالي</button>') + '</div>'
+  });
+}
+SCREENS.buyer.guide = guideScreen; SCREENS.factory.guide = guideScreen;
+A.guide = el => { openGuide(el.dataset.x); };
+A.guideHide = () => { markGuide('buyer'); toast('هتلاقيه في حسابي: إزاي تستخدم مصنعك'); };
+A.guideMove = el => { S.guide.i = Math.max(0, Math.min(guideOf(cur().x).slides.length - 1, S.guide.i + Number(el.dataset.x))); const c = contentEl(); if (c) c.scrollTop = 0; };
+function guideToReg() { if (isGuest()) openJoin('factory'); else A.startFactoryReg(); }
+A.guideSkip = () => { if (S.guide.from === 'reg') guideToReg(); else back(); };
+A.guideEnd = () => { if (guideReg(cur().x)) guideToReg(); else back(); };
+/* swipe between slides, the way an Arabic page turns: to the right is next */
+let gdX = null;
+document.addEventListener('touchstart', e => { gdX = cur().s === 'guide' && !S.sheet ? e.touches[0].clientX : null; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (gdX == null) return;
+  const dx = e.changedTouches[0].clientX - gdX; gdX = null;
+  if (Math.abs(dx) < 50) return;
+  A.guideMove({ dataset: { x: dx > 0 ? 1 : -1 } }); render();
+}, { passive: true });
 A.supportWa = () => { toast('بنفتح واتساب الدعم…'); };
 
 ;
@@ -2973,6 +3117,7 @@ function bannerCard(b) {
 const HOME = {
   sectors: () => { const ls = liveSectors(), sp = tileSpans(ls.length); return '<section class="ctiles" aria-label="الأقسام">' + ls.map((s, i) => sectorTile(s, sp[i], ' data-a="sectorGo" data-x="' + s.id + '"')).join('') + '</section>'; },
   quick: () => '<div class="qchips">' + QUICK.map(q => '<button type="button" data-a="quickGo" data-x="' + q[0] + '">' + q[1] + '</button>').join('') + '</div>',
+  guide: () => seenGuide('buyer') ? '' : '<section class="gd-card"><button type="button" class="gd-go" data-a="guide" data-x="buyer"><span class="gd-ic">' + ic('play', 18) + '</span><span><b>أول مرة على مصنعك؟</b><span>شوف إزاي بتلاقي مصنع وتكلّمه</span></span></button><button type="button" class="icon-btn" data-a="guideHide" aria-label="إخفاء">' + ic('close', 20) + '</button></section>',
   tours: () => {
     const feat = D.content.featured.map(F).filter(isLive).sort((x, y) => (y.gov === S.gov) - (x.gov === S.gov));
     return feat.length ? section('شوف المصنع من جوه', moreLink('الكل', 'homeTab', 'factories'), '<div class="hscroll">' + feat.map(tourCard).join('') + '</div>') : '';
@@ -3031,7 +3176,11 @@ A.bannerGo = el => {
   if (g[0] === 'factories') S.search.tab = 'factories';
   go('search');
 };
-A.startFactoryReg = () => { startReg(); go('freg', '1'); };
+A.startFactoryReg = () => {
+  if (guideDue('factory')) { openGuide('factory', 'reg'); return; }
+  startReg();
+  if (cur().s === 'guide') replace('freg', '1'); else go('freg', '1');
+};
 A.like = el => {
   const a = me(); const i = a.likes.indexOf(el.dataset.x);
   if (i < 0) { a.likes.push(el.dataset.x); toast('اتضاف للمفضلة'); } else { a.likes.splice(i, 1); toast('اتشال من المفضلة'); }
@@ -3541,9 +3690,9 @@ SCREENS.buyer.account = () => {
   if (a.guest) return layout({
     top: '<header class="topbar plain"><h1 class="start">حسابي</h1></header>',
     body: '<div class="pad"><div class="guest-card"><span class="av lg">' + ic('user', 26) + '</span><b>أهلًا بيك في مصنعك</b><p class="muted">سجّل برقم موبايلك عشان تكلّم المصانع، تحفظ المنتجات، وتتابع جديدها.</p><button type="button" class="btn primary block lg" data-a="joinNow" data-x="account">سجّل برقم موبايلك</button></div>' +
-      '<button type="button" class="switch-card promo-sm" data-a="joinNow" data-x="factory"><span class="sc-ic">' + ic('factory', 24) + '</span><span><b>عندك مصنع أو ورشة؟</b><small>سجّله واعرض منتجاتك ببلاش</small></span>' + ic('fwd', 18) + '</button>' +
+      '<button type="button" class="switch-card promo-sm" data-a="startFactoryReg"><span class="sc-ic">' + ic('factory', 24) + '</span><span><b>عندك مصنع أو ورشة؟</b><small>سجّله واعرض منتجاتك ببلاش</small></span>' + ic('fwd', 18) + '</button>' +
       '<div class="group">' + row('pin', 'المحافظة', 'sheet', 'gov', esc(S.gov || 'الكل')) + row('globe', 'اللغة', 'sheet', 'lang', 'العربية') + '</div>' +
-      '<div class="group">' + row('help', 'المساعدة والدعم', 'goPage', 'help') + row('doc', 'الشروط والأحكام', 'goPage', 'terms') + row('lock', 'سياسة الخصوصية', 'goPage', 'privacy') + '</div>' +
+      '<div class="group">' + row('play', 'إزاي تستخدم مصنعك', 'guide', 'buyer') + row('help', 'المساعدة والدعم', 'goPage', 'help') + row('doc', 'الشروط والأحكام', 'goPage', 'terms') + row('lock', 'سياسة الخصوصية', 'goPage', 'privacy') + '</div>' +
       '<p class="ver">مصنعك · الإصدار 1.0.0</p></div>',
     bottom: tabbar('account')
   });
@@ -3554,7 +3703,7 @@ SCREENS.buyer.account = () => {
     body: '<div class="pad"><div class="me-card"><span class="av lg">' + esc((a.name || '؟').charAt(0)) + '</span><span><b>' + esc(a.name || 'ضيف اسمك') + '</b><small>' + esc(a.business) + (a.btype ? ' · ' + esc(a.btype) : '') + '</small><small dir="ltr" class="me-tel">' + esc(phoneFmt(a.phone)) + '</small></span>' +
       '<button type="button" class="link" data-a="editProfile">تعديل</button></div>' + facRow +
       '<div class="group">' + row('heart', 'المفضلة', 'tab', 'favs') + row('bell', 'الإشعارات', 'go', 'notifs') + row('pin', 'المحافظة', 'sheet', 'gov', esc(S.gov || 'الكل')) + row('globe', 'اللغة', 'sheet', 'lang', 'العربية') + '</div>' +
-      '<div class="group">' + row('help', 'المساعدة والدعم', 'goPage', 'help') + row('doc', 'الشروط والأحكام', 'goPage', 'terms') + row('lock', 'سياسة الخصوصية', 'goPage', 'privacy') + '</div>' +
+      '<div class="group">' + row('play', 'إزاي تستخدم مصنعك', 'guide', 'buyer') + row('help', 'المساعدة والدعم', 'goPage', 'help') + row('doc', 'الشروط والأحكام', 'goPage', 'terms') + row('lock', 'سياسة الخصوصية', 'goPage', 'privacy') + '</div>' +
       '<div class="group">' + row('logout', 'تسجيل الخروج', 'sheet', 'logout') + row('trash', 'حذف الحساب', 'go', 'delete', '', 'danger') + '</div>' +
       '<p class="ver">مصنعك · الإصدار 1.0.0</p></div>',
     bottom: tabbar('account')
@@ -3909,7 +4058,7 @@ SCREENS.factory.faccount = () => {
       '<button type="button" class="switch-card" data-a="toBuyer"><span class="sc-ic">' + ic('user', 24) + '</span><span><b>حساب المشتري</b><small>اتحوّل واشتري من مصانع تانية</small></span>' + ic('swap', 22) + '</button>' +
       '<div class="group">' + row('factory', 'بروفايل المصنع', 'go', 'fprofile') + row('shield', 'التوثيق والشارات', 'go', 'verify', esc(vLabel)) + row('star', 'التقييمات', 'go', 'freviews', pendingRevs ? '<span class="count">' + pendingRevs + '</span>' : '') +
       row('crown', 'الباقة', 'go', 'plan', f.plan === 'free' ? 'مجانية' : esc(PLANS.find(p => p.id === f.plan).name)) + row('bell', 'الإشعارات', 'go', 'fnotifs') + '</div>' +
-      '<div class="group">' + row('help', 'المساعدة والدعم', 'goPage', 'help') + row('doc', 'الشروط والأحكام', 'goPage', 'terms') + row('lock', 'سياسة الخصوصية', 'goPage', 'privacy') + '</div>' +
+      '<div class="group">' + row('play', 'إزاي تستخدم مصنعك', 'guide', 'factory') + row('help', 'المساعدة والدعم', 'goPage', 'help') + row('doc', 'الشروط والأحكام', 'goPage', 'terms') + row('lock', 'سياسة الخصوصية', 'goPage', 'privacy') + '</div>' +
       '<div class="group">' + row('logout', 'تسجيل الخروج', 'sheet', 'logout') + row('trash', 'حذف الحساب', 'go', 'delete', '', 'danger') + '</div><p class="ver">مصنعك · الإصدار 1.0.0</p></div>',
     bottom: tabbar('faccount')
   });

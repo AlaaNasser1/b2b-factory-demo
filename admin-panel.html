@@ -251,6 +251,31 @@ img { display: block; }
 .fopen { text-align: start; }
 .fopen:hover b { text-decoration: underline; }
 
+/* how-to guide editor */
+.gd-k { margin-bottom: 14px; }
+.gd-row.on { background: var(--primary-50); }
+.gd-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: start; padding: 6px 0; }
+.gd-pick i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; background: var(--line2); display: grid; place-items: center; font-weight: 600; flex: none; }
+.gd-row.on .gd-pick i { background: var(--primary); color: #fff; }
+.gd-pick span { min-width: 0; display: flex; flex-direction: column; }
+.gd-pick b { font-weight: 600; }
+.gd-pick small { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-gd { gap: 8px; }
+.pv-gd > b { font-size: 18px; margin-top: 8px; }
+.pv-gd p { color: var(--ink2); }
+.pv-gd u { text-decoration: none; text-align: center; background: var(--btn); color: #fff; border-radius: 12px; padding: 9px; font-weight: 600; margin-top: 8px; }
+.pv-bar { display: flex; gap: 4px; margin-bottom: 6px; }
+.pv-bar i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+.pv-bar i.on { background: var(--ink); }
+.gd-ed { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.gd-arts { display: flex; flex-wrap: wrap; gap: 8px; }
+.gd-arts > * { width: 88px; height: 88px; border-radius: 12px; overflow: hidden; border: 2px solid var(--line); position: relative; cursor: pointer; }
+.gd-arts > .on { border-color: var(--primary); }
+.gd-arts .ga { zoom: .29; width: 100%; height: 100%; border-radius: 0; }
+.gd-up { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--muted); background: var(--line2); }
+.gd-up input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.gd-up:focus-within { outline: 2px solid var(--primary); }
+
 /* modal */
 .mscrim { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); z-index: 40; animation: fade .15s; }
 .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 64px); background: var(--surface); border-radius: 16px; z-index: 41; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(15, 23, 42, .25); animation: pop .18s ease-out; }
@@ -646,6 +671,44 @@ td.num, th.num { text-align: center; }
 .perm-peek small { color: var(--muted); }
 .err-t { color: var(--bad); font-size: 13px; margin: -8px 0 12px; }
 .note-c { max-width: 260px; color: var(--ink2); }
+
+/* ===== how-to guide: the pictures (small pieces of the real app) shared by the app and the admin preview ===== */
+.ga { position: relative; display: grid; place-items: center; width: 100%; height: 300px; border-radius: 24px; background: #F9EAE5; overflow: hidden; color: #15171C; font-size: 13px; line-height: 1.5; text-align: start; }
+.ga > img { width: 100%; height: 100%; object-fit: cover; }
+.ga-c { width: 244px; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(60, 25, 15, .14); }
+.ga-p { padding: 12px 14px; }
+.ga .pic { display: grid; place-items: center; position: relative; overflow: hidden; background: #F3F4F5; color: #9AA0AA; border-radius: 0; }
+.ga .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ga-cover { display: block; height: 104px; position: relative; }
+.ga-cover .pic { width: 100%; height: 100%; }
+.ga b { font-weight: 600; font-size: 15px; }
+.ga-row { display: flex; align-items: center; gap: 8px; }
+.ga-row + .ga-row { margin-top: 8px; }
+.ga-mut { color: #62666F; }
+.ga-gold { color: #B7791F; display: inline-flex; }
+.ga-ok { color: #13803D; display: inline-flex; }
+.ga-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.ga-three .pic { height: 56px; border-radius: 10px; }
+.ga-dot { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #F9EAE5; color: #9E3B26; flex: none; }
+.ga-dot.ok { background: #E7F6EC; color: #13803D; }
+.ga-btn { display: flex; align-items: center; justify-content: center; gap: 6px; height: 38px; border-radius: 11px; background: #15171C; color: #fff; font-weight: 600; margin-top: 10px; }
+.ga-btn.wa { background: #12873E; }
+.ga-search { display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border: 1.5px solid #15171C; border-radius: 12px; color: #62666F; background: #fff; }
+.ga-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.ga-tiles > span { position: relative; height: 74px; border-radius: 12px; background: #F3F4F5; padding: 6px 10px; font-weight: 600; overflow: hidden; }
+.ga-tiles .cut { position: absolute; left: 6px; bottom: 4px; width: 68px; height: 44px; object-fit: contain; }
+.ga-tier { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; text-align: center; }
+.ga-tier > span { border: 1.5px solid #E6E7EA; border-radius: 10px; padding: 6px 2px; display: flex; flex-direction: column; }
+.ga-tier > .on { border-color: #15171C; background: #F3F4F5; }
+.ga-play { position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .94); display: grid; place-items: center; }
+.ga-video { position: relative; height: 236px; }
+.ga-video .ga-cover { height: 100%; }
+.ga-rec { position: absolute; top: 10px; right: 10px; display: flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 99px; background: rgba(21, 23, 28, .78); color: #fff; }
+.ga-rec i { width: 9px; height: 9px; border-radius: 50%; background: #F04438; }
+.ga-shut { position: absolute; bottom: 12px; left: 0; right: 0; margin: auto; width: 46px; height: 46px; border-radius: 50%; border: 4px solid #fff; padding: 4px; background: #F04438 content-box; }
+.ga-bub { background: #DDF6E3; border-radius: 14px 14px 4px 14px; padding: 10px 12px; margin-bottom: 8px; }
+.ga-bub.me { background: #F3F4F5; border-radius: 14px 14px 14px 4px; margin: 0 0 0 34px; }
+.ga-line { width: 2px; height: 12px; background: #E6E7EA; margin: 3px 15px; }
 
 </style>
 </head>
@@ -1580,6 +1643,7 @@ const PLANS = [
 const HOME_PARTS = [
   { k: 'sectors', n: 'الأقسام', fixed: true },
   { k: 'quick', n: 'فلاتر سريعة' },
+  { k: 'guide', n: 'أول مرة على مصنعك؟' },
   { k: 'tours', n: 'شوف المصنع من جوه' },
   { k: 'feed', n: 'جديد من المصانع اللي بتتابعها' },
   { k: 'products', n: 'أسعار الجملة' },
@@ -1725,6 +1789,7 @@ function fillHome(d) {
   d.cfg = d.cfg || {};
   if (!d.cfg.secOrder) d.cfg.secOrder = HOME_ORDER.slice();
   const known = (d.content.home || []).filter(x => HOME_PARTS.some(p => p.k === x.k));
+  if (typeof fillGuides === 'function') fillGuides(d);
   d.content.home = known.concat(HOME_PARTS.filter(p => !known.some(x => x.k === p.k)).map(p => ({ k: p.k, on: true })));
   (d.cfg.sectors || []).forEach(s => { if (s.id === 's6' && s.tile == null) s.tile = 'meal'; });
   d.content.banners.forEach(b => { if (b.tile == null) { const s = BANNERS.find(x => x.id === b.id); b.tile = s ? s.tile : ''; } });
@@ -2096,6 +2161,46 @@ function setPath(obj, path, val) {
 }
 function getPath(obj, path) {
   return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+}
+
+;
+/* ===== how-to guide: default slides, pictures and helpers. The admin edits D.content.guides ===== */
+
+const GUIDE_NAMES = { factory: 'دليل المصنع', buyer: 'دليل المشتري' };
+const GUIDES = {
+  factory: { auto: true, slides: [
+    { id: 'g1', art: 'page', t: 'اعرض مصنعك للمشترين', d: 'محلات وبراندات وشركات بيدوّروا على مصنع يتعاملوا معاه على طول. صفحتك فيها منتجاتك وأسعارك وبيانات مصنعك.' },
+    { id: 'g2', art: 'steps', t: 'سجّل في 3 خطوات', d: 'بيانات المصنع، وبعدها التوثيق، وبعدها راجع وابعت. جهّز بطاقة صاحب المصنع، وسجّل وإنت جوه المصنع عشان الموقع.' },
+    { id: 'g3', art: 'video', t: 'صوّر المصنع من جوه', d: 'فيديو من دقيقة لـ 3 دقايق بموبايلك. ورّينا المكن والعمال وهما شغالين. ده اللي بيطمّن المشتري إنك بتصنّع فعلًا.' },
+    { id: 'g4', art: 'review', t: 'بنراجع ونرد عليك', d: 'غالبًا خلال 24 ساعة، وهيوصلك إشعار. لو فيه حاجة ناقصة هنقولك هي إيه بالظبط، وتعدّلها وتبعت تاني.' },
+    { id: 'g5', art: 'product', t: 'ضيف منتجاتك', d: 'صور واضحة، وسعر لكل كمية، وأقل طلب، ومدة التجهيز. أول منتجاتك بنراجعها قبل ما تظهر للمشترين.' },
+    { id: 'g6', art: 'chat', t: 'المشتري بيكلّمك على طول', d: 'واتساب أو مكالمة على رقمك، ورسالة الواتساب فيها المنتج والكمية. تتفقوا مع بعض، وتتابع اللي كلّموك من "العملاء".' }
+  ] },
+  buyer: { auto: false, slides: [
+    { id: 'g1', art: 'search', t: 'دوّر على اللي محتاجه', d: 'من الأقسام أو البحث. وصفّي النتايج بالمحافظة وأقل طلب والسعر.' },
+    { id: 'g2', art: 'price', t: 'السعر على قد الكمية', d: 'كل ما الكمية تزيد السعر بيقل. اختار كميتك في صفحة المنتج، وشوف أقل طلب ومدة التجهيز.' },
+    { id: 'g3', art: 'trust', t: 'اعرف مين قدامك', d: 'علامة "موثّق" معناها إننا راجعنا فيديو من جوه المصنع وبطاقة صاحبه وموقعه. الدهبي معناها إن معاه أوراق رسمية كمان.' },
+    { id: 'g4', art: 'chat', t: 'كلّم المصنع على طول', d: 'واتساب أو مكالمة، والرسالة بتتكتب لوحدها بالمنتج والكمية. التصفّح من غير حساب، وبنطلب رقمك بس لما تيجي تتواصل.' }
+  ] }
+};
+const GUIDE_PIC = { cover: 'photo-1589793463357-5fb813435467', inside: 'photo-1607718330023-64d147bac374', p: ['photo-1555529771-835f59fc5efe', 'photo-1577894947058-cfdae4276bef', 'photo-1607718330023-64d147bac374'] };
+const gaTiers = on => '<div class="ga-tier">' + [[240, 50], [215, 200], [190, 500]].map((x, i) => '<span' + (i === on ? ' class="on"' : '') + '><b>' + x[0] + '</b>من ' + x[1] + '</span>').join('') + '</div>';
+const GUIDE_ART = {
+  page: { n: 'صفحة المصنع', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.cover, { w: 500 }) + '</span><div class="ga-p"><div class="ga-row"><b>مصنع النور للملابس</b><span class="ga-gold">' + ic('verified', 18) + '</span></div><span class="ga-mut">ملابس · شبرا الخيمة</span><div class="ga-three">' + GUIDE_PIC.p.map(x => pic(x, { w: 200 })).join('') + '</div></div></div>' },
+  steps: { n: 'خطوات التسجيل', h: () => '<div class="ga-c"><div class="ga-p">' + [['list', 'بيانات المصنع'], ['video', 'الفيديو والبطاقة والموقع'], ['check', 'راجع وابعت']].map((x, i) => (i ? '<div class="ga-line"></div>' : '') + '<div class="ga-row"><span class="ga-dot">' + ic(x[0], 18) + '</span><b>' + x[1] + '</b></div>').join('') + '</div></div>' },
+  video: { n: 'تصوير الفيديو', h: () => '<div class="ga-c ga-video"><span class="ga-cover">' + pic(GUIDE_PIC.inside, { w: 500 }) + '</span><span class="ga-rec"><i></i><span dir="ltr">1:20</span></span><span class="ga-shut"></span></div>' },
+  review: { n: 'المراجعة والرد', h: () => '<div class="ga-c"><div class="ga-p"><div class="ga-row"><span class="ga-dot ok">' + ic('check', 18) + '</span><b>طلبك وصلنا</b></div><div class="ga-line"></div><div class="ga-row"><span class="ga-dot">' + ic('clock', 18) + '</span><span><b>بنراجع مصنعك</b><br><span class="ga-mut">غالبًا خلال 24 ساعة</span></span></div><div class="ga-line"></div><div class="ga-row"><span class="ga-dot ok">' + ic('bell', 18) + '</span><b>مصنعك اتوثّق</b><span class="ga-gold">' + ic('verified', 20) + '</span></div></div></div>' },
+  product: { n: 'إضافة منتج', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.p[0], { w: 500 }) + '</span><div class="ga-p"><b>هودي ميلتون</b>' + gaTiers(-1) + '<div class="ga-btn">انشر المنتج</div></div></div>' },
+  chat: { n: 'رسالة واتساب', h: () => '<div class="ga-c"><div class="ga-p"><div class="ga-bub">السلام عليكم، محتاج <b>500 قطعة</b> من <b>هودي ميلتون</b>. السعر والتسليم إيه؟</div><div class="ga-bub me">وعليكم السلام، أهلًا بيك</div><div class="ga-btn wa">' + ic('wa', 18) + ' واتساب</div></div></div>' },
+  search: { n: 'البحث والأقسام', h: () => '<div class="ga-c"><div class="ga-p"><div class="ga-search"><span>كرتون، تيشيرتات…</span>' + ic('search', 18) + '</div><div class="ga-tiles">' + [['jeans', 'ملابس'], ['sofa', 'أثاث'], ['box', 'كرتون'], ['jar', 'بلاستيك']].map(x => '<span>' + x[1] + tileImg(x[0]) + '</span>').join('') + '</div></div></div>' },
+  price: { n: 'السعر حسب الكمية', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.p[0], { w: 500 }) + '</span><div class="ga-p"><b>190 ج.م للقطعة</b>' + gaTiers(2) + '</div></div>' },
+  trust: { n: 'شارة التوثيق', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.inside, { w: 500 }) + '<span class="ga-play">' + ic('play', 22) + '</span></span><div class="ga-p">' + ['فيديو من جوه المصنع', 'بطاقة صاحب المصنع', 'الموقع على الخريطة'].map(x => '<div class="ga-row"><span class="ga-ok">' + ic('check', 18) + '</span><span>' + x + '</span></div>').join('') + '</div></div>' }
+};
+/* a slide's picture: one of the ready ones, or a photo the admin uploaded */
+const guideArt = s => '<div class="ga" aria-hidden="true">' + (s.img ? '<img src="' + s.img + '" alt="">' : GUIDE_ART[s.art] ? GUIDE_ART[s.art].h() : '') + '</div>';
+function fillGuides(d) {
+  const g = d.content.guides = d.content.guides || {};
+  Object.keys(GUIDES).forEach(k => { if (!g[k] || !g[k].slides || !g[k].slides.length) g[k] = JSON.parse(JSON.stringify(GUIDES[k])); });
 }
 
 ;
@@ -3122,6 +3227,8 @@ PAGES.content = () => {
     body = '<div class="home-ed"><div><h3>ترتيب الأقسام</h3><div class="olist">' + ls.map((s, i) => '<div class="orow"><span class="o-img">' + (tileImg(s.tile) || '<span style="color:' + s.ink + '">' + ic(s.icon, 24) + '</span>') + '</span><b>' + esc(s.name) + '</b><button type="button" class="btn sm ghost" data-a="homeSecEdit" data-x="' + s.id + '">' + ic('image', 15) + ' الصورة</button>' + mv('secMove', s.id, i, ls.length, s.name) + '</div>').join('') + '</div>' +
       '<h3>أجزاء الصفحة</h3><div class="olist">' + parts.map((x, i) => { const p = HOME_PARTS.find(y => y.k === x.k); return '<div class="orow' + (x.on ? '' : ' off') + '"><b>' + p.n + '</b>' + (p.fixed ? '' : '<label class="tgl"><input type="checkbox" data-c="partOn" data-x="' + x.k + '"' + (x.on ? ' checked' : '') + ' aria-label="' + p.n + '"><span></span>' + (x.on ? 'ظاهر' : 'مخفي') + '</label>') + mv('partMove', x.k, i, parts.length, p.n) + '</div>'; }).join('') + '</div></div>' +
       homePreview() + '</div>';
+  } else if (t === 'guide') {
+    body = guideEditor();
   } else if (t === 'banners') {
     body = '<div class="sb-fh"><button type="button" class="btn sm primary" data-a="bannerNew">' + ic('plus', 16) + ' بانر جديد</button></div><div class="banners">' + c.banners.map((b, i) => '<div class="bn' + (b.on ? '' : ' off') + '">' + bannerPreview(b) + '<div class="bn-t"><b>' + esc(b.t) + '</b><span class="muted">' + esc(b.s) + '</span><span class="bn-go">' + ic('back', 15, 'flip') + esc(goText(b.go)) + '</span>' + (b.on && !bannerLive(b) ? pill('القطاع مخفي، فالبانر مش ظاهر', 'wait') : '') + '</div>' +
       '<div class="bn-a"><label class="tgl"><input type="checkbox" data-c="bannerOn" data-x="' + i + '"' + (b.on ? ' checked' : '') + '><span></span>' + (b.on ? 'ظاهر' : 'مخفي') + '</label><button type="button" class="btn sm ghost" data-a="bannerEdit" data-x="' + i + '">' + ic('edit', 15) + ' تعديل</button>' +
@@ -3138,8 +3245,60 @@ PAGES.content = () => {
     const names = { terms: 'الشروط والأحكام', privacy: 'سياسة الخصوصية', about: 'عن مصنعك' };
     body = '<div class="pages-ed"><nav>' + Object.keys(names).map(k => '<button type="button" class="' + (S.pageEdit === k ? 'on' : '') + '" data-a="pageEdit" data-x="' + k + '">' + names[k] + '</button>').join('') + '</nav><div><label class="fld"><span>' + names[S.pageEdit] + '</span><textarea id="pg-t" rows="12" data-b="D.content.pages.' + S.pageEdit + '">' + esc(c.pages[S.pageEdit]) + '</textarea></label><button type="button" class="btn primary" data-a="saveContent">احفظ</button></div></div>';
   }
-  return head('المحتوى', '') + tabs('content', [['home', 'الرئيسية'], ['banners', 'البانرات'], ['featured', 'المصانع المميزة'], ['push', 'الإشعارات'], ['pages', 'الصفحات']]) + '<section class="panel' + (t === 'featured' ? ' flush' : '') + '">' + body + '</section>';
+  return head('المحتوى', '') + tabs('content', [['home', 'الرئيسية'], ['guide', 'دليل الاستخدام'], ['banners', 'البانرات'], ['featured', 'المصانع المميزة'], ['push', 'الإشعارات'], ['pages', 'الصفحات']]) + '<section class="panel' + (t === 'featured' ? ' flush' : '') + '">' + body + '</section>';
 };
+/* the how-to guide of the app: slides, order, pictures, and whether it opens by itself */
+const curGuide = () => GUIDES[S.guideK] ? S.guideK : 'factory';
+function guideEditor() {
+  const k = curGuide(), g = D.content.guides[k], n = g.slides.length, i = Math.min(S.guideI || 0, n - 1), s = g.slides[i];
+  return '<div class="home-ed"><div><div class="chips gd-k">' + Object.keys(GUIDES).map(x => '<button type="button" class="chip' + (x === k ? ' on' : '') + '" data-a="gdK" data-x="' + x + '">' + GUIDE_NAMES[x] + '</button>').join('') + '</div>' +
+    '<div class="olist"><div class="orow"><b>' + (k === 'factory' ? 'يفتح لوحده قبل أول تسجيل مصنع' : 'يفتح لوحده أول مرة التطبيق يتفتح') + '</b><label class="tgl"><input type="checkbox" data-c="gdAuto"' + (g.auto ? ' checked' : '') + ' aria-label="يفتح لوحده"><span></span>' + (g.auto ? 'شغّال' : 'مقفول') + '</label></div></div>' +
+    '<h3>الصفحات</h3><div class="olist">' + g.slides.map((x, j) => '<div class="orow gd-row' + (j === i ? ' on' : '') + '"><button type="button" class="gd-pick" data-a="gdShow" data-x="' + j + '"><i>' + (j + 1) + '</i><span><b>' + esc(x.t) + '</b><small>' + esc(x.d) + '</small></span></button><button type="button" class="btn sm ghost" data-a="gdEdit" data-x="' + j + '">' + ic('edit', 15) + ' تعديل</button>' +
+      '<span class="mv"><button type="button" class="ib" data-a="gdMove" data-x="' + j + '" data-y="-1" aria-label="طلّع ' + esc(x.t) + '"' + (j ? '' : ' disabled') + '>' + ic('down', 18, 'up') + '</button><button type="button" class="ib" data-a="gdMove" data-x="' + j + '" data-y="1" aria-label="نزّل ' + esc(x.t) + '"' + (j < n - 1 ? '' : ' disabled') + '>' + ic('down', 18) + '</button></span></div>').join('') + '</div>' +
+    '<button type="button" class="btn outline" data-a="gdNew">' + ic('plus', 16) + ' صفحة جديدة</button></div>' + guidePreview(s, i, n) + '</div>';
+}
+function guidePreview(s, i, n) {
+  return '<div class="pv-phone pv-gd" aria-label="شكل الصفحة في التطبيق"><div class="pv-bar">' + Array.from({ length: n }, (x, j) => '<i class="' + (j <= i ? 'on' : '') + '"></i>').join('') + '</div>' + guideArt(s) + '<b>' + (esc(s.t) || 'العنوان') + '</b><p>' + (esc(s.d) || 'الشرح') + '</p><u>' + (i < n - 1 ? 'التالي' : curGuide() === 'factory' ? 'سجّل مصنعك' : 'تمام') + '</u></div>';
+}
+A.gdK = el => { S.guideK = el.dataset.x; S.guideI = 0; };
+A.gdShow = el => { S.guideI = Number(el.dataset.x); };
+A.gdAuto = el => { const k = curGuide(); D.content.guides[k].auto = el.checked; logAct(ME.n, (el.checked ? 'شغّل' : 'قفل') + ' فتح ' + GUIDE_NAMES[k] + ' لوحده'); };
+A.gdMove = el => {
+  const a = D.content.guides[curGuide()].slides, i = Number(el.dataset.x), j = i + Number(el.dataset.y); if (!a[j]) return;
+  const t0 = a[i]; a[i] = a[j]; a[j] = t0; S.guideI = j; logAct(ME.n, 'غيّر ترتيب ' + GUIDE_NAMES[curGuide()]);
+};
+A.gdNew = () => { S.modal = { t: 'gd', i: -1, title: '', d: '', art: 'page', img: '' }; };
+A.gdEdit = el => { const i = Number(el.dataset.x), s = D.content.guides[curGuide()].slides[i]; S.guideI = i; S.modal = { t: 'gd', i: i, title: s.t, d: s.d, art: s.art, img: s.img || '' }; };
+MODALS.gd = m => {
+  const n = D.content.guides[curGuide()].slides.length;
+  return {
+    title: m.i < 0 ? 'صفحة جديدة في ' + GUIDE_NAMES[curGuide()] : 'تعديل الصفحة', wide: true,
+    body: '<div class="gd-ed"><div><label class="fld"><span>العنوان</span><input id="gd-t" type="text" maxlength="36" value="' + esc(m.title) + '" data-b="modal.title" data-r="1"></label><label class="fld"><span>الشرح</span><textarea id="gd-d" rows="4" maxlength="180" data-b="modal.d" data-r="1">' + esc(m.d) + '</textarea></label>' +
+      '<div class="fld"><span>الصورة</span><div class="gd-arts">' + (m.img ? '<button type="button" class="on" aria-label="الصورة اللي اترفعت">' + guideArt(m) + '</button>' : '') + Object.keys(GUIDE_ART).map(k => '<button type="button" class="' + (!m.img && m.art === k ? 'on' : '') + '" data-a="gdArt" data-x="' + k + '" aria-label="' + GUIDE_ART[k].n + '" title="' + GUIDE_ART[k].n + '">' + guideArt({ art: k }) + '</button>').join('') +
+      '<label class="gd-up">' + ic('plus', 18) + '<small>ارفع صورة</small><input type="file" accept="image/*" data-c="gdUp"></label></div></div></div>' + guidePreview({ art: m.art, img: m.img, t: m.title, d: m.d }, m.i < 0 ? n : m.i, m.i < 0 ? n + 1 : n) + '</div>',
+    foot: (m.i < 0 || n < 2 ? '' : '<button type="button" class="btn ghost danger-t" data-a="gdDel">' + ic('trash', 16) + ' حذف</button><span class="grow"></span>') + '<button type="button" class="btn ghost" data-a="closeModal">إلغاء</button><button type="button" class="btn primary" data-a="gdSave"' + (m.title.trim().length > 2 && m.d.trim().length > 4 ? '' : ' disabled') + '>احفظ</button>'
+  };
+};
+A.gdArt = el => { S.modal.art = el.dataset.x; S.modal.img = ''; };
+A.gdUp = el => {
+  const file = el.files && el.files[0], m = S.modal; if (!file) return;
+  const url = URL.createObjectURL(file), im = new Image();
+  im.onerror = () => { URL.revokeObjectURL(url); toast('الصورة ما اتفتحتش. جرّب JPG أو PNG'); render(); };
+  im.onload = () => {
+    URL.revokeObjectURL(url); if (S.modal !== m) return;
+    const k = Math.min(1, 760 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    m.img = c.toDataURL('image/jpeg', .82); render();
+  };
+  im.src = url;
+};
+A.gdSave = () => {
+  const m = S.modal, a = D.content.guides[curGuide()].slides, data = { t: m.title.trim(), d: m.d.trim(), art: m.art, img: m.img };
+  if (m.i < 0) { a.push(Object.assign({ id: uid('g') }, data)); S.guideI = a.length - 1; } else Object.assign(a[m.i], data);
+  S.modal = null; logAct(ME.n, (m.i < 0 ? 'ضاف' : 'عدّل') + ' "' + data.t + '" في ' + GUIDE_NAMES[curGuide()]); toast('اتحفظ، وظهر في التطبيق');
+};
+A.gdDel = () => { const a = D.content.guides[curGuide()].slides; if (a.length < 2) return; const s = a.splice(S.modal.i, 1)[0]; S.modal = null; S.guideI = 0; logAct(ME.n, 'حذف "' + s.t + '" من ' + GUIDE_NAMES[curGuide()]); toast('الصفحة اتحذفت'); };
 A.bannerOn = el => { const b = D.content.banners[Number(el.dataset.x)]; b.on = el.checked; logAct(ME.n, (b.on ? 'أظهر' : 'خفى') + ' بانر "' + b.t + '"'); };
 A.bannerUp = el => { const i = Number(el.dataset.x), a = D.content.banners; if (i > 0) { const t0 = a[i - 1]; a[i - 1] = a[i]; a[i] = t0; } };
 /* the home page as a buyer sees it, with the same sector tiles and order */
@@ -3149,6 +3308,7 @@ function homePreview() {
     sectors: () => '<div class="ctiles">' + ls.map((s, i) => sectorTile(s, sp[i], ' tabindex="-1" disabled')).join('') + '</div>',
     banners: () => b ? bannerPreview(b) : '',
     quick: () => '<div class="pv-chips"><i></i><i></i><i></i></div>',
+    guide: () => '<div class="pv-join">أول مرة على مصنعك؟</div>',
     join: () => '<div class="pv-join">عندك مصنع أو ورشة؟</div>'
   };
   return '<div class="pv-phone" aria-label="شكل الرئيسية في التطبيق">' + D.content.home.filter(x => x.on).map(x => part[x.k] ? part[x.k]() : '<div class="pv-sec"><b>' + HOME_PARTS.find(p => p.k === x.k).n + '</b><span><i></i><i></i></span></div>').join('') + '</div>';

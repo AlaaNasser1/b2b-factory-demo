@@ -1000,6 +1000,7 @@ const PLANS = [
 const HOME_PARTS = [
   { k: 'sectors', n: 'الأقسام', fixed: true },
   { k: 'quick', n: 'فلاتر سريعة' },
+  { k: 'guide', n: 'أول مرة على مصنعك؟' },
   { k: 'tours', n: 'شوف المصنع من جوه' },
   { k: 'feed', n: 'جديد من المصانع اللي بتتابعها' },
   { k: 'products', n: 'أسعار الجملة' },
@@ -1145,6 +1146,7 @@ function fillHome(d) {
   d.cfg = d.cfg || {};
   if (!d.cfg.secOrder) d.cfg.secOrder = HOME_ORDER.slice();
   const known = (d.content.home || []).filter(x => HOME_PARTS.some(p => p.k === x.k));
+  if (typeof fillGuides === 'function') fillGuides(d);
   d.content.home = known.concat(HOME_PARTS.filter(p => !known.some(x => x.k === p.k)).map(p => ({ k: p.k, on: true })));
   (d.cfg.sectors || []).forEach(s => { if (s.id === 's6' && s.tile == null) s.tile = 'meal'; });
   d.content.banners.forEach(b => { if (b.tile == null) { const s = BANNERS.find(x => x.id === b.id); b.tile = s ? s.tile : ''; } });
