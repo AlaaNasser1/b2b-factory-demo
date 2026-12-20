@@ -758,10 +758,16 @@ const PAYS = { cash: 'كاش', bank: 'تحويل بنكي', insta: 'إنستاب
 
 const COLOR_NAMES = { '#FFFFFF': 'أبيض', '#111827': 'أسود', '#1E3A8A': 'كحلي', '#9CA3AF': 'رمادي', '#B91C1C': 'أحمر', '#166534': 'أخضر', '#92400E': 'بني', '#D6C7A1': 'بيج', '#2563EB': 'أزرق', '#F59E0B': 'أصفر' };
 
+/* product files the team uploads for factories with big catalogues. The demo file has 1,000 rows, so only its
+   size is stored and the admin builds the rows from it (demoRows in admin/bulk.js) */
+function seedBatches() {
+  return [{ id: 'b1', f: 'f14', file: 'منتجات العاشر للتريكو.xlsx', at: Date.now() - 3 * HOUR, by: 'منى', gen: 1000, ph: {}, fix: {}, skip: {}, done: {}, chk: {} }];
+}
+
 const REJECT_REASONS = {
-  factory: ['الفيديو مش من جوه المصنع', 'الفيديو مش واضح', 'صورة البطاقة مش واضحة', 'الموقع مش مطابق للعنوان', 'ده محل أو مخزن مش مصنع'],
-  product: ['الصور مش واضحة', 'صور من النت مش للمنتج نفسه', 'القسم غلط', 'السعر مش منطقي', 'المنتج مش من تصنيع المصنع'],
-  paper: ['الصورة مش واضحة', 'الورقة منتهية', 'الاسم مش اسم المصنع ولا صاحبه', 'النشاط تجارة مش تصنيع', 'العنوان مختلف']
+  factory: ['الفيديو ليس من داخل المصنع', 'الفيديو غير واضح', 'صورة البطاقة غير واضحة', 'الموقع غير مطابق للعنوان', 'المكان محل أو مخزن وليس مصنعًا'],
+  product: ['الصور غير واضحة', 'الصور من الإنترنت وليست للمنتج نفسه', 'القسم غير صحيح', 'السعر غير منطقي', 'المنتج ليس من تصنيع المصنع'],
+  paper: ['الصورة غير واضحة', 'الورقة منتهية الصلاحية', 'الاسم غير مطابق للمصنع أو صاحبه', 'النشاط تجارة وليس تصنيعًا', 'العنوان مختلف']
 };
 
 const REPORT_REASONS = ['تاجر مش مصنع', 'بيانات أو صور مش حقيقية', 'السعر مختلف عن المكتوب', 'أسلوب تعامل مش كويس', 'حاجة تانية'];
@@ -800,10 +806,10 @@ function seedFactories() {
     { id: 'f9', name: 'ورشة الفتح للأحذية', sector: 's4', gov: 'القاهرة', zone: 'جسر السويس', addr: 'شارع المصانع، جسر السويس', status: 'pending', founded: 2020, capacity: '3,000 زوج في الشهر', workers: 9, hours: 'السبت للخميس',
       about: 'صنادل وشباشب حريمي وأطفال.', einvoice: false, certs: [], delivery: ['pickup'], pays: ['cash'], active: T - 6 * HOUR, followers: 0, videoAt: T - 6 * HOUR, gps: true, papers: [], approved: 0, plan: 'free', cover: 'photo-1703304673712-6f6cb3dd32b1',
       ownerName: 'حسام فتحي', submitted: T - 6 * HOUR, since: T - 6 * HOUR,
-      idMatch: { name: 'ورشة النجمة للأحذية', when: '3 نوفمبر 2026', why: 'بيع بضاعة مستوردة على إنها تصنيع محلي' }, gpsNote: 'الموقع مطابق للعنوان (فرق 40 متر)' },
+      idMatch: { name: 'ورشة النجمة للأحذية', when: '3 نوفمبر 2026', why: 'بيع بضاعة مستوردة على أنها تصنيع محلي' }, gpsNote: 'الموقع مطابق للعنوان (فرق 40 متر)' },
     { id: 'f10', name: 'مصنع السلام للأكياس', sector: 's2', gov: 'القليوبية', zone: 'العبور', addr: 'المنطقة الصناعية، العبور', status: 'pending', founded: 2016, capacity: '60 طن في الشهر', workers: 30, hours: 'السبت للخميس',
       about: 'أكياس قمامة وأكياس تغليف أغذية.', einvoice: true, certs: [], delivery: ['pickup', 'ship'], pays: ['bank'], active: T - 1 * DAY, followers: 0, videoAt: T - 1 * DAY, gps: true, papers: ['بطاقة ضريبية'], approved: 0, plan: 'free', cover: 'photo-1716191299945-4c5b89703971',
-      ownerName: 'عادل السلاموني', submitted: T - 1 * DAY, since: T - 9 * DAY, resubmit: 'الفيديو من بره المصنع بس', gpsNote: 'الموقع مطابق للعنوان' }
+      ownerName: 'عادل السلاموني', submitted: T - 1 * DAY, since: T - 9 * DAY, resubmit: 'الفيديو من خارج المصنع فقط', gpsNote: 'الموقع مطابق للعنوان' }
   ];
 }
 
@@ -1100,10 +1106,10 @@ function seedData() {
     ],
     searches: { 'تيشيرت': 412, 'كرتونة شحن': 356, 'علب وجبات': 240, 'هودي': 198, 'شنط ورق': 150, 'غرفة نوم': 132, 'جيرسيه': 101 },
     log: [
-      { who: 'منى', what: 'فتحت صورة بطاقة "ورشة الأمير للجلود"', at: T - 3 * DAY },
-      { who: 'منى', what: 'وثّقت "ورشة الأمير للجلود"', at: T - 3 * DAY },
-      { who: 'دينا', what: 'ضاف حقل "عرض التوب" لـ "أقمشة قطن وجيرسيه"', at: T - 5 * DAY },
-      { who: 'يوسف', what: 'قفل بلاغ عن "الدلتا للبلاستيك"', at: T - 7 * DAY }
+      { who: 'منى', what: 'الاطلاع على بطاقة "ورشة الأمير للجلود"', at: T - 3 * DAY },
+      { who: 'منى', what: 'توثيق "ورشة الأمير للجلود"', at: T - 3 * DAY },
+      { who: 'دينا', what: 'إضافة حقل "عرض التوب" في "أقمشة قطن وجيرسيه"', at: T - 5 * DAY },
+      { who: 'يوسف', what: 'إغلاق بلاغ عن "الدلتا للبلاستيك"', at: T - 7 * DAY }
     ],
     notifs: {
       u1: [
@@ -1120,7 +1126,7 @@ function seedData() {
         { t: 'مبروك! مصنعك بقى مسجّل رسميًا وخد الشارة الدهبي', at: T - 14 * DAY, go: ['verify'], unread: false }
       ]
     },
-    content: { banners: BANNERS.map(b => Object.assign({}, b)), featured: ['f1', 'f3', 'f5', 'f2'], pushes: [{ t: 'خصومات الشتا من مصانع الملابس', aud: 'المهتمين بالملابس', at: T - 6 * DAY, n: 1840 }],
+    content: { banners: BANNERS.map(b => Object.assign({}, b)), featured: ['f1', 'f3', 'f5', 'f2'], pushes: [{ t: 'خصومات الشتا من مصانع الملابس', aud: 'المهتمون بقطاع الملابس والمنسوجات', at: T - 6 * DAY, n: 1840 }],
       pages: { terms: 'باستخدامك لمصنعك إنت موافق إن البيانات اللي بتكتبها صحيحة، وإن الاتفاق والدفع بيتم بينك وبين المصنع مباشرة.', privacy: 'بنحمي بياناتك ومبنشاركهاش مع حد. رقم تليفونك مبيظهرش للمصانع غير لما تتواصل إنت معاهم.', about: 'مصنعك بيوصّلك بالمصانع المصرية مباشرة، من غير وسيط.' } },
     fx: {},
     staffMatrix: null,
@@ -1155,6 +1161,7 @@ function fillHome(d) {
   if (!d.cfg.secOrder) d.cfg.secOrder = HOME_ORDER.slice();
   const known = (d.content.home || []).filter(x => HOME_PARTS.some(p => p.k === x.k));
   if (typeof fillGuides === 'function') fillGuides(d);
+  if (!d.batches) d.batches = seedBatches();
   /* a part added later goes after the one it follows by default, not to the bottom of the page */
   HOME_PARTS.forEach((p, i) => {
     if (known.some(x => x.k === p.k)) return;
@@ -1252,6 +1259,10 @@ function typeLive(tid) { const ti = typeInfo(tid); return !!ti && ti.s.state ===
 const liveFactories = () => D.factories.filter(isLive);
 const isTrusted = f => isLive(f) && (f.trustOverride != null ? !!f.trustOverride : f.approved >= TRUST_N);
 
+/* product limit of the factory's plan; the free period has no limit.
+   f.demoMax only comes from the review page's "plan limit" link, so that state can be shown without 30 dummy products */
+function planMax(f) { if (f.plan === 'free') return null; if (f.demoMax) return f.demoMax; const pl = PLANS.find(p => p.id === f.plan); return pl ? pl.max : null; }
+
 /* units */
 function unitWord(u, n) {
   const U = UNITS[u] || UNITS.piece;
@@ -1286,7 +1297,8 @@ function rating(fid) {
   return { avg: Math.round(r.reduce((a, b) => a + b.stars, 0) / r.length * 10) / 10, n: r.length };
 }
 
-function ago(t) {
+/* the admin panel replaces this one with its formal wording */
+let ago = t => {
   const d = Date.now() - t;
   if (d < 2 * MIN) return 'دلوقتي';
   if (d < HOUR) { const m = Math.round(d / MIN); return 'من ' + m + (m <= 10 ? ' دقايق' : ' دقيقة'); }
@@ -1298,7 +1310,7 @@ function ago(t) {
   if (d < 30 * DAY) return 'من ' + Math.round(d / (7 * DAY)) + ' أسابيع';
   if (d < 60 * DAY) return 'من شهر';
   return 'من ' + Math.round(d / (30 * DAY)) + ' شهور';
-}
+};
 function activeLabel(t) {
   const d = Date.now() - t;
   if (d < DAY) return 'نشط النهارده';
@@ -1325,7 +1337,7 @@ function seq(seedStr, n, lo, hi) {
 }
 
 /* ---------- images ---------- */
-const imgUrl = (id, w) => 'https://images.unsplash.com/' + id + '?w=' + (w || 600) + '&q=70&auto=format&fit=crop';
+const imgUrl = (id, w) => id.indexOf('data:') === 0 ? id : 'https://images.unsplash.com/' + id + '?w=' + (w || 600) + '&q=70&auto=format&fit=crop';
 /* a picture with a calm fallback: tinted block + icon stays under the image if it fails */
 function pic(id, opts) {
   opts = opts || {};
@@ -1605,6 +1617,8 @@ const DECISIONS = [
     text: 'للعرض بس على بروفايل المصنع: استلام، توصيل، شحن، تصدير. وكاش، تحويل، إنستاباي، عربون. مفيش دفع جوه التطبيق.', opts: ['موافقة', 'مش دلوقتي'], rec: 'موافقة' },
   { id: 'P7', kind: 'prop', at: ['buyer', 'search'], title: 'بحث بالمصانع وآخر نشاط وحماية الأرقام (اقتراح جديد)',
     text: 'تبويبين في البحث: منتجات | مصانع. مؤشر "نشط النهارده". ورقم المصنع مش بيظهر كنص، التواصل بالأزرار بس علشان كل تواصل يتسجل.', opts: ['موافقة', 'مش دلوقتي'], rec: 'موافقة' },
+  { id: 'P8', kind: 'prop', at: ['admin', 'files'], title: 'رفع منتجات كتير مرة واحدة (اقتراح جديد)',
+    text: 'مصنع عنده ألف منتج محتاج حوالي أسبوع لو هيضيفهم واحد واحد. الاقتراح حاجتين: زرار "انسخ المنتج" في الموبايل، ورفع ملف Excel من لوحة الإدارة بدل ما كان في Phase 2. الإدارة بتراجع 3 منتجات من كل ملف، والأسعار اللي بتتغيّر من الملف بتنزل من غير ما كل منتج يرجع للمراجعة.', opts: ['الاتنين في Phase 1', 'النسخ بس، والـ Excel يفضل في Phase 2', 'مش دلوقتي'], rec: 'الاتنين في Phase 1' },
 
   { id: 'R1', kind: 'risk', at: ['factory', 'plan'], title: 'خطر: Apple و Google والدفع من بره التطبيق',
     text: 'الباقة بتفتح مزايا جوه التطبيق، فممكن Apple (Guideline 3.1.1) و Google Play يطلبوا الدفع عن طريقهم. على الآيفون الشاشة دي ممكن تحتاج تتغير. ده تحت البحث ومش بيعطّل باقي الشغل.', opts: [], rec: 'نستنى نتيجة البحث قبل تصميم شاشة الدفع النهائية' }
@@ -1627,6 +1641,8 @@ const STATES = [
   { t: 'الباقات على أندرويد', s: 'اختيار الباقة وبيانات التحويل ورفع الإيصال.', q: 'demo=factory&platform=android&s=plan', img: 'photo-1609143739217-01b60dad1c67', tag: 'Android' },
   { t: 'طلب قطاع إنتاج تاني', s: 'المصنع بيختار القطاع ويكتب ملاحظة ويصوّر خط الإنتاج، والطلب بيروح لطابور التوثيق.', q: 'demo=factory&s=fprofile&sheet=sectorReq', img: 'photo-1616118132534-381148898bb4', tag: 'مصنع' },
   { t: 'المصنع وصل لحد الباقة', s: 'شريط الاستخدام في منتجاتي، ولما يضيف منتج زيادة بنقترح عليه يرقّي.', q: 'demo=limit&s=products&sheet=limit', img: 'photo-1609143739217-01b60dad1c67', tag: 'باقات' },
+  { t: 'نسخ منتج', s: 'بياخد كل بيانات المنتج ما عدا الصور، والمصنع بيغيّر الاسم والصورة والسعر بس.', q: 'demo=factory&s=products&sheet=pmenu&sx=p1', img: 'photo-1581655353564-df123a1eb820', tag: 'مصنع' },
+  { t: 'رفع ألف منتج من Excel', s: 'الإدارة بترفع ملف المصنع، وبتصلّح المشاكل المتكررة مرة واحدة، وبتراجع عيّنة قبل النشر.', q: 'page=products&x=b1', admin: true, img: 'photo-1589793463357-5fb813435467', tag: 'إدارة' },
   { t: 'قطاع مسودة في لوحة الإدارة', s: 'الأغذية والمشروبات: قائمة جاهزية النشر وإدارة الأقسام والأنواع والحقول. لما تنشره يظهر في التطبيق على طول.', q: 'page=cats&sec=s6', admin: true, img: 'photo-1509440159596-0249088772ff', tag: 'لوحة الإدارة' },
   { t: 'عرض الشجرة (Tree View)', s: 'القطاع كرسم شجري: الأقسام وأنواع المنتجات وعدد المنتجات والحقول الديناميكية واختياراتها.', q: 'page=cats&sec=s6&view=tree', admin: true, img: 'photo-1589793463357-5fb813435467', tag: 'لوحة الإدارة' }
 ];
@@ -1638,7 +1654,7 @@ const LINKS = {
   'buyer:review': ['m', 'demo=buyer&s=review&x=f3'], 'buyer:product': ['m', 'demo=buyer&s=product&x=p1'], 'buyer:home': ['m', 'demo=buyer'],
   'buyer:account': ['m', 'demo=buyer&s=account'], 'buyer:contact': ['m', 'demo=buyer&s=product&x=p1&sheet=contact'], 'buyer:search': ['m', 'demo=buyer&s=search&q=تيشيرت'],
   'buyer:factory': ['m', 'demo=buyer&s=factory&x=f1'], 'buyer:delete': ['m', 'demo=buyer&s=delete'],
-  'admin:verify': ['a', 'page=verify&x=f9'], 'admin:staff': ['a', 'page=staff']
+  'admin:verify': ['a', 'page=verify&x=f9'], 'admin:files': ['a', 'page=products&x=b1'], 'admin:staff': ['a', 'page=staff']
 };
 const DEMO_ACC = [
   ['مشتري', '01001234567', 'أحمد سامي'],

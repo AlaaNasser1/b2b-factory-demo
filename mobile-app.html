@@ -880,6 +880,12 @@ h1, h2, h3, .btn { font-weight: 600; }
 .gd-go b { font: 600 15px/1.6 var(--head); color: var(--ink); }
 .gd-ic { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; flex: none; }
 
+/* long lists */
+.pad-x > label.search-field { background: var(--surface); }
+.more-wrap { padding: 16px; }
+.pad-x .more-wrap { padding: 16px 0; }
+.more-wrap small { font-weight: 500; opacity: .75; }
+
 /* ===== how-to guide: the pictures (small pieces of the real app) shared by the app and the admin preview ===== */
 .ga { position: relative; display: grid; place-items: center; width: 100%; height: 300px; border-radius: 24px; background: #F9EAE5; overflow: hidden; color: #15171C; font-size: 13px; line-height: 1.5; text-align: start; }
 .ga > img { width: 100%; height: 100%; object-fit: cover; }
@@ -1612,10 +1618,16 @@ const PAYS = { cash: 'كاش', bank: 'تحويل بنكي', insta: 'إنستاب
 
 const COLOR_NAMES = { '#FFFFFF': 'أبيض', '#111827': 'أسود', '#1E3A8A': 'كحلي', '#9CA3AF': 'رمادي', '#B91C1C': 'أحمر', '#166534': 'أخضر', '#92400E': 'بني', '#D6C7A1': 'بيج', '#2563EB': 'أزرق', '#F59E0B': 'أصفر' };
 
+/* product files the team uploads for factories with big catalogues. The demo file has 1,000 rows, so only its
+   size is stored and the admin builds the rows from it (demoRows in admin/bulk.js) */
+function seedBatches() {
+  return [{ id: 'b1', f: 'f14', file: 'منتجات العاشر للتريكو.xlsx', at: Date.now() - 3 * HOUR, by: 'منى', gen: 1000, ph: {}, fix: {}, skip: {}, done: {}, chk: {} }];
+}
+
 const REJECT_REASONS = {
-  factory: ['الفيديو مش من جوه المصنع', 'الفيديو مش واضح', 'صورة البطاقة مش واضحة', 'الموقع مش مطابق للعنوان', 'ده محل أو مخزن مش مصنع'],
-  product: ['الصور مش واضحة', 'صور من النت مش للمنتج نفسه', 'القسم غلط', 'السعر مش منطقي', 'المنتج مش من تصنيع المصنع'],
-  paper: ['الصورة مش واضحة', 'الورقة منتهية', 'الاسم مش اسم المصنع ولا صاحبه', 'النشاط تجارة مش تصنيع', 'العنوان مختلف']
+  factory: ['الفيديو ليس من داخل المصنع', 'الفيديو غير واضح', 'صورة البطاقة غير واضحة', 'الموقع غير مطابق للعنوان', 'المكان محل أو مخزن وليس مصنعًا'],
+  product: ['الصور غير واضحة', 'الصور من الإنترنت وليست للمنتج نفسه', 'القسم غير صحيح', 'السعر غير منطقي', 'المنتج ليس من تصنيع المصنع'],
+  paper: ['الصورة غير واضحة', 'الورقة منتهية الصلاحية', 'الاسم غير مطابق للمصنع أو صاحبه', 'النشاط تجارة وليس تصنيعًا', 'العنوان مختلف']
 };
 
 const REPORT_REASONS = ['تاجر مش مصنع', 'بيانات أو صور مش حقيقية', 'السعر مختلف عن المكتوب', 'أسلوب تعامل مش كويس', 'حاجة تانية'];
@@ -1654,10 +1666,10 @@ function seedFactories() {
     { id: 'f9', name: 'ورشة الفتح للأحذية', sector: 's4', gov: 'القاهرة', zone: 'جسر السويس', addr: 'شارع المصانع، جسر السويس', status: 'pending', founded: 2020, capacity: '3,000 زوج في الشهر', workers: 9, hours: 'السبت للخميس',
       about: 'صنادل وشباشب حريمي وأطفال.', einvoice: false, certs: [], delivery: ['pickup'], pays: ['cash'], active: T - 6 * HOUR, followers: 0, videoAt: T - 6 * HOUR, gps: true, papers: [], approved: 0, plan: 'free', cover: 'photo-1703304673712-6f6cb3dd32b1',
       ownerName: 'حسام فتحي', submitted: T - 6 * HOUR, since: T - 6 * HOUR,
-      idMatch: { name: 'ورشة النجمة للأحذية', when: '3 نوفمبر 2026', why: 'بيع بضاعة مستوردة على إنها تصنيع محلي' }, gpsNote: 'الموقع مطابق للعنوان (فرق 40 متر)' },
+      idMatch: { name: 'ورشة النجمة للأحذية', when: '3 نوفمبر 2026', why: 'بيع بضاعة مستوردة على أنها تصنيع محلي' }, gpsNote: 'الموقع مطابق للعنوان (فرق 40 متر)' },
     { id: 'f10', name: 'مصنع السلام للأكياس', sector: 's2', gov: 'القليوبية', zone: 'العبور', addr: 'المنطقة الصناعية، العبور', status: 'pending', founded: 2016, capacity: '60 طن في الشهر', workers: 30, hours: 'السبت للخميس',
       about: 'أكياس قمامة وأكياس تغليف أغذية.', einvoice: true, certs: [], delivery: ['pickup', 'ship'], pays: ['bank'], active: T - 1 * DAY, followers: 0, videoAt: T - 1 * DAY, gps: true, papers: ['بطاقة ضريبية'], approved: 0, plan: 'free', cover: 'photo-1716191299945-4c5b89703971',
-      ownerName: 'عادل السلاموني', submitted: T - 1 * DAY, since: T - 9 * DAY, resubmit: 'الفيديو من بره المصنع بس', gpsNote: 'الموقع مطابق للعنوان' }
+      ownerName: 'عادل السلاموني', submitted: T - 1 * DAY, since: T - 9 * DAY, resubmit: 'الفيديو من خارج المصنع فقط', gpsNote: 'الموقع مطابق للعنوان' }
   ];
 }
 
@@ -1954,10 +1966,10 @@ function seedData() {
     ],
     searches: { 'تيشيرت': 412, 'كرتونة شحن': 356, 'علب وجبات': 240, 'هودي': 198, 'شنط ورق': 150, 'غرفة نوم': 132, 'جيرسيه': 101 },
     log: [
-      { who: 'منى', what: 'فتحت صورة بطاقة "ورشة الأمير للجلود"', at: T - 3 * DAY },
-      { who: 'منى', what: 'وثّقت "ورشة الأمير للجلود"', at: T - 3 * DAY },
-      { who: 'دينا', what: 'ضاف حقل "عرض التوب" لـ "أقمشة قطن وجيرسيه"', at: T - 5 * DAY },
-      { who: 'يوسف', what: 'قفل بلاغ عن "الدلتا للبلاستيك"', at: T - 7 * DAY }
+      { who: 'منى', what: 'الاطلاع على بطاقة "ورشة الأمير للجلود"', at: T - 3 * DAY },
+      { who: 'منى', what: 'توثيق "ورشة الأمير للجلود"', at: T - 3 * DAY },
+      { who: 'دينا', what: 'إضافة حقل "عرض التوب" في "أقمشة قطن وجيرسيه"', at: T - 5 * DAY },
+      { who: 'يوسف', what: 'إغلاق بلاغ عن "الدلتا للبلاستيك"', at: T - 7 * DAY }
     ],
     notifs: {
       u1: [
@@ -1974,7 +1986,7 @@ function seedData() {
         { t: 'مبروك! مصنعك بقى مسجّل رسميًا وخد الشارة الدهبي', at: T - 14 * DAY, go: ['verify'], unread: false }
       ]
     },
-    content: { banners: BANNERS.map(b => Object.assign({}, b)), featured: ['f1', 'f3', 'f5', 'f2'], pushes: [{ t: 'خصومات الشتا من مصانع الملابس', aud: 'المهتمين بالملابس', at: T - 6 * DAY, n: 1840 }],
+    content: { banners: BANNERS.map(b => Object.assign({}, b)), featured: ['f1', 'f3', 'f5', 'f2'], pushes: [{ t: 'خصومات الشتا من مصانع الملابس', aud: 'المهتمون بقطاع الملابس والمنسوجات', at: T - 6 * DAY, n: 1840 }],
       pages: { terms: 'باستخدامك لمصنعك إنت موافق إن البيانات اللي بتكتبها صحيحة، وإن الاتفاق والدفع بيتم بينك وبين المصنع مباشرة.', privacy: 'بنحمي بياناتك ومبنشاركهاش مع حد. رقم تليفونك مبيظهرش للمصانع غير لما تتواصل إنت معاهم.', about: 'مصنعك بيوصّلك بالمصانع المصرية مباشرة، من غير وسيط.' } },
     fx: {},
     staffMatrix: null,
@@ -2009,6 +2021,7 @@ function fillHome(d) {
   if (!d.cfg.secOrder) d.cfg.secOrder = HOME_ORDER.slice();
   const known = (d.content.home || []).filter(x => HOME_PARTS.some(p => p.k === x.k));
   if (typeof fillGuides === 'function') fillGuides(d);
+  if (!d.batches) d.batches = seedBatches();
   /* a part added later goes after the one it follows by default, not to the bottom of the page */
   HOME_PARTS.forEach((p, i) => {
     if (known.some(x => x.k === p.k)) return;
@@ -2106,6 +2119,10 @@ function typeLive(tid) { const ti = typeInfo(tid); return !!ti && ti.s.state ===
 const liveFactories = () => D.factories.filter(isLive);
 const isTrusted = f => isLive(f) && (f.trustOverride != null ? !!f.trustOverride : f.approved >= TRUST_N);
 
+/* product limit of the factory's plan; the free period has no limit.
+   f.demoMax only comes from the review page's "plan limit" link, so that state can be shown without 30 dummy products */
+function planMax(f) { if (f.plan === 'free') return null; if (f.demoMax) return f.demoMax; const pl = PLANS.find(p => p.id === f.plan); return pl ? pl.max : null; }
+
 /* units */
 function unitWord(u, n) {
   const U = UNITS[u] || UNITS.piece;
@@ -2140,7 +2157,8 @@ function rating(fid) {
   return { avg: Math.round(r.reduce((a, b) => a + b.stars, 0) / r.length * 10) / 10, n: r.length };
 }
 
-function ago(t) {
+/* the admin panel replaces this one with its formal wording */
+let ago = t => {
   const d = Date.now() - t;
   if (d < 2 * MIN) return 'دلوقتي';
   if (d < HOUR) { const m = Math.round(d / MIN); return 'من ' + m + (m <= 10 ? ' دقايق' : ' دقيقة'); }
@@ -2152,7 +2170,7 @@ function ago(t) {
   if (d < 30 * DAY) return 'من ' + Math.round(d / (7 * DAY)) + ' أسابيع';
   if (d < 60 * DAY) return 'من شهر';
   return 'من ' + Math.round(d / (30 * DAY)) + ' شهور';
-}
+};
 function activeLabel(t) {
   const d = Date.now() - t;
   if (d < DAY) return 'نشط النهارده';
@@ -2179,7 +2197,7 @@ function seq(seedStr, n, lo, hi) {
 }
 
 /* ---------- images ---------- */
-const imgUrl = (id, w) => 'https://images.unsplash.com/' + id + '?w=' + (w || 600) + '&q=70&auto=format&fit=crop';
+const imgUrl = (id, w) => id.indexOf('data:') === 0 ? id : 'https://images.unsplash.com/' + id + '?w=' + (w || 600) + '&q=70&auto=format&fit=crop';
 /* a picture with a calm fallback: tinted block + icon stays under the image if it fails */
 function pic(id, opts) {
   opts = opts || {};
@@ -3109,6 +3127,13 @@ function productCard(p, cls) {
     '<span class="pc-fac"><span>' + esc(f.name) + '</span>' + badgeVerified(f, true) + '</span></button>' +
     '<button type="button" class="fav' + (liked ? ' on' : '') + '" data-a="like" data-x="' + p.id + '" aria-pressed="' + !!liked + '" aria-label="' + (liked ? 'شيل من المفضلة' : 'ضيف للمفضلة') + '">' + ic('heart', 22) + '</button></article>';
 }
+/* long lists open 40 at a time, so a factory with 1,000 products doesn't slow the phone down.
+   S.shown holds how many are open in the list being looked at; another list starts from 40 again */
+const PAGE_N = 40;
+const shownN = key => S.shown && S.shown.k === key ? S.shown.n : PAGE_N;
+const firstOf = (list, key) => list.slice(0, shownN(key));
+function moreBtn(list, key) { const n = shownN(key); return list.length > n ? '<div class="more-wrap"><button type="button" class="btn soft block" data-a="showMore" data-x="' + esc(key) + '">اعرض أكتر <small>' + num(n) + ' من ' + num(list.length) + '</small></button></div>' : ''; }
+A.showMore = el => { const k = el.dataset.x; S.shown = { k: k, n: shownN(k) + PAGE_N }; };
 function productGrid(list) { return '<div class="pgrid">' + list.map(p => productCard(p)).join('') + '</div>'; }
 
 function factoryCard(f) {
@@ -3302,7 +3327,7 @@ SCREENS.buyer.search = () => {
   } else {
     const prods = searchProducts(), facs = searchFactories();
     const isP = S.search.tab === 'products';
-    const list = isP ? prods : facs;
+    const list = isP ? prods : facs, lk = 's' + JSON.stringify([q, f, S.search.sort]);
     const title = searchTitle(f);
     const quick = isP ? [['ready', 'جاهز للتسليم'], ['sample', 'متاح عيّنة'], ['einvoice', 'فاتورة إلكترونية']] : [['einvoice', 'فاتورة إلكترونية']];
     const qOn = k => k === 'ready' ? f.modes.includes('ready') : f[k];
@@ -3311,7 +3336,7 @@ SCREENS.buyer.search = () => {
       quick.map(k => '<button type="button" class="chip' + (qOn(k[0]) ? ' on' : '') + '" data-a="quickF" data-x="' + k[0] + '">' + k[1] + '</button>').join('') +
       (isP ? '<button type="button" class="chip icon" data-a="sheet" data-x="sort">' + ic('sort', 18) + ({ best: 'الأكثر مشاهدة', new: 'الأحدث', price: 'الأقل سعرًا' }[S.search.sort]) + '</button>' : '') + '</div>' +
       (title ? '<div class="res-h"><b>' + esc(title) + '</b><button type="button" class="link" data-a="clearFilters">امسح الفلاتر</button></div>' : '') +
-      (list.length ? (isP ? '<div class="pad-x">' + productGrid(list) + '</div>' : '<div class="flist">' + list.map(factoryRow).join('') + '</div>')
+      (list.length ? (isP ? '<div class="pad-x">' + productGrid(firstOf(list, lk)) + moreBtn(list, lk) + '</div>' : '<div class="flist">' + list.map(factoryRow).join('') + '</div>')
         : emptyState('search', 'مفيش نتايج حاليًا', 'جرّب كلمة تانية أو خفّف الفلاتر', fc ? '<button type="button" class="btn soft" data-a="clearFilters">امسح الفلاتر</button>' : ''));
   }
   return layout({ cls: 'search', top: top, body: body });
@@ -3603,7 +3628,7 @@ SCREENS.buyer.factory = (id) => {
       (rs.length ? rs.map(x => '<article class="review"><div class="rv-h"><span class="av">' + esc(x.by.charAt(0)) + '</span><span><b>' + esc(x.by) + '</b><small>' + esc(x.biz) + ' · ' + ago(x.at) + '</small></span>' + stars(x.stars) + '</div><p>' + esc(x.text) + '</p>' +
         (x.reply ? '<div class="reply"><b>رد المصنع</b><p>' + esc(x.reply) + '</p></div>' : '') + '</article>').join('') : emptyState('star', 'لسه مفيش تقييمات', '')) + '</div>';
   } else {
-    body = prods.length ? '<div class="pad-x top">' + productGrid(prods) + '</div>' : emptyState('box', 'لسه مفيش منتجات', '');
+    body = prods.length ? '<div class="pad-x top">' + productGrid(firstOf(prods, 'fac' + f.id)) + moreBtn(prods, 'fac' + f.id) + '</div>' : emptyState('box', 'لسه مفيش منتجات', '');
   }
   const own = a.fid === f.id;
   return layout({
@@ -3777,9 +3802,6 @@ const STATUS_PILL = { published: ['منشور', 'ok'], review: ['تحت المر
 const KIND_LABEL = { bulk: 'طلب كمية', sample: 'عيّنة', visit: 'زيارة' };
 
 function myProducts() { const f = myF(); return D.products.filter(p => p.f === f.id); }
-/* product limit of the factory's plan; the free period has no limit */
-/* f.demoMax only comes from the review page's "plan limit" link, so that state can be shown without 30 dummy products */
-function planMax(f) { if (f.plan === 'free') return null; if (f.demoMax) return f.demoMax; const pl = PLANS.find(p => p.id === f.plan); return pl ? pl.max : null; }
 function planUse(f) {
   const n = myProducts().length, max = planMax(f);
   const pl = f.plan === 'free' ? null : PLANS.find(p => p.id === f.plan);
@@ -3891,7 +3913,8 @@ SCREENS.factory.products = () => {
   const all = myProducts();
   const cnt = k => all.filter(p => p.status === k).length;
   const fs = [['all', 'الكل', all.length], ['published', 'منشور', cnt('published')], ['review', 'تحت المراجعة', cnt('review')], ['rejected', 'محتاج تعديل', cnt('rejected')], ['hidden', 'مخفي', cnt('hidden')]];
-  const list = all.filter(p => flt === 'all' || p.status === flt).sort((x, y) => (y.status === 'rejected') - (x.status === 'rejected') || y.at - x.at);
+  const big = all.length > 15, q = big ? norm(S.prodQ) : '';
+  const list = all.filter(p => (flt === 'all' || p.status === flt) && (!q || norm(p.name + ' ' + (p.code || '')).includes(q))).sort((x, y) => (y.status === 'rejected') - (x.status === 'rejected') || y.at - x.at);
   const item = p => {
     const st = STATUS_PILL[p.status];
     const mp = minPrice(p);
@@ -3903,9 +3926,9 @@ SCREENS.factory.products = () => {
   const trusted = isTrusted(f);
   return layout({
     top: '<header class="topbar plain"><h1 class="start">منتجاتي</h1><button type="button" class="btn primary sm" data-a="newProduct">' + ic('plus', 18) + ' منتج جديد</button></header>',
-    body: '<div class="chips scroll pad-x top">' + fs.map(x => '<button type="button" class="chip' + (flt === x[0] ? ' on' : '') + '" data-a="prodF" data-x="' + x[0] + '">' + x[1] + ' <small>' + x[2] + '</small></button>').join('') + '</div>' +
+    body: (big ? '<div class="pad-x top"><label class="search-field">' + ic('search', 20) + '<input id="pq" type="search" autocomplete="off" placeholder="دوّر باسم المنتج أو الكود" value="' + esc(S.prodQ || '') + '" data-b="prodQ" data-r="1" aria-label="دوّر في منتجاتك"></label></div>' : '') + '<div class="chips scroll pad-x top">' + fs.map(x => '<button type="button" class="chip' + (flt === x[0] ? ' on' : '') + '" data-a="prodF" data-x="' + x[0] + '">' + x[1] + ' <small>' + x[2] + '</small></button>').join('') + '</div>' +
       planUse(f) + (!trusted && isLive(f) ? '<p class="note-line">' + ic('shield', 16) + ' ' + Math.min(f.approved, TRUST_N) + ' من ' + TRUST_N + ' منتجات اتراجعت. بعدها منتجاتك الجديدة هتنزل على طول.</p>' : '') +
-      (list.length ? '<div class="plist">' + list.map(item).join('') + '</div>' : emptyState('box', flt === 'all' ? 'لسه مضفتش منتجات' : 'مفيش منتجات هنا', '', flt === 'all' ? '<button type="button" class="btn primary" data-a="newProduct">' + ic('plus', 18) + ' ضيف منتج</button>' : '')),
+      (list.length ? '<div class="plist">' + firstOf(list, 'mine' + flt + q).map(item).join('') + '</div>' + moreBtn(list, 'mine' + flt + q) : q ? emptyState('search', 'مفيش منتج بالاسم ده', '') : emptyState('box', flt === 'all' ? 'لسه مضفتش منتجات' : 'مفيش منتجات هنا', '', flt === 'all' ? '<button type="button" class="btn primary" data-a="newProduct">' + ic('plus', 18) + ' ضيف منتج</button>' : '')),
     bottom: tabbar('products')
   });
 };
@@ -3915,6 +3938,7 @@ SHEETS.pmenu = sh => {
   return {
     title: p.name,
     body: '<div class="menu-list"><button type="button" data-a="pmEdit" data-x="' + p.id + '">' + ic('edit', 22) + 'تعديل</button>' +
+      '<button type="button" data-a="pmCopy" data-x="' + p.id + '">' + ic('copy', 22) + 'انسخ المنتج</button>' +
       (p.status === 'published' ? '<button type="button" data-a="pmHide" data-x="' + p.id + '">' + ic('eyeoff', 22) + 'إخفاء من البحث</button>' : '') +
       (p.status === 'hidden' ? '<button type="button" data-a="pmShow" data-x="' + p.id + '">' + ic('eye', 22) + 'إظهار تاني</button>' : '') +
       '<button type="button" data-a="pmPreview" data-x="' + p.id + '">' + ic('search', 22) + 'شوفه زي المشتري</button>' +
@@ -3922,6 +3946,7 @@ SHEETS.pmenu = sh => {
   };
 };
 A.pmEdit = el => { closeSheet(); openEditor(el.dataset.x); };
+A.pmCopy = el => { closeSheet(); newProduct(el.dataset.x); };
 A.pmHide = el => { P(el.dataset.x).status = 'hidden'; closeSheet(); toast('المنتج اتخفى'); };
 A.pmShow = el => { P(el.dataset.x).status = 'published'; closeSheet(); toast('المنتج رجع يظهر'); };
 A.pmPreview = el => { closeSheet(); go('product', el.dataset.x); };
@@ -3932,12 +3957,14 @@ SCREENS.factory.product = SCREENS.buyer.product;
 SCREENS.factory.factory = SCREENS.buyer.factory;
 
 /* ---------- product editor ---------- */
-A.newProduct = () => {
+A.newProduct = () => { newProduct(null); };
+/* from: id of the product to copy */
+function newProduct(from) {
   const f = myF(), max = planMax(f);
   if (!facSectors(f).some(secIsLive)) { toast('القطاع بتاعك متوقف مؤقتًا. كلّم الدعم'); return; }
   if (max && myProducts().length >= max) { openSheet('limit'); return; }
-  openEditor(null);
-};
+  openEditor(null, from);
+}
 SHEETS.limit = () => {
   const f = myF(), pl = PLANS.find(p => p.id === f.plan);
   return {
@@ -3948,12 +3975,19 @@ SHEETS.limit = () => {
 };
 A.limitUp = () => { closeSheet(); go('plan'); };
 A.openEditorBtn = el => { openEditor(el.dataset.x); };
-function openEditor(id) {
+function openEditor(id, from) {
   const f = myF();
   if (id) { const p = P(id); S.draft = Object.assign(clone(p), { _orig: clone(p), priced: !!p.t, t: p.t ? clone(p.t) : [[p.moq, '']] }); S.draft.t[0][0] = p.moq; }
   else {
     const s = SEC(facSectors(f).filter(secIsLive)[0]), c = visCats(s)[0];
     S.draft = { id: null, f: f.id, sector: s.id, cat: c.id, type: visTypes(c)[0].id, name: '', desc: '', unit: s.units[0], moq: '', priced: true, t: [['', '']], lead: '', mode: 'made', sample: 'paid', img: [], v: {} };
+    /* a copy keeps everything except the photos: a buyer must never see one product's photo on another */
+    const src = from && P(from);
+    if (src) {
+      const ti = typeInfo(src.type), open = secIsLive(ti.s.id) && !ti.t.hidden;
+      Object.assign(S.draft, { from: src.name, name: src.name, desc: src.desc || '', lead: src.lead, mode: src.mode, sample: src.sample });
+      if (open) Object.assign(S.draft, { sector: ti.s.id, cat: ti.c.id, type: src.type, unit: src.unit, moq: src.moq, priced: !!src.t, t: src.t ? clone(src.t) : [[src.moq, '']], v: clone(src.v) });
+    }
   }
   if (id) { const ti = typeInfo(S.draft.type); S.draft.sector = ti.s.id; S.draft.cat = ti.c.id; }
   go('edit', id || 'new');
@@ -3988,7 +4022,8 @@ SCREENS.factory.edit = () => {
     return field(esc(x.l), input);
   }).join('');
   const editing = !!d.id, orig = d._orig;
-  const ok = d.name.trim().length > 3 && d.img.length && Number(d.moq) > 0 && (!d.priced || (d.t.every((t, i) => (i === 0 || Number(t[0]) > 0) && Number(t[1]) > 0) && !tq.some(Boolean)));
+  const sameName = !editing && d.from && norm(d.name) === norm(d.from);
+  const ok = d.name.trim().length > 3 && !sameName && d.img.length && Number(d.moq) > 0 && (!d.priced || (d.t.every((t, i) => (i === 0 || Number(t[0]) > 0) && Number(t[1]) > 0) && !tq.some(Boolean)));
   const trusted = isTrusted(f);
   let note = '';
   if (!isLive(f)) note = 'المنتج هيظهر للمشترين بعد توثيق مصنعك.';
@@ -3997,10 +4032,10 @@ SCREENS.factory.edit = () => {
   const btn = editing ? 'احفظ التعديلات' : (trusted ? 'انشر المنتج' : 'ابعت للمراجعة');
   return layout({
     cls: 'editor',
-    top: topbar(editing ? 'تعديل المنتج' : 'منتج جديد'),
+    top: topbar(editing ? 'تعديل المنتج' : d.from ? 'نسخة من منتج' : 'منتج جديد'),
     body: '<div class="pad">' + (editing && orig.status === 'rejected' ? '<div class="banner bad">' + ic('alert', 20) + '<span>' + esc(orig.reason) + '</span></div>' : '') +
       '<section class="ed-card"><h2>الصور</h2>' + photos + '</section>' +
-      '<section class="ed-card"><h2>بيانات المنتج</h2>' + field('اسم المنتج', '<input id="d-name" type="text" value="' + esc(d.name) + '" data-b="draft.name" data-r="1" placeholder="مثلًا: تيشيرت قطن سادة رجالي">') +
+      '<section class="ed-card"><h2>بيانات المنتج</h2>' + field('اسم المنتج', '<input id="d-name" type="text" value="' + esc(d.name) + '" data-b="draft.name" data-r="1" placeholder="مثلًا: تيشيرت قطن سادة رجالي">', sameName ? 'غيّر الاسم عشان المشتري يفرّق بين المنتجين.' : '') +
       field('القطاع', secs.length > 1 ? sel('draft.sector', secs.map(id => opt(id, SEC(id).name, id === d.sector)).join(''), 'dSector', 'القطاع')
         : '<div class="locked">' + ic('lock', 16) + '<span>' + esc(s.name) + '</span></div>', 'منتجاتك بتتضاف في القطاع اللي مصنعك اتوثّق عليه. <button type="button" class="link" data-a="sectorReqGo">محتاج قطاع تاني؟</button>') +
       '<div class="grid2">' + field('القسم', sel('draft.cat', cats.map(x => opt(x.id, x.name, x.id === d.cat)).join(''), 'dCat', 'القسم')) + field('نوع المنتج', sel('draft.type', types.map(x => opt(x.id, x.name, x.id === d.type)).join(''), 'dType', 'نوع المنتج')) + '</div>' +
