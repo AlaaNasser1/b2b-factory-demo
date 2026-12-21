@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>مصنعك · اسأل عن المشروع</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239E3B26'/%3E%3Cpath d='M7 24V13l5.5 3.5V13l5.5 3.5V9l7 3.5V24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #F5F6F8; --surface: #fff; --ink: #0F172A; --ink2: #334155; --muted: #56637A; --line: #E2E8F0; --primary: #9E3B26; --primary-50: #F9EAE5; --btn: #15171C; --btn-d: #2B2E36; --bad: #C2143A; --head: Alexandria, 'IBM Plex Sans Arabic', Tahoma, sans-serif; --font: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif; color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; font-family: var(--font); font-size: 16px; line-height: 1.75; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, textarea, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
+svg { flex: none; }
+.wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+/* header */
+.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { max-width: 1080px; min-height: 64px; display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; margin-inline-end: auto; }
+.brand b { display: block; font-family: var(--head); font-size: 16px; line-height: 1.4; }
+.brand small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.top nav { display: flex; gap: 4px; }
+.top nav a { padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: 14px; color: var(--ink2); white-space: nowrap; }
+.top nav a:hover { background: var(--primary-50); color: var(--primary); }
+.new { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.new:hover { border-color: var(--primary); color: var(--primary); }
+
+/* first screen */
+main { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable both-edges; }
+main > .wrap { padding-top: 24px; padding-bottom: 24px; }
+#start { padding-top: 4vh; }
+#start h1 { font-family: var(--head); font-size: 30px; line-height: 1.45; }
+#start > p { color: var(--ink2); margin-top: 6px; }
+#start .note { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--primary-50); font-size: 15px; }
+.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+.quick button { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 112px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; font-weight: 600; line-height: 1.6; transition: border-color .15s; }
+.quick button:hover { border-color: var(--primary); }
+.quick svg { color: var(--primary); }
+
+/* podcast */
+.pod { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.pod .play { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; flex: none; }
+.pod-b { flex: 1; min-width: 0; }
+.pod-b b { display: block; font-family: var(--head); font-weight: 600; font-size: 15px; }
+.pod-t { display: flex; align-items: center; gap: 10px; direction: ltr; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pod-t input { flex: 1; min-width: 0; height: 24px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.pod .rate { min-width: 48px; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; font-weight: 600; text-align: center; direction: ltr; }
+
+/* conversation */
+.me { width: fit-content; max-width: 85%; margin: 28px auto 14px 0; padding: 10px 16px; background: var(--primary-50); border-radius: 16px 16px 16px 4px; font-weight: 500; white-space: pre-wrap; overflow-wrap: anywhere; scroll-margin-top: 16px; }
+.me:first-child { margin-top: 0; }
+.ans { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px 10px; overflow-wrap: anywhere; }
+.ans h2, .ans h3, .ans h4 { font-family: var(--head); font-weight: 600; line-height: 1.5; margin: 18px 0 6px; font-size: 16px; }
+.ans h2 { font-size: 19px; }
+.ans h3 { font-size: 17px; }
+.ans p { margin: 10px 0; }
+.ans .md > :first-child { margin-top: 0; }
+.ans ul, .ans ol { margin: 8px 0; padding-inline-start: 24px; }
+.ans li { margin: 5px 0; }
+.ans li::marker { color: var(--primary); font-weight: 600; }
+.ans code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: var(--bg); border-radius: 5px; padding: 1px 5px; }
+.ans hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+.tbl { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 12px; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.tbl th, .tbl td { text-align: start; padding: 9px 12px; vertical-align: top; min-width: 110px; }
+.tbl th { background: var(--bg); font-weight: 600; }
+.tbl td { border-top: 1px solid var(--line); }
+.screen { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; margin: 4px 0; padding: 6px 14px; background: var(--btn); color: #fff; border-radius: 10px; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.screen:hover { background: var(--btn-d); }
+.lbl { margin-inline-end: 10px; }
+.ans-f { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 14px; }
+.ans-f button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 8px; margin-inline-start: -8px; color: var(--ink2); font-weight: 600; font-size: 14px; }
+.ans-f button:hover { color: var(--primary); }
+.err { padding-bottom: 18px; }
+.err p { margin: 0 0 12px; }
+.again { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; background: var(--btn); color: #fff; border-radius: 10px; font-weight: 600; font-size: 15px; }
+.wait { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; color: var(--ink2); }
+.dots { display: inline-flex; gap: 5px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); animation: dot 1.2s infinite ease-in-out; }
+.dots i:nth-child(2) { animation-delay: .15s; }
+.dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 60%, 100% { opacity: .25; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+
+/* question bar */
+footer { background: var(--surface); border-top: 1px solid var(--line); padding: 12px 0 calc(8px + env(safe-area-inset-bottom)); }
+.box { display: flex; align-items: flex-end; gap: 8px; padding: 6px; border: 1px solid #CBD5E1; border-radius: 16px; background: var(--surface); }
+.box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-50); }
+textarea { flex: 1; min-width: 0; resize: none; border: 0; outline: 0; background: none; padding: 8px 10px; line-height: 1.75; max-height: 148px; overflow-y: auto; }
+textarea:focus-visible { outline: 0; }
+textarea::placeholder { color: var(--muted); opacity: 1; }
+#send { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--btn); color: #fff; flex: none; }
+#send:hover { background: var(--btn-d); }
+#send:disabled { background: var(--line); color: var(--muted); }
+.foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 13px; color: var(--muted); }
+#count.max { color: var(--bad); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .top .wrap { flex-wrap: wrap; row-gap: 0; padding-top: 10px; }
+  .top nav { order: 3; width: calc(100% + 16px); margin: 4px -8px; justify-content: space-between; }
+  .top nav a { padding: 8px; min-height: 40px; }
+  main > .wrap { padding-top: 18px; padding-bottom: 18px; }
+  #start { padding-top: 0; }
+  #start h1 { font-size: 23px; }
+  .quick { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .quick button { min-height: 104px; padding: 12px; gap: 10px; font-size: 15px; }
+  .ans { padding: 14px 16px 8px; }
+  .me { max-width: 92%; }
+}
+@media (prefers-reduced-motion: reduce) { .dots i { animation: none; opacity: .6; } }
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="ask.html"><svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#9E3B26"/><path d="M7 24V13l5.5 3.5V13l5.5 3.5V9l7 3.5V24z" fill="#fff"/><rect x="20.4" y="19.5" width="2.6" height="2.2" rx=".6" fill="#F0B429"/></svg><span><b>مصنعك</b><small>اسأل عن المشروع</small></span></a>
+  <nav aria-label="صفحات المشروع"><a href="mobile-app.html" target="_blank" rel="noopener">التطبيق</a><a href="admin-panel.html" target="_blank" rel="noopener">لوحة الإدارة</a><a href="preview-states.html">دليل المراجعة</a></nav>
+  <button type="button" class="new" id="new"></button>
+</div></header>
+<main id="main"><div class="wrap">
+  <section id="start">
+    <h1>اسأل عن أي تفصيلة في مصنعك</h1>
+    <p>اكتب سؤالك بطريقتك، أو ابدأ بواحد من الأسئلة دي.</p>
+    <p class="note" id="note" hidden>المساعد لسه بيتجهّز. لحد ما يشتغل، أي سؤال هيطلع له رد تجريبي يوضّح شكل الإجابة.</p>
+    <div class="quick" id="quick"></div>
+    <div id="pod"></div>
+  </section>
+  <div id="log" role="log" aria-live="polite" aria-label="المحادثة"></div>
+</div></main>
+<footer><form class="wrap" id="form">
+  <div class="box"><textarea id="q" rows="1" maxlength="600" placeholder="اكتب سؤالك عن المشروع" aria-label="سؤالك" enterkeyhint="send"></textarea><button type="submit" id="send" aria-label="ابعت السؤال" disabled></button></div>
+  <p class="foot"><span>الإجابات من ملفات المشروع المعتمدة فقط.</span><span id="count" hidden></span></p>
+</form></footer>
+<script>
+/* The assistant's address: paste the Worker URL here, then run node src/build.mjs. Empty = a trial answer. */
+const ASSISTANT_URL = 'https://masnaak-assistant.alaanasser.workers.dev';
+
+/* Set by the build: true when deploy/podcast.mp3 exists */
+const HAS_PODCAST = false;
+
+const MAX = 600, WAIT = 160000, STORE = 'masnaak-ask';
+const QUICK = [
+  ['shield', 'إزاي بنمنع التجار؟'],
+  ['upload', 'المصنع بيرفع 1000 منتج إزاي؟'],
+  ['badge', 'الفرق بين موثق وموثوق ومسجل رسميا؟'],
+  ['list', 'إيه القرارات المطلوبة مننا دلوقتي؟'],
+  ['clock', 'إيه اللي مأجل للمرحلة التانية؟'],
+  ['coins', 'التطبيق بيكسب منين؟']
+];
+const TRIAL = `## رد تجريبي
+المساعد لسه متوصلش، والكلام ده مثال لشكل الإجابة بس.
+
+- **الإجابة الأول:** في جملة أو اتنين واضحين.
+- **التفاصيل بعدها:** نقاط قصيرة.
+
+| النقطة | الحالة |
+| --- | --- |
+| قرار متفق عليه | نهائي |
+| اقتراح جديد | مستني رأي العميل |
+
+ولو السؤال عن شاشة، بيظهر زرار يفتحها:
+
+[منتجات المصنع](mobile-app.html?demo=factory&s=products)
+
+[ملف منتجات Excel](admin-panel.html?page=products&x=b1)`;
+
+const ICONS = {
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  upload: '<path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v4h16v-4"/>',
+  badge: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  coins: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  send: '<path d="M12 20V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  open: '<path d="M10 5H5v14h14v-5"/><path d="M14 4h6v6"/><path d="M20 4l-9 9"/>',
+  play: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
+  pause: '<path d="M8 6v12M16 6v12" stroke-width="4"/>'
+};
+const $ = id => document.getElementById(id);
+const icon = (n, s = 20) => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`; return t.content.firstChild; };
+/* Builds an element from text and other elements only. Answers never go through innerHTML, so nothing in them can run. */
+function el(tag, cls, ...kids) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null)); return e; }
+const button = (cls, act, ...kids) => { const b = el('button', cls, ...kids); b.type = 'button'; b.onclick = act; return b; };
+
+/* ---------- answer text: headings, lists, bold, code, tables, screen buttons ---------- */
+const SITE = 'https://alaanasser1.github.io/b2b-factory-demo/';
+const PAGES = { 'mobile-app.html': 'افتح الشاشة في التطبيق', 'admin-panel.html': 'افتح الشاشة في لوحة الإدارة', 'preview-states.html': 'افتح دليل المراجعة' };
+/* only the project's own pages become buttons; any other address stays plain text */
+function screenOf(url) {
+  let u; try { u = new URL(url, SITE); } catch { return null; }
+  if (!u.href.startsWith(SITE)) return null;
+  const page = u.href.slice(SITE.length).split(/[?#]/)[0];
+  return Object.hasOwn(PAGES, page) ? { href: page + u.search, label: PAGES[page] } : null;
+}
+function screenButton(s, name) {
+  const a = el('a', 'screen', icon('open', 18), s.label); a.href = s.href; a.target = '_blank'; a.rel = 'noopener';
+  if (name) a.setAttribute('aria-label', s.label + ': ' + name);
+  return a;
+}
+const INLINE = /\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*(.+?)\*\*|`([^`]+)`|((?:https?:\/\/|(?:mobile-app|admin-panel|preview-states)\.html)[^\s<>()[\]|"'*`]*)/g;
+function inline(text, into) {
+  let at = 0;
+  for (const m of text.matchAll(INLINE)) {
+    let url = m[2] || m[5], tail = '';
+    into.append(text.slice(at, m.index)); at = m.index + m[0].length;
+    if (m[3]) into.append(inline(m[3], el('strong')));
+    else if (m[4]) { const s = /\.html/.test(m[4]) && screenOf(m[4]); into.append(s ? screenButton(s) : el('code', '', m[4])); }
+    else {
+      if (m[5]) { const t = /[.,،؛:!؟]+$/.exec(url); if (t) { tail = t[0]; url = url.slice(0, -tail.length); } }
+      const s = screenOf(url), name = (m[1] || '').replace(/[*`]/g, '').trim(), named = name && !/^(https?:|افتح)|\.html/.test(name);
+      if (s) into.append(...(named ? [el('span', 'lbl', name)] : []), screenButton(s, named && name));
+      else into.append((name && name !== url ? name + ' ' : '') + url + tail);
+    }
+  }
+  into.append(text.slice(at));
+  return into;
+}
+const ITEM = /^(\s*)(?:([-*•])|(\d+)[.)])\s+(.*)$/;
+const RULE = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+const row = (line, tag, n) => { const c = cells(line); return el('tr', '', ...Array.from({ length: n }, (_, k) => inline(c[k] || '', el(tag)))); };
+function markdown(text) {
+  const out = el('div', 'md'), lines = text.replace(/\r/g, '').split('\n');
+  let para = null, stack = [];            // stack: the open lists, outer to inner
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i], next = lines[i + 1] || '', h = /^\s*(#{1,6})\s+(.*?)\s*#*\s*$/.exec(l), item = ITEM.exec(l);
+    if (!l.trim()) { para = null; if (!ITEM.test(next) && !/^\s{2,}\S/.test(next)) stack = []; continue; }
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { para = null; stack = []; out.append(el('hr')); continue; }
+    if (item) {
+      para = null;
+      const depth = item[1].length, tag = item[3] ? 'ol' : 'ul';
+      while (stack.length && stack.at(-1).depth > depth) stack.pop();
+      let top = stack.at(-1);
+      if (top && top.depth === depth && top.list.localName !== tag) { stack.pop(); top = null; }
+      if (!top || top.depth < depth) {
+        const parent = stack.at(-1), list = el(tag);
+        if (item[3] && item[3] !== '1') list.start = Number(item[3]);
+        (parent ? parent.list.lastElementChild : out).append(list);
+        stack.push(top = { depth, list });
+      }
+      top.list.append(inline(item[4], el('li')));
+      continue;
+    }
+    if (stack.length && /^\s{2,}\S/.test(l)) { const li = stack.at(-1).list.lastElementChild; li.append(el('br')); inline(l.trim(), li); continue; }
+    stack = [];
+    if (h) { para = null; out.append(inline(h[2], el('h' + Math.min(4, Math.max(2, h[1].length))))); continue; }
+    if (l.includes('|') && next.includes('|') && RULE.test(next)) {
+      para = null;
+      const n = cells(l).length, body = el('tbody');
+      for (i += 2; i < lines.length && lines[i].includes('|'); i++) body.append(row(lines[i], 'td', n));
+      i--;
+      out.append(el('div', 'tbl', el('table', '', el('thead', '', row(l, 'th', n)), body)));
+      continue;
+    }
+    const t = l.replace(/^\s*>\s?/, '').trim();
+    if (para) { para.append(el('br')); inline(t, para); }
+    else { para = inline(t, el('p')); out.append(para); }
+  }
+  return out;
+}
+/* what "copy" gives: plain text that reads well in a message, with full screen addresses */
+const plain = text => text.split('\n').filter(l => !(l.includes('|') && RULE.test(l)))
+  .map(l => /^\s*\|.*\|\s*$/.test(l) ? cells(l).join(' | ') : l.replace(/^\s*#+\s+/, '')).join('\n')
+  .replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (m, name, url) => { const s = screenOf(url); return name + ': ' + (s ? SITE + s.href : url); })
+  .replace(/\*\*|`/g, '').trim();
+
+/* ---------- conversation ---------- */
+/* kept in this tab only, so it is still there after opening a screen and coming back */
+let chat = { list: [], id: null }, running = null, audio = null;
+try { const s = JSON.parse(sessionStorage.getItem(STORE)); if (Array.isArray(s?.list)) chat = s; } catch { /* start fresh */ }
+const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify(chat)); } catch { /* storage is off */ } };
+
+async function copy(text, b) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = el('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  b.replaceChildren(icon('check', 18), 'اتنسخت'); setTimeout(() => b.replaceChildren(icon('copy', 18), 'نسخ الإجابة'), 1800);
+}
+function answerCard(m) {
+  const b = button('', () => copy(plain(m.text), b), icon('copy', 18), 'نسخ الإجابة');
+  return el('article', 'ans', markdown(m.text), el('div', 'ans-f', b, m.trial ? el('span', '', 'رد تجريبي') : null));
+}
+const card = m => m.me ? el('div', 'me', m.me) : answerCard(m);
+function sync() {
+  const q = $('q'), first = !chat.list.length && !$('log').childElementCount;
+  $('start').hidden = !first; $('new').hidden = first;
+  $('send').disabled = !!running || !q.value.trim();
+  q.style.height = 'auto'; q.style.height = q.scrollHeight + 'px';
+  $('count').hidden = q.value.length < MAX - 100; $('count').textContent = q.value.length + ' / ' + MAX; $('count').classList.toggle('max', q.value.length >= MAX);
+}
+async function request(question, signal) {
+  if (!ASSISTANT_URL) { await new Promise(r => setTimeout(r, 700)); return { text: TRIAL, trial: true }; }
+  const res = await fetch(ASSISTANT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal, body: JSON.stringify({ question, previous_interaction_id: chat.id || undefined }) });
+  const data = await res.json();
+  if (!res.ok || !data.text) throw Object.assign(new Error('no answer'), { say: data.error });
+  return data;
+}
+async function ask(question) {
+  question = question.trim().slice(0, MAX);
+  if (!question || running) return;
+  const mine = running = new AbortController(), late = setTimeout(() => mine.abort(), WAIT);
+  const bubble = card({ me: question }), wait = el('div', 'ans wait', el('span', 'dots', el('i'), el('i'), el('i')), 'بندوّر في ملفات المشروع');
+  $('log').append(bubble, wait);
+  const slow = setTimeout(() => { wait.lastChild.textContent = 'لسه بندوّر، الإجابة بتاخد وقت أطول من العادي'; }, 15000); $('q').value = ''; sync(); bubble.scrollIntoView({ block: 'start' });
+  audio?.pause();                        // its card is hidden during a conversation
+  let result;
+  try {
+    const r = await request(question, mine.signal);
+    if (running !== mine) return;
+    const m = { text: r.text, trial: r.trial };
+    chat.id = r.interaction_id || null; chat.list.push({ me: question }, m); save();
+    result = answerCard(m);
+  } catch (e) {
+    if (running !== mine) return;
+    const again = button('again', () => { if (running) return; bubble.remove(); result.remove(); ask(question); }, 'جرّب تاني');
+    result = el('article', 'ans err', el('p', '', e.say || 'الإجابة موصلتش. اتأكد من النت وجرّب تاني.'), again);
+  } finally { clearTimeout(late); clearTimeout(slow); if (running === mine) running = null; }
+  wait.replaceWith(result); sync(); bubble.scrollIntoView({ block: 'start' });
+}
+function fresh() {
+  const r = running; running = null; if (r) r.abort();
+  chat = { list: [], id: null }; save(); $('log').replaceChildren(); $('q').value = ''; sync(); $('main').scrollTop = 0; $('q').focus();
+}
+
+/* ---------- project podcast (optional) ---------- */
+function podcast() {
+  const a = audio = new Audio('podcast.mp3'), box = el('section', 'pod'), time = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const now = el('span', '', '0:00'), all = el('span'), bar = el('input'), RATES = [1, 1.25, 1.5];
+  a.preload = 'metadata'; bar.type = 'range'; bar.min = 0; bar.step = 'any'; bar.value = 0; bar.setAttribute('aria-label', 'مكان التشغيل');
+  const play = button('play', () => a.paused ? a.play().catch(() => {}) : a.pause());
+  const rate = button('rate', () => { a.playbackRate = RATES[(RATES.indexOf(a.playbackRate) + 1) % RATES.length]; rate.textContent = a.playbackRate + '×'; }, '1×');
+  rate.setAttribute('aria-label', 'سرعة التشغيل');
+  const state = () => { play.replaceChildren(icon(a.paused ? 'play' : 'pause', 24)); play.setAttribute('aria-label', a.paused ? 'شغّل الملخص' : 'وقّف الملخص'); };
+  a.onplay = a.onpause = state; state();
+  a.onloadedmetadata = () => { bar.max = a.duration; all.textContent = time(a.duration); $('pod').replaceChildren(box); };
+  a.ontimeupdate = () => { bar.value = a.currentTime; now.textContent = time(a.currentTime); };
+  bar.oninput = () => { a.currentTime = bar.value; };
+  a.onerror = () => box.remove();
+  box.append(play, el('div', 'pod-b', el('b', '', 'اسمع ملخص المشروع الصوتي'), el('div', 'pod-t', now, bar, all)), rate);
+}
+
+/* ---------- start ---------- */
+$('new').append(icon('plus', 18), 'محادثة جديدة'); $('new').onclick = fresh;
+$('send').append(icon('send', 22));
+$('quick').append(...QUICK.map(([i, t]) => button('', () => ask(t), icon(i, 22), el('span', '', t))));
+$('note').hidden = !!ASSISTANT_URL;
+$('q').oninput = sync;
+$('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask($('q').value); } };
+$('form').onsubmit = e => { e.preventDefault(); ask($('q').value); };
+$('log').append(...chat.list.map(card)); sync();
+[...document.querySelectorAll('.me')].at(-1)?.scrollIntoView({ block: 'start' });
+if (HAS_PODCAST) podcast();
+
+</script>
+</body>
+</html>

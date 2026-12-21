@@ -82,7 +82,7 @@ h2 { font-size: 20px; margin-bottom: 14px; }
 .btn { display: inline-flex; align-items: center; gap: 6px; background: var(--ink); color: #fff; font-weight: 600; padding: 10px 16px; border-radius: 10px; }
 footer { color: var(--muted); font-size: 13px; padding-top: 28px; padding-bottom: 40px; text-align: center; }
 @media (max-width: 900px) { .states, .accs { grid-template-columns: 1fr 1fr; } .decs, .apps { grid-template-columns: 1fr; } .top nav a span { display: none; } }
-@media (max-width: 520px) { .states { grid-template-columns: 1fr; } .hero h1 { font-size: 24px; } .top nav { display: none; } }
+@media (max-width: 520px) { .states { grid-template-columns: 1fr; } .hero h1 { font-size: 24px; } .top nav a:not(.ask) { display: none; } .top .brand small { white-space: nowrap; } .top nav a.ask svg { display: none; } .top nav a.ask { white-space: nowrap; background: var(--primary-50); color: var(--primary); } }
 
 </style>
 </head>
@@ -1675,7 +1675,7 @@ function renderReview() {
   const el = document.getElementById('review');
   el.innerHTML =
     '<header class="top"><div class="wrap"><div class="brand">' + mark() + '<span><b>مصنعك</b><small>نسخة العرض · ديسمبر 2026</small></span></div>' +
-    '<nav><a href="mobile-app.html" target="_blank" rel="noopener">' + ic('phone', 16) + ' التطبيق</a><a href="admin-panel.html" target="_blank" rel="noopener">' + ic('chart', 16) + ' لوحة الإدارة</a></nav></div></header>' +
+    '<nav><a href="mobile-app.html" target="_blank" rel="noopener">' + ic('phone', 16) + ' التطبيق</a><a href="admin-panel.html" target="_blank" rel="noopener">' + ic('chart', 16) + ' لوحة الإدارة</a><a class="ask" href="ask.html">' + ic('info', 16) + ' اسأل عن المشروع</a></nav></div></header>' +
     '<main class="wrap">' +
     '<section class="hero"><h1>دليل مراجعة النسخة التجريبية</h1><p>افتح التطبيق على موبايلك وجرّبه كأنه متسطّب. الصفحة دي فيها كل الحالات اللي صعب توصلها بسرعة، والقرارات اللي مستنية رأيك.</p>' +
     '<div class="apps"><a class="app" href="mobile-app.html" target="_blank" rel="noopener"><span class="ai">' + ic('phone', 26) + '</span><span><b>تطبيق الموبايل</b><small>للمشترين والمصانع. الأفضل تفتحه من الموبايل.</small></span>' + ic('fwd', 18) + '</a>' +
