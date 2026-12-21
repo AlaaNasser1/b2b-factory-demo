@@ -37,25 +37,28 @@ svg { flex: none; }
 .new { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 600; font-size: 14px; white-space: nowrap; }
 .new:hover { border-color: var(--primary); color: var(--primary); }
 
-/* first screen */
-main { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable both-edges; }
+/* first screen: title, question box and the sources line together in the middle of the page */
+main { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable both-edges; display: flex; flex-direction: column; }
 main > .wrap { padding-top: 24px; padding-bottom: 24px; }
-#start { padding-top: 4vh; }
-#start h1 { font-family: var(--head); font-size: 30px; line-height: 1.45; }
-#start > p { color: var(--ink2); margin-top: 6px; }
+body.home { grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1.25fr); }
+body.home::after { content: ''; }
+body.home main > .wrap { margin-top: auto; padding-bottom: 0; }
+body.home .wrap { max-width: 740px; }
+#start { text-align: center; }
+#start h1 { font-family: var(--head); font-size: 34px; line-height: 1.4; text-wrap: balance; }
+#start > p { color: var(--ink2); font-size: 17px; margin: 10px auto 0; max-width: 560px; text-wrap: balance; }
 #start .note { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--primary-50); font-size: 15px; }
-.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
-.quick button { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 112px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; font-weight: 600; line-height: 1.6; transition: border-color .15s; }
-.quick button:hover { border-color: var(--primary); }
-.quick svg { color: var(--primary); }
 
-/* podcast */
-.pod { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+/* podcast: under the question box, on the first screen only */
+body:not(.home) #pod { display: none; }
+.pod { animation: show .4s ease-out; }
+@keyframes show { from { opacity: 0; transform: translateY(4px); } }
+.pod { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
 .pod .play { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; flex: none; }
 .pod-b { flex: 1; min-width: 0; }
 .pod-b b { display: block; font-family: var(--head); font-weight: 600; font-size: 15px; }
 .pod-t { display: flex; align-items: center; gap: 10px; direction: ltr; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.pod-t input { flex: 1; min-width: 0; height: 24px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.pod-t input { flex: 1; width: 0; min-width: 0; height: 24px; margin: 0; accent-color: var(--primary); cursor: pointer; }
 .pod .rate { min-width: 48px; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; font-weight: 600; text-align: center; direction: ltr; }
 
 /* conversation */
@@ -105,43 +108,46 @@ textarea::placeholder { color: var(--muted); opacity: 1; }
 #send:disabled { background: var(--line); color: var(--muted); }
 .foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 13px; color: var(--muted); }
 #count.max { color: var(--bad); font-weight: 600; }
+body.home footer { background: none; border: 0; padding-top: 28px; }
+body.home .box { padding: 10px; border-color: var(--line); border-radius: 20px; box-shadow: 0 10px 30px rgba(15, 23, 42, .08), 0 1px 3px rgba(15, 23, 42, .06); }
+body.home .box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-50), 0 10px 30px rgba(15, 23, 42, .08); }
+body.home textarea { min-height: 64px; padding: 8px 12px; }
+body.home .foot { justify-content: center; margin-top: 12px; }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
   .top .wrap { flex-wrap: wrap; row-gap: 0; padding-top: 10px; }
-  .top nav { order: 3; width: calc(100% + 16px); margin: 4px -8px; justify-content: space-between; }
+  .top nav { order: 3; width: calc(100% + 16px); margin: 4px -8px; }
   .top nav a { padding: 8px; min-height: 40px; }
   main > .wrap { padding-top: 18px; padding-bottom: 18px; }
-  #start { padding-top: 0; }
-  #start h1 { font-size: 23px; }
-  .quick { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-  .quick button { min-height: 104px; padding: 12px; gap: 10px; font-size: 15px; }
+  #start h1 { font-size: 25px; }
+  #start > p { font-size: 16px; }
+  body.home footer { padding-top: 22px; }
   .ans { padding: 14px 16px 8px; }
   .me { max-width: 92%; }
 }
-@media (prefers-reduced-motion: reduce) { .dots i { animation: none; opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .dots i { animation: none; opacity: .6; } .pod { animation: none; } }
 
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="ask.html"><svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#9E3B26"/><path d="M7 24V13l5.5 3.5V13l5.5 3.5V9l7 3.5V24z" fill="#fff"/><rect x="20.4" y="19.5" width="2.6" height="2.2" rx=".6" fill="#F0B429"/></svg><span><b>مصنعك</b><small>اسأل عن المشروع</small></span></a>
-  <nav aria-label="صفحات المشروع"><a href="mobile-app.html" target="_blank" rel="noopener">التطبيق</a><a href="admin-panel.html" target="_blank" rel="noopener">لوحة الإدارة</a><a href="preview-states.html">دليل المراجعة</a></nav>
+  <nav aria-label="صفحات المشروع"><a href="mobile-app.html" target="_blank" rel="noopener">التطبيق</a><a href="admin-panel.html" target="_blank" rel="noopener">لوحة الإدارة</a></nav>
   <button type="button" class="new" id="new"></button>
 </div></header>
 <main id="main"><div class="wrap">
   <section id="start">
-    <h1>اسأل عن أي تفصيلة في مصنعك</h1>
-    <p>اكتب سؤالك بطريقتك، أو ابدأ بواحد من الأسئلة دي.</p>
+    <h1>اسأل عن أي حاجة في مصنعك</h1>
+    <p>المساعد فاهم كل تفاصيل التطبيق ولوحة الإدارة، وبيفتح الشاشة اللي بتسأل عنها على طول.</p>
     <p class="note" id="note" hidden>المساعد لسه بيتجهّز. لحد ما يشتغل، أي سؤال هيطلع له رد تجريبي يوضّح شكل الإجابة.</p>
-    <div class="quick" id="quick"></div>
-    <div id="pod"></div>
   </section>
   <div id="log" role="log" aria-live="polite" aria-label="المحادثة"></div>
 </div></main>
 <footer><form class="wrap" id="form">
-  <div class="box"><textarea id="q" rows="1" maxlength="600" placeholder="اكتب سؤالك عن المشروع" aria-label="سؤالك" enterkeyhint="send"></textarea><button type="submit" id="send" aria-label="ابعت السؤال" disabled></button></div>
+  <div class="box"><textarea id="q" rows="1" maxlength="600" placeholder="اكتب أي سؤال عن المشروع... مثلًا: المصنع بيسجّل إزاي؟ أو إيه شروط التوثيق؟" aria-label="سؤالك" enterkeyhint="send"></textarea><button type="submit" id="send" aria-label="ابعت السؤال" disabled></button></div>
   <p class="foot"><span>الإجابات من ملفات المشروع المعتمدة فقط.</span><span id="count" hidden></span></p>
+  <div id="pod"></div>
 </form></footer>
 <script>
 /* The assistant's address: paste the Worker URL here, then run node src/build.mjs. Empty = a trial answer. */
@@ -151,14 +157,6 @@ const ASSISTANT_URL = 'https://masnaak-assistant.alaanasser.workers.dev';
 const HAS_PODCAST = false;
 
 const MAX = 600, WAIT = 160000, STORE = 'masnaak-ask';
-const QUICK = [
-  ['shield', 'إزاي بنمنع التجار؟'],
-  ['upload', 'المصنع بيرفع 1000 منتج إزاي؟'],
-  ['badge', 'الفرق بين موثق وموثوق ومسجل رسميا؟'],
-  ['list', 'إيه القرارات المطلوبة مننا دلوقتي؟'],
-  ['clock', 'إيه اللي مأجل للمرحلة التانية؟'],
-  ['coins', 'التطبيق بيكسب منين؟']
-];
 const TRIAL = `## رد تجريبي
 المساعد لسه متوصلش، والكلام ده مثال لشكل الإجابة بس.
 
@@ -177,12 +175,6 @@ const TRIAL = `## رد تجريبي
 [ملف منتجات Excel](admin-panel.html?page=products&x=b1)`;
 
 const ICONS = {
-  shield: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
-  upload: '<path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v4h16v-4"/>',
-  badge: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
-  list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/>',
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  coins: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   send: '<path d="M12 20V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/>',
   copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/>',
@@ -191,7 +183,7 @@ const ICONS = {
   play: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
   pause: '<path d="M8 6v12M16 6v12" stroke-width="4"/>'
 };
-const $ = id => document.getElementById(id);
+const $ = id => document.getElementById(id), HINT = $('q').placeholder;
 const icon = (n, s = 20) => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`; return t.content.firstChild; };
 /* Builds an element from text and other elements only. Answers never go through innerHTML, so nothing in them can run. */
 function el(tag, cls, ...kids) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null)); return e; }
@@ -199,20 +191,22 @@ const button = (cls, act, ...kids) => { const b = el('button', cls, ...kids); b.
 
 /* ---------- answer text: headings, lists, bold, code, tables, screen buttons ---------- */
 const SITE = 'https://alaanasser1.github.io/b2b-factory-demo/';
-const PAGES = { 'mobile-app.html': 'افتح الشاشة في التطبيق', 'admin-panel.html': 'افتح الشاشة في لوحة الإدارة', 'preview-states.html': 'افتح دليل المراجعة' };
-/* only the project's own pages become buttons; any other address stays plain text */
+const PAGES = { 'mobile-app.html': 'افتح الشاشة في التطبيق', 'admin-panel.html': 'افتح الشاشة في لوحة الإدارة' };
+/* only the app's and the panel's screens become buttons; any other address stays plain text */
 function screenOf(url) {
   let u; try { u = new URL(url, SITE); } catch { return null; }
   if (!u.href.startsWith(SITE)) return null;
   const page = u.href.slice(SITE.length).split(/[?#]/)[0];
   return Object.hasOwn(PAGES, page) ? { href: page + u.search, label: PAGES[page] } : null;
 }
+/* another page of the demo site (the review guide): no button and no address, only the link's name */
+const ownPage = url => { try { return new URL(url, SITE).href.startsWith(SITE); } catch { return false; } };
 function screenButton(s, name) {
   const a = el('a', 'screen', icon('open', 18), s.label); a.href = s.href; a.target = '_blank'; a.rel = 'noopener';
   if (name) a.setAttribute('aria-label', s.label + ': ' + name);
   return a;
 }
-const INLINE = /\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*(.+?)\*\*|`([^`]+)`|((?:https?:\/\/|(?:mobile-app|admin-panel|preview-states)\.html)[^\s<>()[\]|"'*`]*)/g;
+const INLINE = /\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*(.+?)\*\*|`([^`]+)`|((?:https?:\/\/|(?:mobile-app|admin-panel)\.html)[^\s<>()[\]|"'*`]*)/g;
 function inline(text, into) {
   let at = 0;
   for (const m of text.matchAll(INLINE)) {
@@ -224,6 +218,7 @@ function inline(text, into) {
       if (m[5]) { const t = /[.,،؛:!؟]+$/.exec(url); if (t) { tail = t[0]; url = url.slice(0, -tail.length); } }
       const s = screenOf(url), name = (m[1] || '').replace(/[*`]/g, '').trim(), named = name && !/^(https?:|افتح)|\.html/.test(name);
       if (s) into.append(...(named ? [el('span', 'lbl', name)] : []), screenButton(s, named && name));
+      else if (ownPage(url)) into.append((named ? name : '') + tail);
       else into.append((name && name !== url ? name + ' ' : '') + url + tail);
     }
   }
@@ -276,7 +271,7 @@ function markdown(text) {
 /* what "copy" gives: plain text that reads well in a message, with full screen addresses */
 const plain = text => text.split('\n').filter(l => !(l.includes('|') && RULE.test(l)))
   .map(l => /^\s*\|.*\|\s*$/.test(l) ? cells(l).join(' | ') : l.replace(/^\s*#+\s+/, '')).join('\n')
-  .replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (m, name, url) => { const s = screenOf(url); return name + ': ' + (s ? SITE + s.href : url); })
+  .replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (m, name, url) => { const s = screenOf(url); return s ? name + ': ' + SITE + s.href : ownPage(url) ? name : name + ': ' + url; })
   .replace(/\*\*|`/g, '').trim();
 
 /* ---------- conversation ---------- */
@@ -297,7 +292,9 @@ function answerCard(m) {
 const card = m => m.me ? el('div', 'me', m.me) : answerCard(m);
 function sync() {
   const q = $('q'), first = !chat.list.length && !$('log').childElementCount;
-  $('start').hidden = !first; $('new').hidden = first;
+  /* first screen: the question box sits in the middle under the title; after the first question it moves to the bottom */
+  document.body.classList.toggle('home', first); $('start').hidden = !first; $('new').hidden = first;
+  q.placeholder = first ? HINT : 'اكتب سؤالك عن المشروع';
   $('send').disabled = !!running || !q.value.trim();
   q.style.height = 'auto'; q.style.height = q.scrollHeight + 'px';
   $('count').hidden = q.value.length < MAX - 100; $('count').textContent = q.value.length + ' / ' + MAX; $('count').classList.toggle('max', q.value.length >= MAX);
@@ -316,7 +313,7 @@ async function ask(question) {
   const bubble = card({ me: question }), wait = el('div', 'ans wait', el('span', 'dots', el('i'), el('i'), el('i')), 'بندوّر في ملفات المشروع');
   $('log').append(bubble, wait);
   const slow = setTimeout(() => { wait.lastChild.textContent = 'لسه بندوّر، الإجابة بتاخد وقت أطول من العادي'; }, 15000); $('q').value = ''; sync(); bubble.scrollIntoView({ block: 'start' });
-  audio?.pause();                        // its card is hidden during a conversation
+  audio?.pause();                        // its card shows on the first screen only
   let result;
   try {
     const r = await request(question, mine.signal);
@@ -356,7 +353,6 @@ function podcast() {
 /* ---------- start ---------- */
 $('new').append(icon('plus', 18), 'محادثة جديدة'); $('new').onclick = fresh;
 $('send').append(icon('send', 22));
-$('quick').append(...QUICK.map(([i, t]) => button('', () => ask(t), icon(i, 22), el('span', '', t))));
 $('note').hidden = !!ASSISTANT_URL;
 $('q').oninput = sync;
 $('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask($('q').value); } };
