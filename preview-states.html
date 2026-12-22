@@ -1155,33 +1155,43 @@ function seedData() {
 
 /* tabs on the same key answer each other, so a release that changes what the data holds takes a new key:
    tabs still open on the old release then can't touch the new one. The old data is moved over once */
-const DATA_KEY = 'masnaak-data-v7', OLD_KEY = 'masnaak-data-v6';
+const DATA_KEY = 'masnaak-data-v8', OLD_KEYS = ['masnaak-data-v7', 'masnaak-data-v6'];
 let D = null;
 
 function loadData() {
   let saved = null;
   try {
     saved = JSON.parse(localStorage.getItem(DATA_KEY) || 'null');
-    if (!saved && (saved = JSON.parse(localStorage.getItem(OLD_KEY) || 'null'))) {
+    const old = saved ? null : OLD_KEYS.find(k => localStorage.getItem(k));
+    if (old) {
+      saved = JSON.parse(localStorage.getItem(old));
       freshen(saved);
-      localStorage.removeItem(OLD_KEY);
+      OLD_KEYS.forEach(k => localStorage.removeItem(k));
     }
   } catch (e) { saved = null; }
   D = (saved && saved.v === 3) ? saved : seedData();
   fillHome(D);
   syncConfig();
 }
-/* demo data saved by the release before this one: the new colours, photos and wording go in, the visitor's changes stay */
+/* demo data saved by an earlier release: the new colours, photos and wording go in, the visitor's changes stay */
 function freshen(d) {
   ((d.cfg && d.cfg.sectors) || []).forEach(s => { if (s.id === 's6') { const n = seedData().cfg.sectors[0]; if (s.ink === '#B45309') s.ink = n.ink; if (!s.pool || !s.pool.length) s.pool = n.pool; } });
   const who = { l1: 'u1', l2: 'u6', l8: 'u5' };
-  (d.leads || []).forEach(l => { if (who[l.id] && !l.uid) l.uid = who[l.id]; });
+  (d.leads || []).forEach(l => {
+    if (who[l.id] && !l.uid) l.uid = who[l.id];
+    if (l.gov === 'المنصورة') l.gov = 'الدقهلية';          // a city, where every other row has a governorate
+    const a = l.uid && (d.accounts || []).find(x => x.id === l.uid);
+    if (a && a.contacted && !a.contacted[l.f]) a.contacted[l.f] = l.at;   // whoever asked a factory has contacted it
+  });
   const said = { 'مدة التجهيز': 'مدة التنفيذ', 'سعر أول شريحة': 'سعر الشريحة الأولى', 'سعر تاني شريحة': 'سعر الشريحة الثانية' };
   (d.products || []).forEach(p => (p.diff || []).forEach(x => { x[0] = said[x[0]] || x[0]; }));
   Object.values(d.fnotifs || {}).forEach(l => l.forEach(n => { n.t = n.t.replace(/^عميل جديد:/, 'عميل مهتم جديد:'); }));
   const about = { f4: seedFactories().find(f => f.id === 'f4').about };
   if (typeof MORE_FACTORIES !== 'undefined') about.f16 = MORE_FACTORIES.find(r => r[0] === 'f16')[10];
   (d.factories || []).forEach(f => { if (about[f.id] && /لحساب براندات|تجار الجملة/.test(f.about)) f.about = about[f.id]; });
+  /* the ready-made guide texts that changed; a text the team rewrote stays as it is */
+  const was = t => t.replace('ومدة التنفيذ', 'ومدة التجهيز').replace('"المهتمين"', '"العملاء"'), guides = (d.content || {}).guides || {};
+  if (typeof GUIDES !== 'undefined') Object.keys(GUIDES).forEach(k => ((guides[k] || {}).slides || []).forEach(s => { const n = GUIDES[k].slides.find(x => x.id === s.id); if (n && s.d === was(n.d)) s.d = n.d; }));
 }
 /* home page settings: defaults for data saved before they existed */
 function fillHome(d) {
