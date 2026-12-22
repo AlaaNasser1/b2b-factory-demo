@@ -11,10 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root { --bg: #F5F6F8; --surface: #fff; --ink: #0F172A; --ink2: #334155; --muted: #64748B; --line: #E2E8F0; --primary: #9E3B26; --primary-50: #F9EAE5; --ok: #15803D; --warn: #A15C00; --bad: #C0321D; --gold: #A86B12; --font: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif; color-scheme: light; }
+:root { --bg: #F5F6F8; --surface: #fff; --ink: #0F172A; --ink2: #334155; --muted: #586579; --line: #E2E8F0; --primary: #9E3B26; --primary-50: #F9EAE5; --ok: #15803D; --warn: #A15C00; --bad: #C0321D; --gold: #A86B12; --font: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif; color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font); font-size: 15px; line-height: 1.7; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p { margin: 0; }
+small { font-size: 13px; }
 a { color: inherit; text-decoration: none; }
 .ic { flex: none; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
@@ -22,7 +23,7 @@ a { color: inherit; text-decoration: none; }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand b { display: block; line-height: 1.2; font-size: 17px; }
-.brand small { color: var(--muted); font-size: 12px; }
+.brand small { color: var(--muted); font-size: 13px; }
 .top nav { display: flex; gap: 6px; }
 .top nav a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px; font-weight: 600; font-size: 14px; color: var(--ink2); }
 .top nav a:hover { background: var(--primary-50); color: var(--primary); }
@@ -53,21 +54,21 @@ h2 { font-size: 20px; margin-bottom: 14px; }
 .pic > .ic { position: absolute; inset: 0; margin: auto; opacity: .5; }
 .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .st-img { aspect-ratio: 16 / 9; }
-.st-tag { position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, .95); font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.st-tag { position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, .95); font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
 .st-b { padding: 12px 14px 14px; display: flex; flex-direction: column; }
 .st-b b { font-size: 16px; }
 .st-b small { color: var(--muted); font-size: 13px; line-height: 1.6; }
 .dh { display: flex; align-items: baseline; gap: 10px; }
 .count { color: var(--muted); }
 .gh { font-size: 15px; margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; }
-.gh small { background: var(--line); color: var(--ink2); padding: 0 8px; border-radius: 999px; font-size: 12px; }
+.gh small { background: var(--line); color: var(--ink2); padding: 0 8px; border-radius: 999px; font-size: 13px; }
 .gh::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
 .tbd { --c: #9E3B26; } .prop { --c: #15803D; } .open { --c: #A15C00; } .risk { --c: #C0321D; }
 .decs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .dec { background: var(--surface); border-radius: 14px; padding: 16px; border: 1px solid var(--line); border-top: 3px solid var(--c); display: flex; flex-direction: column; gap: 8px; }
 .dec-h { display: flex; gap: 10px; align-items: flex-start; }
 .dec-h b { font-size: 16px; line-height: 1.5; }
-.id { font-size: 12px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 10%, white); padding: 1px 8px; border-radius: 6px; margin-top: 2px; flex: none; }
+.id { font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--c) 62%, black); background: color-mix(in srgb, var(--c) 10%, white); padding: 1px 8px; border-radius: 6px; margin-top: 2px; flex: none; }
 .dec p { color: var(--ink2); font-size: 14px; }
 .opts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .opts li { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
@@ -194,7 +195,7 @@ const MORE_FACTORIES = [
   ['f13', 'بورسعيد للملابس الجاهزة', 's1', 'بورسعيد', 'جنوب الرسوة', 'المنطقة الصناعية جنوب الرسوة، بورسعيد', 'official', 2006, '60,000 قطعة في الشهر', 210, 'ملابس رجالي وأطفال ويونيفورم شركات ومدارس ومستشفيات. خط إنتاج كامل من القص للتغليف.', { einvoice: true, certs: ['ISO 9001'], delivery: ['pickup', 'ship', 'export'], pays: ['bank', 'deposit'], active: 3 * 36e5, followers: 1530, papers: ['سجل تجاري', 'سجل صناعي', 'بطاقة ضريبية'] }],
   ['f14', 'العاشر للتريكو والملابس', 's1', 'الشرقية', 'العاشر من رمضان', 'المنطقة الصناعية B2، العاشر من رمضان', 'verified', 2012, '35,000 قطعة في الشهر', 95, 'تيشيرتات وهوديز وبيجامات وملابس رياضية رجالي وحريمي وأطفال. بنشتغل باسم براندك.', { einvoice: true, delivery: ['pickup', 'local', 'ship'], pays: ['bank', 'insta', 'deposit'], active: 20 * 6e4, followers: 870 }],
   ['f15', 'النيل للعبوات البلاستيكية', 's2', 'المنوفية', 'السادات', 'المنطقة الصناعية الرابعة، مدينة السادات', 'official', 2008, '5 مليون عبوة في الشهر', 140, 'زجاجات وبرطمانات وعبوات منظفات ومستحضرات تجميل PET و HDPE، ونفخ وحقن على قالبك.', { einvoice: true, certs: ['ISO 9001', 'آمن للأغذية'], delivery: ['pickup', 'ship'], pays: ['bank', 'deposit'], active: 6 * 36e5, followers: 1120, papers: ['سجل تجاري', 'سجل صناعي'] }],
-  ['f16', 'الصفا للأدوات المنزلية', 's2', 'القليوبية', 'شبرا الخيمة', 'بهتيم، شبرا الخيمة', 'verified', 2019, '80,000 قطعة في الشهر', 22, 'كراسي وصناديق وأدوات مطبخ بلاستيك للمحلات وتجار الجملة.', { einvoice: false, delivery: ['pickup', 'local'], pays: ['cash', 'insta'], active: 2 * 864e5, followers: 150 }],
+  ['f16', 'الصفا للأدوات المنزلية', 's2', 'القليوبية', 'شبرا الخيمة', 'بهتيم، شبرا الخيمة', 'verified', 2019, '80,000 قطعة في الشهر', 22, 'كراسي وصناديق وأدوات مطبخ بلاستيك للمحلات والمشترين بالجملة.', { einvoice: false, delivery: ['pickup', 'local'], pays: ['cash', 'insta'], active: 2 * 864e5, followers: 150 }],
   ['f17', 'أكتوبر لمستلزمات المطاعم', 's2', 'الجيزة', '6 أكتوبر', 'المنطقة الصناعية السادسة، 6 أكتوبر', 'verified', 2015, '200 طن في الشهر', 60, 'علب وجبات وأكواب وأطباق ومعالق، وشنط وأكياس مطبوعة للمطاعم والكافيهات.', { einvoice: true, certs: ['آمن للأغذية'], delivery: ['pickup', 'local', 'ship'], pays: ['bank', 'insta', 'deposit'], active: 5 * 36e5, followers: 690 }],
   ['f18', 'العبور لصناعة الكرتون', 's3', 'القليوبية', 'العبور', 'المنطقة الصناعية الأولى، العبور', 'official', 2004, '1.2 مليون كرتونة في الشهر', 160, 'كرتون مضلع 3 و5 و7 طبقات لكل أنواع الشحن والتعبئة، بطباعة فلكسو لحد 4 ألوان.', { einvoice: true, certs: ['FSC'], delivery: ['pickup', 'ship'], pays: ['bank', 'deposit'], active: 1 * 36e5, followers: 1840, papers: ['سجل تجاري', 'سجل صناعي', 'بطاقة ضريبية'] }],
   ['f19', 'الإسكندرية للطباعة والتغليف', 's3', 'الإسكندرية', 'العامرية', 'المنطقة الصناعية بالعامرية، الإسكندرية', 'verified', 2010, '600,000 علبة في الشهر', 85, 'علب دوبلكس مطبوعة أوفست للحلويات والتجميل والهدايا، واستيكرات وليبلز.', { einvoice: true, delivery: ['pickup', 'ship'], pays: ['bank', 'insta', 'deposit'], active: 8 * 36e5, followers: 760 }],
@@ -621,8 +622,8 @@ const SECTORS = [
     }
   },
   {
-    id: 's2', name: 'البلاستيك والتغليف', tile: 'jar', short: 'بلاستيك', tint: '#E7F8EE', ink: '#15803D', icon: 'bottle',
-    img: 'photo-1616118132534-381148898bb4',
+    id: 's2', name: 'البلاستيك والتغليف', tile: 'tubs', short: 'بلاستيك', tint: '#E7F8EE', ink: '#126E35', icon: 'bottle',
+    img: 'photo-1783309529184-75986d6e472a',
     pool: ['photo-1616118132534-381148898bb4', 'photo-1783309529184-75986d6e472a', 'photo-1543352632-5a4b24e4d2a6', 'photo-1597348989645-46b190ce4918'],
     units: ['piece', 'k1000', 'kilo', 'ton', 'roll', 'carton'],
     cats: [
@@ -645,7 +646,7 @@ const SECTORS = [
     }
   },
   {
-    id: 's3', name: 'الورق والكرتون', tile: 'box', short: 'كرتون', tint: '#FFF4DE', ink: '#B45309', icon: 'box',
+    id: 's3', name: 'الورق والكرتون', tile: 'box', short: 'كرتون', tint: '#FFF4DE', ink: '#9D4808', icon: 'box',
     img: 'photo-1656543802898-41c8c46683a7',
     pool: ['photo-1656543802898-41c8c46683a7', 'photo-1577705998148-6da4f3963bc8', 'photo-1648544365094-3e3e35108a68', 'photo-1511558721361-3e5af54fd5a4'],
     units: ['piece', 'carton', 'box', 'k1000', 'roll', 'kilo'],
@@ -670,7 +671,7 @@ const SECTORS = [
     }
   },
   {
-    id: 's4', name: 'الأحذية والجلود', tile: 'bag', short: 'أحذية وجلود', tint: '#FDEDE4', ink: '#C2410C', icon: 'shoe',
+    id: 's4', name: 'الأحذية والجلود', tile: 'bag', short: 'أحذية وجلود', tint: '#FDEDE4', ink: '#A7380A', icon: 'shoe',
     img: 'photo-1501851602203-f40cf2f11ba9',
     pool: ['photo-1585120824848-8a5cd41493d2', 'photo-1657603719375-8ffdacaac790', 'photo-1664286074176-5206ee5dc878', 'photo-1562273138-f46be4ebdf33'],
     units: ['pair', 'series', 'dozen', 'piece'],
@@ -694,7 +695,7 @@ const SECTORS = [
   },
   {
     id: 's5', name: 'الأثاث والأخشاب', tile: 'sofa', short: 'أثاث', tint: '#F1ECFF', ink: '#6D28D9', icon: 'chair',
-    img: 'photo-1598300042247-d088f8ab3a91',
+    img: 'photo-1616486029423-aaa4789e8c9a',
     pool: ['photo-1598300042247-d088f8ab3a91', 'photo-1616486029423-aaa4789e8c9a', 'photo-1506439773649-6e0eb8cfb237', 'photo-1774294067819-91abcd349372'],
     units: ['piece', 'set', 'sqm'],
     cats: [
@@ -770,6 +771,20 @@ const REJECT_REASONS = {
   paper: ['الصورة غير واضحة', 'الورقة منتهية الصلاحية', 'الاسم غير مطابق للمصنع أو صاحبه', 'النشاط تجارة وليس تصنيعًا', 'العنوان مختلف']
 };
 
+/* the admin picks a reason in formal Arabic; the factory reads the same reason in the app's everyday Arabic.
+   A note typed by hand stays as it was written */
+const APP_REASONS = {
+  'الفيديو ليس من داخل المصنع': 'الفيديو مش من جوه المصنع', 'الفيديو غير واضح': 'الفيديو مش واضح', 'صورة البطاقة غير واضحة': 'صورة البطاقة مش واضحة',
+  'الموقع غير مطابق للعنوان': 'الموقع مش مطابق للعنوان', 'المكان محل أو مخزن وليس مصنعًا': 'المكان محل أو مخزن، مش مصنع', 'الصور غير واضحة': 'الصور مش واضحة',
+  'الصور من الإنترنت وليست للمنتج نفسه': 'الصور من النت، مش للمنتج نفسه', 'القسم غير صحيح': 'القسم مش مظبوط', 'السعر غير منطقي': 'السعر مش منطقي',
+  'المنتج ليس من تصنيع المصنع': 'المنتج مش من تصنيع مصنعك', 'الصورة غير واضحة': 'الصورة مش واضحة', 'الورقة منتهية الصلاحية': 'الورقة منتهية',
+  'الاسم غير مطابق للمصنع أو صاحبه': 'الاسم مش مطابق للمصنع أو صاحبه', 'النشاط تجارة وليس تصنيعًا': 'النشاط تجارة، مش تصنيع',
+  'لا يظهر في الفيديو خط إنتاج': 'خط الإنتاج مش باين في الفيديو', 'الفيديو ليس من المصنع نفسه': 'الفيديو مش من المصنع نفسه', 'هذه المنتجات تجارة وليست تصنيعًا': 'المنتجات دي تجارة، مش تصنيع'
+};
+const appSays = t => Object.keys(APP_REASONS).reduce((s, k) => s.split(k).join(APP_REASONS[k]), String(t || ''));
+/* which part of the sign-up a rejection reason sends the factory back to */
+const REJECT_PART = { 'الفيديو ليس من داخل المصنع': 'video', 'الفيديو غير واضح': 'video', 'المكان محل أو مخزن وليس مصنعًا': 'video', 'صورة البطاقة غير واضحة': 'id', 'الموقع غير مطابق للعنوان': 'gps' };
+
 const REPORT_REASONS = ['تاجر مش مصنع', 'بيانات أو صور مش حقيقية', 'السعر مختلف عن المكتوب', 'أسلوب تعامل مش كويس', 'حاجة تانية'];
 
 /* days ago -> timestamp, relative to the moment data is seeded */
@@ -788,7 +803,7 @@ function seedFactories() {
       about: 'كراتين شحن وعلب دوبلكس مطبوعة للمتاجر الأونلاين والمخابز ومحلات الحلويات.', einvoice: true, certs: ['FSC'], delivery: ['pickup', 'local', 'ship'], pays: ['bank', 'insta', 'deposit'],
       active: T - 30 * MIN, followers: 2100, videoAt: T - 28 * DAY, gps: true, papers: ['سجل تجاري', 'سجل صناعي'], approved: 18, plan: 'pro', cover: 'photo-1609143739217-01b60dad1c67', since: T - 380 * DAY },
     { id: 'f4', name: 'ورشة الأمير للجلود', sector: 's4', gov: 'القاهرة', zone: 'الروبيكي', addr: 'مدينة الجلود، الروبيكي', status: 'verified', founded: 2017, capacity: '1,500 قطعة في الشهر', workers: 12, hours: 'السبت للخميس، 9 ص – 6 م',
-      about: 'ورشة شنط وأحزمة وصنادل جلد طبيعي. بنشتغل لحساب براندات بلوجو البراند.', einvoice: false, certs: [], delivery: ['pickup', 'ship'], pays: ['cash', 'insta', 'deposit'],
+      about: 'ورشة شنط وأحزمة وصنادل جلد طبيعي. وبنشتغل تشغيل للغير بلوجو البراند.', einvoice: false, certs: [], delivery: ['pickup', 'ship'], pays: ['cash', 'insta', 'deposit'],
       active: T - 1 * DAY, followers: 410, videoAt: T - 20 * DAY, gps: true, papers: [], approved: 7, plan: 'free', cover: 'photo-1607969891751-1374d59ab4fa', since: T - 200 * DAY },
     { id: 'f5', name: 'دمياط للأثاث الحديث', sector: 's5', gov: 'دمياط', zone: 'دمياط الجديدة', addr: 'المنطقة الصناعية، دمياط الجديدة', status: 'official', founded: 1998, capacity: '60 غرفة في الشهر', workers: 35, hours: 'السبت للخميس، 9 ص – 7 م',
       about: 'أثاث منزلي ومكتبي من الزان والموسكي، تفصيل على مقاسك وتجهيز كافيهات ومطاعم.', einvoice: true, certs: [], delivery: ['pickup', 'local', 'ship', 'export'], pays: ['cash', 'bank', 'deposit'],
@@ -896,7 +911,7 @@ function seedProducts() {
     { id: 'p25', f: 'f8', type: 's2c2t2', name: 'أكياس شحن كورير بلزقة 30×40', unit: 'k1000', moq: 5, t: [[5, 890], [20, 840]], lead: '5 أيام', mode: 'ready', sample: 'free',
       img: ['photo-1637251393438-30eca8828253'],
       v: { material: 'LDPE', capacity: '30 × 40 سم', weight: '50 ميكرون', colors: ['#111827', '#FFFFFF'], print: 'سادة', food: 'لا' }, views: 610, likes: 13, status: 'review', at: T - 40 * MIN, submitted: T - 40 * MIN, edit: true,
-      diff: [['سعر أول شريحة', '950 ج.م', '890 ج.م'], ['سعر تاني شريحة', '900 ج.م', '840 ج.م'], ['مدة التجهيز', '7 أيام', '5 أيام']] }
+      diff: [['سعر الشريحة الأولى', '950 ج.م', '890 ج.م'], ['سعر الشريحة الثانية', '900 ج.م', '840 ج.م'], ['مدة التنفيذ', '7 أيام', '5 أيام']] }
   ];
 }
 
@@ -963,7 +978,7 @@ function catalogProducts(T) {
 const BUYERS = [
   ['كاجوال ستريت', 'القاهرة', 'براند'], ['محل الأمل للملابس', 'الجيزة', 'محل'], ['Teez Store', 'القاهرة', 'متجر أونلاين'], ['مطعم أبو شقرة', 'القاهرة', 'مطعم'],
   ['كافيه ليالي', 'الإسكندرية', 'كافيه'], ['سوبر ماركت الرحمة', 'الشرقية', 'سوبر ماركت'], ['مخبز الأمانة', 'الجيزة', 'مخبز'], ['شركة النقل السريع', 'القاهرة', 'شركة'],
-  ['صيدليات الشفاء', 'الدقهلية', 'صيدلية'], ['مدرسة المستقبل الخاصة', 'القليوبية', 'مدرسة'], ['فندق النيل', 'أسوان', 'فندق'], ['بوتيك روز', 'المنصورة', 'محل'],
+  ['صيدليات الشفاء', 'الدقهلية', 'صيدلية'], ['مدرسة المستقبل الخاصة', 'القليوبية', 'مدرسة'], ['فندق النيل', 'أسوان', 'فندق'], ['بوتيك روز', 'الدقهلية', 'محل'],
   ['متجر شنطة', 'القاهرة', 'متجر أونلاين'], ['مستشفى السلام', 'الإسكندرية', 'مستشفى'], ['معرض الفرسان للأثاث', 'الجيزة', 'معرض'], ['شركة بلو للمقاولات', 'القاهرة', 'شركة']
 ];
 const REVIEW_TEXT = [
@@ -1053,7 +1068,8 @@ function seedData() {
     v: 3,
     /* a sixth sector the admin is still preparing: a draft, invisible in the app until published */
     cfg: {
-      sectors: [{ id: 's6', name: 'الأغذية والمشروبات', tile: 'meal', short: 'أغذية', icon: 'food', tint: '#FDF2E3', ink: '#B45309', img: 'photo-1509440159596-0249088772ff', units: ['carton', 'kilo', 'piece', 'ton'],
+      sectors: [{ id: 's6', name: 'الأغذية والمشروبات', tile: 'meal', short: 'أغذية', icon: 'food', tint: '#FDF2E3', ink: '#9D4808', img: 'photo-1509440159596-0249088772ff',
+        pool: ['https://burst.shopifycdn.com/photos/sliced-rye-bread.jpg', 'https://burst.shopifycdn.com/photos/spoons-full-of-spices.jpg', 'https://burst.shopifycdn.com/photos/cookies-on-milk.jpg'], units: ['carton', 'kilo', 'piece', 'ton'],
         fields: [
           { k: 'shelf', l: 'مدة الصلاحية', t: 'text', hint: 'مثلًا: 12 شهر', req: false, filter: false },
           { k: 'pack', l: 'التعبئة', t: 'select', o: ['كرتونة', 'عبوة بلاستيك', 'برطمان زجاج', 'أكياس', 'صفيح'], req: true, filter: true },
@@ -1069,10 +1085,10 @@ function seedData() {
     factories: facs,
     products: products,
     accounts: [
-      { id: 'u1', phone: '01001234567', name: 'أحمد سامي', business: 'كاجوال ستريت', btype: 'براند', gov: 'القاهرة', interests: ['s1', 's3'], follows: ['f1', 'f3', 'f6'], likes: ['p1', 'p12', 'p15'], contacted: { f3: T - 5 * DAY }, fid: null, joined: T - 40 * DAY, st: 'active' },
+      { id: 'u1', phone: '01001234567', name: 'أحمد سامي', business: 'كاجوال ستريت', btype: 'براند', gov: 'القاهرة', interests: ['s1', 's3'], follows: ['f1', 'f3', 'f6'], likes: ['p1', 'p12', 'p15'], contacted: { f3: T - 5 * DAY, f1: T - 1 * HOUR }, fid: null, joined: T - 40 * DAY, st: 'active' },
       { id: 'u2', phone: '01112345678', name: 'سيد عبد النور', business: 'مصنع النور للملابس', btype: 'مصنع', gov: 'القليوبية', interests: ['s1'], follows: ['f6', 'f7'], likes: [], contacted: { f6: T - 12 * DAY }, fid: 'f1', joined: T - 420 * DAY, st: 'active' },
-      { id: 'u5', phone: '01223344556', name: 'منة خالد', business: 'بيت الحلويات', btype: 'محل', gov: 'الجيزة', interests: ['s3'], follows: ['f3'], likes: [], contacted: {}, fid: null, joined: T - 4 * DAY, st: 'active' },
-      { id: 'u6', phone: '01556677889', name: 'رامي فؤاد', business: 'محل الأمل للملابس', btype: 'محل', gov: 'الجيزة', interests: ['s1'], follows: [], likes: [], contacted: {}, fid: null, joined: T - 3 * DAY, st: 'active' },
+      { id: 'u5', phone: '01223344556', name: 'منة خالد', business: 'بيت الحلويات', btype: 'محل', gov: 'الجيزة', interests: ['s3'], follows: ['f3'], likes: [], contacted: { f3: T - 2 * DAY }, fid: null, joined: T - 4 * DAY, st: 'active' },
+      { id: 'u6', phone: '01556677889', name: 'رامي فؤاد', business: 'محل الأمل للملابس', btype: 'محل', gov: 'الجيزة', interests: ['s1'], follows: [], likes: [], contacted: { f1: T - 3 * HOUR }, fid: null, joined: T - 3 * DAY, st: 'active' },
       { id: 'u7', phone: '01009988776', name: 'حسن علي', business: 'ورشة النجمة للأحذية', btype: 'مصنع', gov: 'القاهرة', interests: ['s4'], follows: [], likes: [], contacted: {}, fid: null, joined: T - 80 * DAY, st: 'suspended' }
     ],
     reviews: [
@@ -1085,14 +1101,14 @@ function seedData() {
       { id: 'r4', f: 'f2', by: 'مطعم بيت الشاورما', biz: 'مطعم', stars: 2, text: 'العلب وصلت متأخر أسبوع ومحدش كان بيرد.', reply: '', status: 'pending', at: T - 5 * HOUR }
     ].concat(catalogReviews(T, facs)),
     leads: [
-      { id: 'l1', f: 'f1', p: 'p1', who: 'كاجوال ستريت', gov: 'القاهرة', via: 'wa', kind: 'bulk', qty: 600, at: T - 1 * HOUR, taps: 2 },
-      { id: 'l2', f: 'f1', p: 'p2', who: 'محل الأمل للملابس', gov: 'الجيزة', via: 'call', kind: 'bulk', qty: 200, at: T - 3 * HOUR, taps: 1 },
+      { id: 'l1', f: 'f1', p: 'p1', who: 'كاجوال ستريت', uid: 'u1', gov: 'القاهرة', via: 'wa', kind: 'bulk', qty: 600, at: T - 1 * HOUR, taps: 2 },
+      { id: 'l2', f: 'f1', p: 'p2', who: 'محل الأمل للملابس', uid: 'u6', gov: 'الجيزة', via: 'call', kind: 'bulk', qty: 200, at: T - 3 * HOUR, taps: 1 },
       { id: 'l3', f: 'f1', p: 'p3', who: 'يونيفورم برو', gov: 'الإسكندرية', via: 'wa', kind: 'sample', qty: 0, at: T - 20 * HOUR, taps: 1 },
       { id: 'l4', f: 'f1', p: 'p1', who: 'Teez Store', gov: 'القاهرة', via: 'wa', kind: 'visit', qty: 0, at: T - 26 * HOUR, taps: 3 },
       { id: 'l5', f: 'f1', p: null, who: 'مدرسة النصر الخاصة', gov: 'القليوبية', via: 'call', kind: 'bulk', qty: 1500, at: T - 2 * DAY, taps: 1 },
       { id: 'l6', f: 'f1', p: 'p3', who: 'شركة فيرست للتسويق', gov: 'القاهرة', via: 'wa', kind: 'bulk', qty: 300, at: T - 4 * DAY, taps: 2 },
       { id: 'l7', f: 'f3', p: 'p12', who: 'كاجوال ستريت', uid: 'u1', gov: 'القاهرة', via: 'wa', kind: 'bulk', qty: 2000, at: T - 5 * DAY, taps: 1 },
-      { id: 'l8', f: 'f3', p: 'p13', who: 'بيت الحلويات', gov: 'الجيزة', via: 'wa', kind: 'sample', qty: 0, at: T - 2 * DAY, taps: 1 }
+      { id: 'l8', f: 'f3', p: 'p13', who: 'بيت الحلويات', uid: 'u5', gov: 'الجيزة', via: 'wa', kind: 'sample', qty: 0, at: T - 2 * DAY, taps: 1 }
     ].concat(catalogLeads(T, more)),
     reports: [
       { id: 'rp1', f: 'f7', by: 'مشتري من القاهرة', why: 'تاجر مش مصنع', text: 'نفس السوست دي موجودة عند 3 محلات في الموسكي بنفس الشكل.', at: T - 1 * DAY, status: 'open' }
@@ -1121,7 +1137,7 @@ function seedData() {
     },
     fnotifs: {
       f1: [
-        { t: 'عميل جديد: كاجوال ستريت سأل عن تيشيرت قطن سادة', at: T - 1 * HOUR, go: ['leads'], unread: true },
+        { t: 'عميل مهتم جديد: كاجوال ستريت سأل عن تيشيرت قطن سادة', at: T - 1 * HOUR, go: ['leads'], unread: true },
         { t: 'منتج "تيشيرت أوفر سايز مطبوع" محتاج تعديل', at: T - 4 * DAY, go: ['product-edit', 'p23'], unread: false },
         { t: 'مبروك! مصنعك بقى مسجّل رسميًا وخد الشارة الدهبي', at: T - 14 * DAY, go: ['verify'], unread: false }
       ]
@@ -1139,7 +1155,7 @@ function seedData() {
 
 /* tabs on the same key answer each other, so a release that changes what the data holds takes a new key:
    tabs still open on the old release then can't touch the new one. The old data is moved over once */
-const DATA_KEY = 'masnaak-data-v6', OLD_KEY = 'masnaak-data-v5';
+const DATA_KEY = 'masnaak-data-v7', OLD_KEY = 'masnaak-data-v6';
 let D = null;
 
 function loadData() {
@@ -1147,13 +1163,25 @@ function loadData() {
   try {
     saved = JSON.parse(localStorage.getItem(DATA_KEY) || 'null');
     if (!saved && (saved = JSON.parse(localStorage.getItem(OLD_KEY) || 'null'))) {
-      if (saved.content && saved.content.home) saved.content.home = saved.content.home.filter(x => x.k !== 'guide');
+      freshen(saved);
       localStorage.removeItem(OLD_KEY);
     }
   } catch (e) { saved = null; }
   D = (saved && saved.v === 3) ? saved : seedData();
   fillHome(D);
   syncConfig();
+}
+/* demo data saved by the release before this one: the new colours, photos and wording go in, the visitor's changes stay */
+function freshen(d) {
+  ((d.cfg && d.cfg.sectors) || []).forEach(s => { if (s.id === 's6') { const n = seedData().cfg.sectors[0]; if (s.ink === '#B45309') s.ink = n.ink; if (!s.pool || !s.pool.length) s.pool = n.pool; } });
+  const who = { l1: 'u1', l2: 'u6', l8: 'u5' };
+  (d.leads || []).forEach(l => { if (who[l.id] && !l.uid) l.uid = who[l.id]; });
+  const said = { 'مدة التجهيز': 'مدة التنفيذ', 'سعر أول شريحة': 'سعر الشريحة الأولى', 'سعر تاني شريحة': 'سعر الشريحة الثانية' };
+  (d.products || []).forEach(p => (p.diff || []).forEach(x => { x[0] = said[x[0]] || x[0]; }));
+  Object.values(d.fnotifs || {}).forEach(l => l.forEach(n => { n.t = n.t.replace(/^عميل جديد:/, 'عميل مهتم جديد:'); }));
+  const about = { f4: seedFactories().find(f => f.id === 'f4').about };
+  if (typeof MORE_FACTORIES !== 'undefined') about.f16 = MORE_FACTORIES.find(r => r[0] === 'f16')[10];
+  (d.factories || []).forEach(f => { if (about[f.id] && /لحساب براندات|تجار الجملة/.test(f.about)) f.about = about[f.id]; });
 }
 /* home page settings: defaults for data saved before they existed */
 function fillHome(d) {
@@ -1168,6 +1196,7 @@ function fillHome(d) {
     known.splice(i ? known.findIndex(x => x.k === HOME_PARTS[i - 1].k) + 1 : 0, 0, { k: p.k, on: true });
   });
   d.content.home = known;
+  fillCodes(d);
   (d.cfg.sectors || []).forEach(s => { if (s.id === 's6' && s.tile == null) s.tile = 'meal'; });
   d.content.banners.forEach(b => { if (b.tile == null) { const s = BANNERS.find(x => x.id === b.id); b.tile = s ? s.tile : ''; } });
 }
@@ -1253,9 +1282,10 @@ function fieldsFor(tid) {
 }
 
 const isLive = f => !!f && !f.hiddenByOwner && (f.status === 'verified' || f.status === 'official');
-const published = () => D.products.filter(p => p.status === 'published' && isLive(F(p.f)) && typeLive(p.type));
 /* a product shows only while its sector is published (a hidden category/type keeps existing products visible) */
 function typeLive(tid) { const ti = typeInfo(tid); return !!ti && ti.s.state === 'live'; }
+const prodLive = p => !!p && p.status === 'published' && isLive(F(p.f)) && typeLive(p.type);
+const published = () => D.products.filter(prodLive);
 const liveFactories = () => D.factories.filter(isLive);
 const isTrusted = f => isLive(f) && (f.trustOverride != null ? !!f.trustOverride : f.approved >= TRUST_N);
 
@@ -1297,19 +1327,27 @@ function rating(fid) {
   return { avg: Math.round(r.reduce((a, b) => a + b.stars, 0) / r.length * 10) / 10, n: r.length };
 }
 
+/* counted nouns in the app's dialect: [one, two, 3 to 10, 11 and more] */
+const COUNTED = { more: ['حاجة', 'حاجتين', 'حاجات', 'حاجة'], product: ['منتج واحد', 'منتجين', 'منتجات', 'منتج'], factory: ['مصنع واحد', 'مصنعين', 'مصانع', 'مصنع'], review: ['تقييم واحد', 'تقييمين', 'تقييمات', 'تقييم'],
+  times: ['مرة واحدة', 'مرتين', 'مرات', 'مرة'], star: ['نجمة واحدة', 'نجمتين', 'نجوم', 'نجمة'], worker: ['عامل واحد', 'عاملين', 'عمال', 'عامل'] };
+const nOf = (n, k) => n === 1 ? COUNTED[k][0] : n === 2 ? COUNTED[k][1] : num(n) + ' ' + (n % 100 >= 3 && n % 100 <= 10 ? COUNTED[k][2] : COUNTED[k][3]);
 /* the admin panel replaces this one with its formal wording */
 let ago = t => {
   const d = Date.now() - t;
   if (d < 2 * MIN) return 'دلوقتي';
-  if (d < HOUR) { const m = Math.round(d / MIN); return 'من ' + m + (m <= 10 ? ' دقايق' : ' دقيقة'); }
+  /* one, two, 3 to 10, 11 and more */
+  const n = (x, two, few, many) => 'من ' + (x === 2 ? two : x + ' ' + (x <= 10 ? few : many));
+  if (d < HOUR) return n(Math.floor(d / MIN), 'دقيقتين', 'دقايق', 'دقيقة');
   if (d < 2 * HOUR) return 'من ساعة';
-  if (d < DAY) { const h = Math.round(d / HOUR); return h === 2 ? 'من ساعتين' : 'من ' + h + (h <= 10 ? ' ساعات' : ' ساعة'); }
+  if (d < DAY) return n(Math.floor(d / HOUR), 'ساعتين', 'ساعات', 'ساعة');
   if (d < 2 * DAY) return 'امبارح';
-  if (d < 7 * DAY) { const n = Math.round(d / DAY); return n === 2 ? 'من يومين' : 'من ' + n + ' أيام'; }
+  if (d < 7 * DAY) return n(Math.floor(d / DAY), 'يومين', 'أيام', 'يوم');
   if (d < 14 * DAY) return 'من أسبوع';
-  if (d < 30 * DAY) return 'من ' + Math.round(d / (7 * DAY)) + ' أسابيع';
+  if (d < 30 * DAY) return n(Math.floor(d / (7 * DAY)), 'أسبوعين', 'أسابيع', 'أسبوع');
   if (d < 60 * DAY) return 'من شهر';
-  return 'من ' + Math.round(d / (30 * DAY)) + ' شهور';
+  if (d < 365 * DAY) return n(Math.floor(d / (30 * DAY)), 'شهرين', 'شهور', 'شهر');
+  if (d < 730 * DAY) return 'من سنة';
+  return n(Math.floor(d / (365 * DAY)), 'سنتين', 'سنين', 'سنة');
 };
 function activeLabel(t) {
   const d = Date.now() - t;
@@ -1323,9 +1361,14 @@ function dateText(t) {
   return d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear();
 }
 
+/* the screen is drawn again after every tap, so a button is remembered by what it does and found again */
+const tapOf = el => el && el.dataset && el.dataset.a ? [el.dataset.a, el.dataset.x, el.dataset.y] : null;
+const tapEl = (root, t) => t ? [...root.querySelectorAll('[data-a="' + t[0] + '"]')].find(x => x.dataset.x === t[1] && x.dataset.y === t[2]) : null;
+/* Arabic and Persian digits as 0-9, for phone numbers, codes, quantities and search */
+const latin = s => String(s == null ? '' : s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٪/g, '%').replace(/٫/g, '.');
 function norm(s) {
-  return String(s || '').toLowerCase()
-    .replace(/[أإآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[ًٌٍَُِّْـ]/g, '').trim();
+  return latin(s || '').toLowerCase()
+    .replace(/[أإآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[ءًٌٍَُِّْـ]/g, '').trim();
 }
 
 /* deterministic pseudo numbers for charts */
@@ -1337,7 +1380,9 @@ function seq(seedStr, n, lo, hi) {
 }
 
 /* ---------- images ---------- */
-const imgUrl = (id, w) => id.indexOf('data:') === 0 ? id : 'https://images.unsplash.com/' + id + '?w=' + (w || 600) + '&q=70&auto=format&fit=crop';
+/* an Unsplash photo id, an uploaded image (data:), or a full address of another photo library (Burst resizes with ?width=) */
+const imgUrl = (id, w) => id.indexOf('data:') === 0 ? id : id.indexOf('https://burst.shopifycdn.com/') === 0 ? id + '?width=' + (w || 600) : id.indexOf('http') === 0 ? id :
+  'https://images.unsplash.com/' + id + '?w=' + (w || 600) + '&q=70&auto=format&fit=crop';
 /* a picture with a calm fallback: tinted block + icon stays under the image if it fails */
 function pic(id, opts) {
   opts = opts || {};
@@ -1351,8 +1396,9 @@ function productPic(p, cls, w) {
   return pic(p.img && p.img[0], { sector: ti ? ti.s.id : 's1', cls: cls, w: w || 400, alt: p.name });
 }
 /* cut-out picture of a sector or a banner: a key from TILES or an image the admin uploaded */
-const tileSrc = t => !t ? '' : t.indexOf('data:') === 0 ? t : (typeof TILES !== 'undefined' && TILES[t] ? TILES[t].src : '');
-const tileImg = t => { const s = tileSrc(t); return s ? '<img class="cut" src="' + s + '" alt="">' : ''; };
+/* size: 'rail' or 'banner' when that picture has its own version, else the home tile */
+const tileSrc = (t, size) => !t ? '' : t.indexOf('data:') === 0 ? t : (typeof TILES !== 'undefined' && TILES[t] ? (size && TILES[t][size]) || TILES[t].src : '');
+const tileImg = (t, size) => { const s = tileSrc(t, size); return s ? '<img class="cut" src="' + s + '" alt="">' : ''; };
 /* a banner that leads to a hidden or deleted part of the tree stays out of the app */
 function bannerLive(b) {
   const g = b.go || ['products'];
@@ -1542,6 +1588,16 @@ function stars(n, size) {
 /* ---------- shared business actions ---------- */
 function logAct(who, what) { D.log.unshift({ who: who, what: what, at: Date.now() }); }
 function notifyAcc(uidv, t, go) { if (!uidv) return; D.notifs[uidv] = D.notifs[uidv] || []; D.notifs[uidv].unshift({ t: t, at: Date.now(), go: go, unread: true }); }
+/* everyone who follows a factory hears about its new product (as the "follow" button promises) */
+function notifyFollowers(p) { const f = F(p.f); if (!f || !prodLive(p)) return; D.accounts.forEach(a => { if (a.st === 'active' && a.follows.includes(f.id) && a.fid !== f.id) notifyAcc(a.id, f.name + ' نزّل منتج جديد: ' + p.name, ['product', p.id]); }); }
+/* automatic product code: M-101, M-102 and so on, never repeated inside one factory */
+const codeNo = p => { const m = /^M-(\d+)$/.exec(p.code || ''); return m ? Number(m[1]) : 100; };
+const nextCode = fid => 'M-' + (D.products.reduce((n, p) => p.f === fid ? Math.max(n, codeNo(p)) : n, 100) + 1);
+function fillCodes(d) {
+  const top = {};
+  d.products.forEach(p => { top[p.f] = Math.max(top[p.f] || 100, codeNo(p)); });
+  d.products.forEach(p => { if (!p.code) p.code = 'M-' + (++top[p.f]); });
+}
 function notifyFactory(fid, t, go) { D.fnotifs[fid] = D.fnotifs[fid] || []; D.fnotifs[fid].unshift({ t: t, at: Date.now(), go: go, unread: true }); }
 
 /* event delegation used by every page */
@@ -1591,15 +1647,13 @@ const DECISIONS = [
   { id: 'N2', kind: 'open', at: ['buyer', 'contact'], title: 'لينك المنتج جوه رسالة الواتساب',
     text: 'الرسالة فيها لينك المنتج. لو اللي استلمه مش عنده التطبيق، محتاجين صفحة ويب خفيفة للمنتج، ودي محتاجة domain.', opts: ['صفحة ويب خفيفة للمنتج', 'لينك للمتجر بس'], rec: 'صفحة ويب خفيفة للمنتج' },
   { id: 'N3', kind: 'open', at: ['factory', 'leads'], title: 'إزاي بنحسب "العميل المحتمل"',
-    text: 'كل ضغطة بتتسجل، بس الداشبورد بيعد العميل المحتمل مرة واحدة لنفس المشتري ونفس المنتج خلال فترة. الأرقام في الشاشة محسوبة كده.', opts: ['كل ضغطة = عميل', 'مرة لكل مشتري ومنتج كل 24 ساعة', 'مرة لكل مشتري ومنتج كل 7 أيام'], rec: 'مرة لكل مشتري ومنتج كل 7 أيام' },
+    text: 'كل ضغطة بتتسجل، بس الداشبورد بيعد العميل المحتمل مرة واحدة لنفس المشتري ونفس المنتج خلال فترة. الأرقام في الشاشة محسوبة كده.', opts: ['كل ضغطة = عميل محتمل', 'مرة لكل مشتري ومنتج كل 24 ساعة', 'مرة لكل مشتري ومنتج كل 7 أيام'], rec: 'مرة لكل مشتري ومنتج كل 7 أيام' },
   { id: 'N4', kind: 'open', at: ['buyer', 'review'], title: 'فترة الانتظار قبل التقييم',
-    text: 'علشان التقييم يبقى بعد تعامل حقيقي: نستنى كام يوم بعد أول تواصل؟ والمصنع ممنوع يقيّم نفسه أو يعمل Lead لنفسه.', opts: ['من غير انتظار', '3 أيام', '7 أيام'], rec: '3 أيام' },
+    text: 'علشان التقييم يبقى بعد تعامل حقيقي: نستنى كام يوم بعد أول تواصل؟ والمصنع ممنوع يقيّم نفسه أو يتحسب عميل محتمل عند نفسه.', opts: ['من غير انتظار', '3 أيام', '7 أيام'], rec: '3 أيام' },
   { id: 'N5', kind: 'open', at: ['factory', 'verify'], title: 'حدود الصور والفيديو',
     text: 'الفيديو بيتضغط على الموبايل قبل الرفع، والرفع بيكمّل لو النت قطع. محتاجين نحدد الحدود.', opts: ['فيديو لحد 3 دقايق، 8 صور للمنتج', 'فيديو لحد 5 دقايق، 10 صور للمنتج'], rec: 'فيديو لحد 3 دقايق بجودة 720p، و8 صور للمنتج' },
   { id: 'N6', kind: 'open', at: ['admin', 'verify'], title: 'مدة الاحتفاظ بصورة البطاقة',
     text: 'الصورة بتتمسح تلقائي بعد التوثيق بمدة، ونحتفظ بس بنسخة مشفّرة من الرقم القومي عشان نعرف لو صاحبه حاول يسجّل تاني بعد إيقاف. المدة مستنية مراجعة قانون 151 لسنة 2020.', opts: ['30 يوم', '90 يوم', 'سنة'], rec: 'بعد مراجعة القانون' },
-  { id: 'N7', kind: 'open', at: ['buyer', 'delete'], title: 'إيه اللي بيحصل لما حد يحذف حسابه',
-    text: 'المتاجر الاتنين بيطلبوا حذف الحساب من جوه التطبيق. محتاجين نحدد مصير المنتجات والتقييمات وسجل التواصل.', opts: ['حذف كل حاجة فورًا', 'إخفاء فوري وحذف نهائي بعد 30 يوم، والتقييمات تفضل باسم "مستخدم محذوف"'], rec: 'إخفاء فوري وحذف نهائي بعد 30 يوم' },
   { id: 'N8', kind: 'open', at: ['admin', 'staff'], title: 'صلاحيات الموظفين',
     text: 'مين يفتح صورة البطاقة؟ مين يفعّل الباقات؟ مين يوقف حساب؟', opts: [], rec: 'زي الجدول في الشاشة، والأدمن بس اللي يعدّل الصلاحيات' },
 
@@ -1633,10 +1687,11 @@ const STATES = [
   { t: 'أول مرة يفتح التطبيق', s: 'بيدخل على الرئيسية على طول ويتصفّح براحته، ولما يدوس واتساب أو مفضلة بنطلب منه يسجّل.', q: 'reset=1', img: 'photo-1581655353564-df123a1eb820', tag: 'البداية' },
   { t: 'التسجيل', s: 'شيت فوق الشاشة اللي كان فيها: الرقم والكود، وبيرجع يكمّل نفس اللي كان بيعمله.', q: 'demo=guest&s=product&x=p208&sheet=join&why=contact', img: 'photo-1610891015188-5369212db097', tag: 'زائر' },
   { t: 'مشتري', s: 'أحمد سامي، صاحب براند ملابس. الرئيسية والبحث والتواصل.', q: 'demo=buyer', img: 'photo-1555529771-835f59fc5efe', tag: 'مشتري' },
-  { t: 'مصنع موثّق', s: 'مصنع النور للملابس: الداشبورد والمنتجات والعملاء.', q: 'demo=factory', img: 'photo-1589793463357-5fb813435467', tag: 'مصنع' },
+  { t: 'مصنع موثّق', s: 'مصنع النور للملابس: الداشبورد والمنتجات والمهتمين.', q: 'demo=factory', img: 'photo-1589793463357-5fb813435467', tag: 'مصنع' },
   { t: 'مصنع تحت المراجعة', s: 'بعد ما يبعت بياناته ومستني رد الإدارة.', q: 'demo=pending', img: 'photo-1577894947058-cfdae4276bef', tag: 'حالة' },
   { t: 'مصنع مرفوض', s: 'وصله سبب الرفض وبيعدّل ويبعت تاني.', q: 'demo=rejected', img: 'photo-1577894947058-cfdae4276bef', tag: 'حالة' },
-  { t: 'مصنع موقوف', s: 'الحساب متوقف ومنتجاته مش ظاهرة.', q: 'demo=suspended', img: 'photo-1577894947058-cfdae4276bef', tag: 'حالة' },
+  { t: 'مصنع موقوف', s: 'الحساب موقوف ومنتجاته مش ظاهرة، ومفيش قدامه غير الدعم.', q: 'demo=suspended', img: 'photo-1577894947058-cfdae4276bef', tag: 'حالة' },
+  { t: 'مشتري موقوف', s: 'لو حسابه اتوقف من لوحة الإدارة مبيدخلش، وبيشوف السبب وزرار الدعم، ويقدر يتصفّح كزائر.', q: 'auth=blocked', img: 'photo-1610891015188-5369212db097', tag: 'حالة' },
   { t: 'الباقات على الآيفون', s: 'نفس الشاشة من غير أزرار دفع، عشان سياسة Apple.', q: 'demo=factory&platform=ios&s=plan', img: 'photo-1609143739217-01b60dad1c67', tag: 'iPhone' },
   { t: 'الباقات على أندرويد', s: 'اختيار الباقة وبيانات التحويل ورفع الإيصال.', q: 'demo=factory&platform=android&s=plan', img: 'photo-1609143739217-01b60dad1c67', tag: 'Android' },
   { t: 'طلب قطاع إنتاج تاني', s: 'المصنع بيختار القطاع ويكتب ملاحظة ويصوّر خط الإنتاج، والطلب بيروح لطابور التوثيق.', q: 'demo=factory&s=fprofile&sheet=sectorReq', img: 'photo-1616118132534-381148898bb4', tag: 'مصنع' },
@@ -1693,7 +1748,7 @@ function renderReview() {
         '<div class="dec-f"><span class="r">' + ic('star', 14) + ' اقتراحنا: ' + esc(d.rec) + '</span>' + linkFor(d) + '</div></article>').join('') + '</div>';
     }).join('') + '</section>' +
     '<section class="reset"><div><b>عايز تبدأ من الأول؟</b><span>بيمسح أي حاجة جرّبتها ويرجّع بيانات العرض زي ما كانت.</span></div><a class="btn" href="mobile-app.html?reset=1" target="_blank" rel="noopener">' + ic('back', 16) + ' ابدأ من الأول</a></section>' +
-    '</main><footer class="wrap">نسخة عرض للمراجعة. الصور من Unsplash والبيانات كلها تجريبية.</footer>';
+    '</main><footer class="wrap">نسخة عرض للمراجعة. الصور من Unsplash وBurst، والبيانات كلها تجريبية.</footer>';
 }
 function mark() { return '<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#9E3B26"/><path d="M7 24V13l5.5 3.5V13l5.5 3.5V9l7 3.5V24z" fill="#fff"/><rect x="20.4" y="19.5" width="2.6" height="2.2" rx=".6" fill="#F0B429"/></svg>'; }
 
