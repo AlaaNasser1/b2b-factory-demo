@@ -1,15 +1,27 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<meta name="color-scheme" content="only light">
+<meta name="format-detection" content="telephone=no">
 <title>لوحة إدارة مصنعك</title>
+<meta name="description" content="لوحة الفريق لمراجعة المصانع والمنتجات وإدارة المحتوى.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="لوحة إدارة مصنعك">
+<meta property="og:description" content="لوحة الفريق لمراجعة المصانع والمنتجات وإدارة المحتوى.">
+<meta property="og:image" content="https://alaanasser1.github.io/b2b-factory-demo/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239E3B26'/%3E%3Cpath d='M7 24V13l5.5 3.5V13l5.5 3.5V9l7 3.5V24z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- the page never waits for the fonts: the text shows in the device's own font and changes when they arrive -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
 <style>
 /* ===== مصنعك – admin panel ===== */
 :root {
@@ -18,12 +30,14 @@
   --ok: #117538; --ok-50: #E8F6EE; --warn: #8F5200; --warn-50: #FFF4DE; --bad: #C2143A; --bad-50: #FDEBEF; --gold: #875510; --gold-50: #FFF5E0; --info: #1D5FD1; --info-50: #EAF1FF;
   --r: 14px; --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 2px 10px rgba(15, 23, 42, .05);
   --font: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
-  color-scheme: light;
+  color-scheme: only light;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body { font-family: var(--font); font-size: 14px; line-height: 1.6; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
 button, input, select, textarea { font: inherit; color: inherit; }
+/* Safari draws hints much lighter than Chrome; this keeps them readable in both */
+::placeholder { color: #6B6F78; opacity: 1; }
 button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
 button:disabled { cursor: default; opacity: .45; }
 h1, h2, h3, p { margin: 0; }
@@ -634,7 +648,10 @@ td.num, th.num { text-align: center; }
   .side-foot { flex-direction: column; }
   .main { padding: 18px 16px 40px; }
   .grid2, .vgrid { grid-template-columns: 1fr; }
+  .phead .pa { flex-wrap: wrap; }
+  /* on a phone a list keeps readable columns and moves sideways inside its frame */
   .panel.flush { overflow-x: auto; }
+  .panel.flush > .tbl { min-width: 640px; }
   .search { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -1857,11 +1874,16 @@ function seedData() {
    tabs still open on the old release then can't touch the new one. The old data is moved over once */
 const DATA_KEY = 'masnaak-data-v8', OLD_KEYS = ['masnaak-data-v7', 'masnaak-data-v6'];
 let D = null;
+/* the saved copy as this tab last saw it (seen), and its own data at that moment (known) */
+let seen = null, known = null;
 
 function loadData() {
   let saved = null;
+  seen = known = null;
   try {
-    saved = JSON.parse(localStorage.getItem(DATA_KEY) || 'null');
+    const raw = localStorage.getItem(DATA_KEY);
+    saved = JSON.parse(raw || 'null');
+    if (saved && saved.v === 3) seen = known = raw;
     const old = saved ? null : OLD_KEYS.find(k => localStorage.getItem(k));
     if (old) {
       saved = JSON.parse(localStorage.getItem(old));
@@ -1910,28 +1932,43 @@ function fillHome(d) {
   (d.cfg.sectors || []).forEach(s => { if (s.id === 's6' && s.tile == null) s.tile = 'meal'; });
   d.content.banners.forEach(b => { if (b.tile == null) { const s = BANNERS.find(x => x.id === b.id); b.tile = s ? s.tile : ''; } });
 }
-let fromOtherTab = false;
+/* the app and the panel are usually open in two tabs that share one saved copy. So that neither undoes what the other did,
+   a tab saves only when it changed something itself, and it reads the saved copy again before it acts on a tap */
+let fromOtherTab = false, notSaved = false;
 function saveData() {
   if (fromOtherTab) return;
-  try { localStorage.setItem(DATA_KEY, JSON.stringify(D)); } catch (e) { /* private mode */ }
+  const now = JSON.stringify(D);
+  if (now === known) { notSaved = false; return; }
+  try { localStorage.setItem(DATA_KEY, now); seen = known = now; notSaved = false; } catch (e) { notSaved = true; /* private mode, or no room */ }
 }
 function resetAll() {
   try { Object.keys(localStorage).filter(k => k.indexOf('masnaak-') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
 }
-/* another tab (mobile app or admin panel) changed the data: show it, but never write it back. Writing it back makes
-   two tabs answer each other forever when they differ (an older version still open, or both saving at the same moment) */
+/* takes what another tab (mobile app or admin panel) saved, and says whether that changed anything here. Not when this
+   tab's own last change could not be saved, or that change would be lost */
 let onDataFromOtherTab = null;
-window.addEventListener('storage', e => {
-  if (e.key !== DATA_KEY) return;
-  try { const d = JSON.parse(e.newValue || 'null'); if (d && d.v === 3) {
-    const before = JSON.stringify(D);
+function takeData() {
+  try {
+    const raw = D && !notSaved ? localStorage.getItem(DATA_KEY) : null;
+    if (!raw || raw === seen) return false;
+    seen = raw;
+    const d = JSON.parse(raw); if (!d || d.v !== 3) return false;
     fillHome(d);
-    if (JSON.stringify(d) === before) return;
-    D = d; syncConfig();
-    fromOtherTab = true;
-    if (onDataFromOtherTab) onDataFromOtherTab();
-  } } catch (err) { /* ignore */ } finally { fromOtherTab = false; }
-});
+    const now = JSON.stringify(d); if (now === JSON.stringify(D)) { known = now; return false; }
+    D = d; known = now; syncConfig();
+    return true;
+  } catch (e) { return false; /* storage is off */ }
+}
+/* shows it, but never writes it back: two tabs that differ (an older version still open) would answer each other forever */
+function showTaken() { fromOtherTab = true; try { if (onDataFromOtherTab) onDataFromOtherTab(); } catch (e) { console.error(e); } finally { fromOtherTab = false; } }
+/* a tab hears about a change by a message, and reads the saved copy itself: messages of two busy tabs can cross on the way.
+   One that slept in the background, as phones do, may have missed the message, so it also looks when it is back in sight */
+function catchUp() { if (takeData()) showTaken(); }
+window.addEventListener('storage', e => { if (e.key === DATA_KEY) catchUp(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) catchUp(); });
+window.addEventListener('pageshow', e => { if (e.persisted) catchUp(); });
+/* before a tap is handled. The page is drawn again only after it: drawing first would take away the button that was tapped */
+['click', 'input', 'change', 'submit', 'keydown'].forEach(t => window.addEventListener(t, () => { if (takeData()) setTimeout(showTaken, 0); }, true));
 
 const clone = o => JSON.parse(JSON.stringify(o));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3278,7 +3315,7 @@ PAGES.users = () => {
     const list = D.factories.filter(f => !q || norm(f.name + f.gov + f.zone).includes(q));
     body = '<table class="tbl click"><thead><tr><th>المصنع</th><th>الحالة</th><th>المنتجات</th><th>التقييم</th><th>الباقة</th><th></th></tr></thead><tbody>' + list.map(f => {
       const r = rating(f.id);
-      return '<tr data-a="openFac" data-x="' + f.id + '" tabindex="0"><td>' + facCell(f) + '</td><td>' + statusPill(f) + '</td><td>' + D.products.filter(p => p.f === f.id && p.status === 'published').length + '</td><td>' + (r.n ? '★ ' + r.avg + ' <small class="muted">(' + r.n + ')</small>' : '—') + '</td><td>' + (f.plan === 'free' ? 'مجانية' : esc(PLANS.find(p => p.id === f.plan).name)) + '</td>' +
+      return '<tr data-a="openFac" data-x="' + f.id + '" tabindex="0"><td>' + facCell(f) + '</td><td>' + statusPill(f) + '</td><td>' + D.products.filter(p => p.f === f.id && p.status === 'published').length + '</td><td class="nowrap">' + (r.n ? '★ ' + r.avg + ' <small class="muted">(' + r.n + ')</small>' : '—') + '</td><td>' + (f.plan === 'free' ? 'مجانية' : esc(PLANS.find(p => p.id === f.plan).name)) + '</td>' +
         '<td class="acts">' + (f.status === 'suspended' ? '<button type="button" class="btn sm outline" data-a="restoreF" data-x="' + f.id + '">إعادة التفعيل</button>' : isLive(f) ? '<button type="button" class="btn sm ghost danger-t" data-a="suspendF" data-x="' + f.id + '">إيقاف</button>' : f.status === 'pending' ? '<button type="button" class="btn sm ghost" data-a="openVerify" data-x="' + f.id + '">مراجعة</button>' : '') + '</td></tr>';
     }).join('') + '</tbody></table>' + (list.length ? '' : empty('search', 'لا توجد نتائج مطابقة', ''));
   } else {
@@ -4218,6 +4255,8 @@ A.bkUp = async () => {
 A.bkMore = async el => {
   const b = B(el.dataset.x), files = [...el.files]; if (!files.length) return;
   await attachPics(b, files);
+  /* the data may have been read again while the pictures were being prepared */
+  const now = B(b.id); if (now && now !== b) Object.assign(now, { ph: b.ph, lost: b.lost });
   toast(b.lost.length === files.length ? 'لا توجد صور يطابق اسمها أكواد المنتجات' : 'تمت إضافة الصور'); render();
 };
 

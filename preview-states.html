@@ -1,17 +1,29 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<meta name="color-scheme" content="only light">
+<meta name="format-detection" content="telephone=no">
 <title>مصنعك · دليل المراجعة</title>
+<meta name="description" content="افتح التطبيق على موبايلك وجرّبه كأنه متسطّب.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مصنعك · دليل المراجعة">
+<meta property="og:description" content="افتح التطبيق على موبايلك وجرّبه كأنه متسطّب.">
+<meta property="og:image" content="https://alaanasser1.github.io/b2b-factory-demo/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239E3B26'/%3E%3Cpath d='M7 24V13l5.5 3.5V13l5.5 3.5V9l7 3.5V24z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- the page never waits for the fonts: the text shows in the device's own font and changes when they arrive -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
 <style>
-:root { --bg: #F5F6F8; --surface: #fff; --ink: #0F172A; --ink2: #334155; --muted: #586579; --line: #E2E8F0; --primary: #9E3B26; --primary-50: #F9EAE5; --ok: #15803D; --warn: #A15C00; --bad: #C0321D; --gold: #A86B12; --font: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif; color-scheme: light; }
+:root { --bg: #F5F6F8; --surface: #fff; --ink: #0F172A; --ink2: #334155; --muted: #586579; --line: #E2E8F0; --primary: #9E3B26; --primary-50: #F9EAE5; --ok: #15803D; --warn: #A15C00; --bad: #C0321D; --gold: #A86B12; --font: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif; color-scheme: only light; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font); font-size: 15px; line-height: 1.7; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p { margin: 0; }
@@ -1157,11 +1169,16 @@ function seedData() {
    tabs still open on the old release then can't touch the new one. The old data is moved over once */
 const DATA_KEY = 'masnaak-data-v8', OLD_KEYS = ['masnaak-data-v7', 'masnaak-data-v6'];
 let D = null;
+/* the saved copy as this tab last saw it (seen), and its own data at that moment (known) */
+let seen = null, known = null;
 
 function loadData() {
   let saved = null;
+  seen = known = null;
   try {
-    saved = JSON.parse(localStorage.getItem(DATA_KEY) || 'null');
+    const raw = localStorage.getItem(DATA_KEY);
+    saved = JSON.parse(raw || 'null');
+    if (saved && saved.v === 3) seen = known = raw;
     const old = saved ? null : OLD_KEYS.find(k => localStorage.getItem(k));
     if (old) {
       saved = JSON.parse(localStorage.getItem(old));
@@ -1210,28 +1227,43 @@ function fillHome(d) {
   (d.cfg.sectors || []).forEach(s => { if (s.id === 's6' && s.tile == null) s.tile = 'meal'; });
   d.content.banners.forEach(b => { if (b.tile == null) { const s = BANNERS.find(x => x.id === b.id); b.tile = s ? s.tile : ''; } });
 }
-let fromOtherTab = false;
+/* the app and the panel are usually open in two tabs that share one saved copy. So that neither undoes what the other did,
+   a tab saves only when it changed something itself, and it reads the saved copy again before it acts on a tap */
+let fromOtherTab = false, notSaved = false;
 function saveData() {
   if (fromOtherTab) return;
-  try { localStorage.setItem(DATA_KEY, JSON.stringify(D)); } catch (e) { /* private mode */ }
+  const now = JSON.stringify(D);
+  if (now === known) { notSaved = false; return; }
+  try { localStorage.setItem(DATA_KEY, now); seen = known = now; notSaved = false; } catch (e) { notSaved = true; /* private mode, or no room */ }
 }
 function resetAll() {
   try { Object.keys(localStorage).filter(k => k.indexOf('masnaak-') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
 }
-/* another tab (mobile app or admin panel) changed the data: show it, but never write it back. Writing it back makes
-   two tabs answer each other forever when they differ (an older version still open, or both saving at the same moment) */
+/* takes what another tab (mobile app or admin panel) saved, and says whether that changed anything here. Not when this
+   tab's own last change could not be saved, or that change would be lost */
 let onDataFromOtherTab = null;
-window.addEventListener('storage', e => {
-  if (e.key !== DATA_KEY) return;
-  try { const d = JSON.parse(e.newValue || 'null'); if (d && d.v === 3) {
-    const before = JSON.stringify(D);
+function takeData() {
+  try {
+    const raw = D && !notSaved ? localStorage.getItem(DATA_KEY) : null;
+    if (!raw || raw === seen) return false;
+    seen = raw;
+    const d = JSON.parse(raw); if (!d || d.v !== 3) return false;
     fillHome(d);
-    if (JSON.stringify(d) === before) return;
-    D = d; syncConfig();
-    fromOtherTab = true;
-    if (onDataFromOtherTab) onDataFromOtherTab();
-  } } catch (err) { /* ignore */ } finally { fromOtherTab = false; }
-});
+    const now = JSON.stringify(d); if (now === JSON.stringify(D)) { known = now; return false; }
+    D = d; known = now; syncConfig();
+    return true;
+  } catch (e) { return false; /* storage is off */ }
+}
+/* shows it, but never writes it back: two tabs that differ (an older version still open) would answer each other forever */
+function showTaken() { fromOtherTab = true; try { if (onDataFromOtherTab) onDataFromOtherTab(); } catch (e) { console.error(e); } finally { fromOtherTab = false; } }
+/* a tab hears about a change by a message, and reads the saved copy itself: messages of two busy tabs can cross on the way.
+   One that slept in the background, as phones do, may have missed the message, so it also looks when it is back in sight */
+function catchUp() { if (takeData()) showTaken(); }
+window.addEventListener('storage', e => { if (e.key === DATA_KEY) catchUp(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) catchUp(); });
+window.addEventListener('pageshow', e => { if (e.persisted) catchUp(); });
+/* before a tap is handled. The page is drawn again only after it: drawing first would take away the button that was tapped */
+['click', 'input', 'change', 'submit', 'keydown'].forEach(t => window.addEventListener(t, () => { if (takeData()) setTimeout(showTaken, 0); }, true));
 
 const clone = o => JSON.parse(JSON.stringify(o));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1746,7 +1778,8 @@ function renderReview() {
     '<div class="apps"><a class="app" href="mobile-app.html" target="_blank" rel="noopener"><span class="ai">' + ic('phone', 26) + '</span><span><b>تطبيق الموبايل</b><small>للمشترين والمصانع. الأفضل تفتحه من الموبايل.</small></span>' + ic('fwd', 18) + '</a>' +
     '<a class="app" href="admin-panel.html" target="_blank" rel="noopener"><span class="ai">' + ic('chart', 26) + '</span><span><b>لوحة الإدارة</b><small>للفريق. افتحها من اللابتوب.</small></span>' + ic('fwd', 18) + '</a></div></section>' +
     '<section><h2>حسابات التجربة</h2><div class="accs">' + DEMO_ACC.map(a => '<div class="acc"><small>' + a[0] + '</small><b dir="ltr">' + a[1] + '</b><span>' + a[2] + '</span></div>').join('') + '</div>' +
-    '<p class="tip">' + ic('info', 16) + ' التطبيق ولوحة الإدارة بيشتغلوا على نفس البيانات لو فتحتهم من نفس المتصفح: سجّل مصنع من التطبيق، ووثّقه من اللوحة، وارجع للتطبيق هتلاقي الشارة ظهرت.</p></section>' +
+    '<p class="tip">' + ic('info', 16) + ' التطبيق ولوحة الإدارة بيشتغلوا على نفس البيانات لو فتحتهم من نفس المتصفح: سجّل مصنع من التطبيق، ووثّقه من اللوحة، وارجع للتطبيق هتلاقي الشارة ظهرت.</p>' +
+    '<p class="tip">' + ic('info', 16) + ' الواتساب والمكالمة والدفع بيظهر لهم رسالة بس في النسخة دي، لأن أرقام المصانع خيالية. في التطبيق الحقيقي بيفتحوا فعلًا.</p></section>' +
     '<section><h2>الحالات</h2><div class="states">' + STATES.map(s => '<a class="st' + (s.admin ? ' adm' : '') + '" href="' + (s.admin ? 'admin-panel.html?' : 'mobile-app.html?') + s.q + '" target="_blank" rel="noopener">' + pic(s.img, { w: 600, cls: 'st-img' }) + '<span class="st-tag">' + s.tag + '</span><span class="st-b"><b>' + s.t + '</b><small>' + s.s + '</small></span></a>').join('') + '</div></section>' +
     '<section><div class="dh"><h2>قرارات مستنية رأيك</h2><span class="count">' + open + ' نقطة</span></div>' +
     GROUPS.map(g => {

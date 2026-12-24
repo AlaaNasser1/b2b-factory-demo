@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10,11 +13,20 @@
 <meta name="apple-mobile-web-app-title" content="مصنعك">
 <meta name="format-detection" content="telephone=no">
 <title>مصنعك</title>
+<meta name="description" content="مصنعك بيوصّلك بالمصانع المصرية مباشرة، من غير وسيط.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مصنعك">
+<meta property="og:description" content="مصنعك بيوصّلك بالمصانع المصرية مباشرة، من غير وسيط.">
+<meta property="og:image" content="https://alaanasser1.github.io/b2b-factory-demo/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239E3B26'/%3E%3Cpath d='M7 24V13l5.5 3.5V13l5.5 3.5V9l7 3.5V24z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- the page never waits for the fonts: the text shows in the device's own font and changes when they arrive -->
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
 <style>
 /* ===== مصنعك – mobile app ===== */
 :root {
@@ -26,12 +38,15 @@
   --r: 16px; --r-sm: 12px; --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 4px 14px rgba(16, 24, 40, .06);
   --font: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
   --head: 'Alexandria', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
-  color-scheme: light;
+  color-scheme: only light;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; margin: 0; }
-body { font-family: var(--font); font-size: 15px; line-height: 1.55; color: var(--ink); background: #DCDDE0; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+/* no pull-to-refresh and no double-tap zoom: the page behaves like an installed app. On phones the strip under the bottom bar has the bar's colour */
+html, body { height: 100%; margin: 0; overscroll-behavior: none; touch-action: manipulation; }
+body { font-family: var(--font); font-size: 15px; line-height: 1.55; color: var(--ink); background: var(--surface); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
+/* Safari draws hints much lighter than Chrome; this keeps them readable in both */
+::placeholder { color: #6B6F78; opacity: 1; }
 button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
 button:disabled { cursor: default; }
 img { display: block; max-width: 100%; }
@@ -43,7 +58,8 @@ small { font-size: 13px; }
 /* ---------- device frame ---------- */
 #app { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
 .device { position: relative; width: 100%; height: 100%; }
-.phone { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; background: var(--bg); overflow: hidden; }
+/* clip, not only hidden: the browser can still scroll a hidden box to show the field that was just touched, and the whole app would slide up */
+.phone { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; background: var(--bg); overflow: hidden; overflow: clip; }
 .sbar { display: none; }
 #screen { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); background: var(--surface); }
 @media (min-width: 600px) and (min-height: 480px) {
@@ -233,7 +249,8 @@ small { font-size: 13px; }
 .fsec h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
 .fsec .chips + .chips { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.switch-row { display: flex; align-items: center; justify-content: space-between; min-height: 48px; gap: 12px; cursor: pointer; }
+/* the real checkbox is hidden inside its own row, so touching it never scrolls the app to look for it */
+.switch-row { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 48px; gap: 12px; cursor: pointer; }
 .switch-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .sw { width: 46px; height: 28px; border-radius: 14px; background: #D3D8E0; position: relative; flex: none; transition: background .15s; }
 .sw::after { content: ''; position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform .15s; }
@@ -271,8 +288,12 @@ small { font-size: 13px; }
 .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; background: var(--surface); border-radius: 22px 22px 0 0; z-index: 21; display: flex; flex-direction: column; animation: up .26s cubic-bezier(.2, .8, .2, 1); }
 .sheet.full { height: 88%; }
 @keyframes up { from { transform: translateY(100%); } }
-.grab { width: 40px; height: 5px; border-radius: 3px; background: #D5DAE2; margin: 8px auto 0; flex: none; }
-.sh-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 16px 4px 8px; flex: none; }
+/* pulled down by its handle or its title, a sheet follows the finger and closes */
+.grab { position: relative; width: 40px; height: 5px; border-radius: 3px; background: #D5DAE2; margin: 8px auto 0; flex: none; touch-action: none; }
+.grab::before { content: ''; position: absolute; inset: -8px -150px -4px; }
+.jn-h { touch-action: none; }
+.sheet.back { transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+.sh-head { touch-action: none; display: flex; align-items: center; justify-content: space-between; padding: 4px 16px 4px 8px; flex: none; }
 .sh-head h2 { font-size: 18px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sh-body { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px 16px; overscroll-behavior: contain; }
 .sh-foot { flex: none; display: flex; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line2); }
@@ -379,7 +400,7 @@ small { font-size: 13px; }
 .select { position: relative; display: block; }
 .select select { padding-inline-end: 36px; min-height: 48px; }
 .select .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
-.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; margin: 6px 0 14px; }
+.check { position: relative; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; margin: 6px 0 14px; }
 .check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .check .box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid #C5CCD7; display: grid; place-items: center; color: transparent; flex: none; margin-top: 1px; }
 .check input:checked + .box { background: var(--primary); border-color: var(--primary); color: #fff; }
@@ -848,7 +869,7 @@ h1, h2, h3, .btn { font-weight: 600; }
 .jn-d b { color: var(--ink); }
 .jn .phone-in { height: 60px; border: 2px solid var(--ink); border-radius: 16px; margin: 2px 0 12px; }
 .jn .phone-in input { font: 600 20px var(--head); letter-spacing: 0; }
-.jn .phone-in input::placeholder { font-weight: 400; font-size: 17px; color: #767A83; }
+.jn .phone-in input::placeholder { font-weight: 400; font-size: 17px; }
 .jn .cc { background: none; color: var(--muted); font-size: 18px; border-right: 1px solid var(--line); }
 .jn .otp { margin: 0 0 14px; }
 .jn .ok-note { margin-bottom: 12px; }
@@ -880,6 +901,8 @@ h1, h2, h3, .btn { font-weight: 600; }
 .guide .cta .grow { flex: 1; }
 @keyframes gdin { from { opacity: 0; transform: translateX(-16px); } }
 @media (prefers-reduced-motion: reduce) { .gd-s .ga { animation: none; } } @media (max-height: 700px) { .gd-s .ga-c { zoom: 1; } }
+/* the keyboard is open on a phone: the room that is left goes to the form and its button */
+@media (max-width: 500px) and (max-height: 470px) { .kb .tabbar, .kb .cta-note { display: none; } .kb .cta { padding-block: 8px; } .kb .sheet { max-height: 96%; } }
 /* phone frame on a short computer screen: the text has to show without scrolling */
 @media (min-width: 600px) and (min-height: 480px) and (max-height: 760px) { .gd-s .ga { height: max(150px, calc(100vh - 415px)); } .gd-s .ga-c { zoom: .85; } .gd-s h1 { margin-top: 16px; } }
 @media (min-width: 600px) and (min-height: 480px) and (max-height: 650px) { .gd-s .ga-c { zoom: .62; } }
@@ -899,6 +922,7 @@ h1, h2, h3, .btn { font-weight: 600; }
 .g-slide { display: block; }
 .sheet.zoom { inset: 0; max-height: none; height: 100%; border-radius: 0; background: #0E0F12; }
 .sheet.zoom .grab { display: none; }
+@media (max-width: 599px) { body:has(.sheet.zoom) { background: #0E0F12; } }
 .sheet.zoom .sh-body { padding: 0; height: 100%; overflow: hidden; position: relative; }
 .zv { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-x; }
 .zv::-webkit-scrollbar { display: none; }
@@ -2088,11 +2112,16 @@ function seedData() {
    tabs still open on the old release then can't touch the new one. The old data is moved over once */
 const DATA_KEY = 'masnaak-data-v8', OLD_KEYS = ['masnaak-data-v7', 'masnaak-data-v6'];
 let D = null;
+/* the saved copy as this tab last saw it (seen), and its own data at that moment (known) */
+let seen = null, known = null;
 
 function loadData() {
   let saved = null;
+  seen = known = null;
   try {
-    saved = JSON.parse(localStorage.getItem(DATA_KEY) || 'null');
+    const raw = localStorage.getItem(DATA_KEY);
+    saved = JSON.parse(raw || 'null');
+    if (saved && saved.v === 3) seen = known = raw;
     const old = saved ? null : OLD_KEYS.find(k => localStorage.getItem(k));
     if (old) {
       saved = JSON.parse(localStorage.getItem(old));
@@ -2141,28 +2170,43 @@ function fillHome(d) {
   (d.cfg.sectors || []).forEach(s => { if (s.id === 's6' && s.tile == null) s.tile = 'meal'; });
   d.content.banners.forEach(b => { if (b.tile == null) { const s = BANNERS.find(x => x.id === b.id); b.tile = s ? s.tile : ''; } });
 }
-let fromOtherTab = false;
+/* the app and the panel are usually open in two tabs that share one saved copy. So that neither undoes what the other did,
+   a tab saves only when it changed something itself, and it reads the saved copy again before it acts on a tap */
+let fromOtherTab = false, notSaved = false;
 function saveData() {
   if (fromOtherTab) return;
-  try { localStorage.setItem(DATA_KEY, JSON.stringify(D)); } catch (e) { /* private mode */ }
+  const now = JSON.stringify(D);
+  if (now === known) { notSaved = false; return; }
+  try { localStorage.setItem(DATA_KEY, now); seen = known = now; notSaved = false; } catch (e) { notSaved = true; /* private mode, or no room */ }
 }
 function resetAll() {
   try { Object.keys(localStorage).filter(k => k.indexOf('masnaak-') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
 }
-/* another tab (mobile app or admin panel) changed the data: show it, but never write it back. Writing it back makes
-   two tabs answer each other forever when they differ (an older version still open, or both saving at the same moment) */
+/* takes what another tab (mobile app or admin panel) saved, and says whether that changed anything here. Not when this
+   tab's own last change could not be saved, or that change would be lost */
 let onDataFromOtherTab = null;
-window.addEventListener('storage', e => {
-  if (e.key !== DATA_KEY) return;
-  try { const d = JSON.parse(e.newValue || 'null'); if (d && d.v === 3) {
-    const before = JSON.stringify(D);
+function takeData() {
+  try {
+    const raw = D && !notSaved ? localStorage.getItem(DATA_KEY) : null;
+    if (!raw || raw === seen) return false;
+    seen = raw;
+    const d = JSON.parse(raw); if (!d || d.v !== 3) return false;
     fillHome(d);
-    if (JSON.stringify(d) === before) return;
-    D = d; syncConfig();
-    fromOtherTab = true;
-    if (onDataFromOtherTab) onDataFromOtherTab();
-  } } catch (err) { /* ignore */ } finally { fromOtherTab = false; }
-});
+    const now = JSON.stringify(d); if (now === JSON.stringify(D)) { known = now; return false; }
+    D = d; known = now; syncConfig();
+    return true;
+  } catch (e) { return false; /* storage is off */ }
+}
+/* shows it, but never writes it back: two tabs that differ (an older version still open) would answer each other forever */
+function showTaken() { fromOtherTab = true; try { if (onDataFromOtherTab) onDataFromOtherTab(); } catch (e) { console.error(e); } finally { fromOtherTab = false; } }
+/* a tab hears about a change by a message, and reads the saved copy itself: messages of two busy tabs can cross on the way.
+   One that slept in the background, as phones do, may have missed the message, so it also looks when it is back in sight */
+function catchUp() { if (takeData()) showTaken(); }
+window.addEventListener('storage', e => { if (e.key === DATA_KEY) catchUp(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) catchUp(); });
+window.addEventListener('pageshow', e => { if (e.persisted) catchUp(); });
+/* before a tap is handled. The page is drawn again only after it: drawing first would take away the button that was tapped */
+['click', 'input', 'change', 'submit', 'keydown'].forEach(t => window.addEventListener(t, () => { if (takeData()) setTimeout(showTaken, 0); }, true));
 
 const clone = o => JSON.parse(JSON.stringify(o));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2864,6 +2908,43 @@ function wire() {
   });
   scr.addEventListener('submit', e => { e.preventDefault(); const fn = A[e.target.dataset.a]; if (fn) { if (fn(e.target, e) !== false) render(); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sheet) { closeSheet(); render(); } });
+  /* the first touch on a number selects it, so what is typed replaces it; a second touch puts the cursor inside it */
+  const numIn = e => e.target.closest('input[inputmode=numeric]:not(#otp), input[inputmode=decimal]');
+  let firstTouch = null;
+  scr.addEventListener('pointerdown', e => { const el = numIn(e); firstTouch = el && el !== document.activeElement ? el : null; });
+  scr.addEventListener('click', e => { if (firstTouch && firstTouch === numIn(e)) firstTouch.select(); firstTouch = null; });
+  /* a sheet pulled down by its handle or its title follows the finger, and closes when it is let go low enough or flicked */
+  let pull = null;
+  scr.addEventListener('pointerdown', e => {
+    const sh = e.target.closest('.sheet');
+    if (!sh || !e.isPrimary || sh.classList.contains('zoom') || !e.target.closest('.grab, .sh-head, .jn-h') || e.target.closest('button')) return;
+    pull = { sh: sh, y: e.clientY, d: 0, trail: [[e.timeStamp, 0]] };
+    sh.classList.remove('back');
+    try { sh.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
+  });
+  scr.addEventListener('pointermove', e => {
+    if (!pull) return;
+    pull.d = Math.max(0, e.clientY - pull.y);
+    pull.trail.push([e.timeStamp, pull.d]);
+    pull.sh.style.transform = pull.d ? 'translateY(' + pull.d + 'px)' : '';
+  });
+  const drop = e => {
+    if (!pull) return;
+    /* a flick is judged by the last tenth of a second, so a finger that rests first and then flicks still closes it */
+    const sh = pull.sh, d = pull.d, from = pull.trail.find(p => e.timeStamp - p[0] <= 100) || [e.timeStamp, d], flick = d > 24 && (d - from[1]) / Math.max(16, e.timeStamp - from[0]) > .5; pull = null;
+    if (e.type === 'pointerup' && (flick || d > Math.min(120, sh.offsetHeight / 3))) { closeSheet(); render(); return; }
+    sh.classList.add('back'); sh.style.transform = '';
+  };
+  scr.addEventListener('pointerup', drop); scr.addEventListener('pointercancel', drop);
+  /* the keyboard is open when the window is a lot shorter than it has been at this width. A very small phone is short
+     all the time, and it keeps its bottom bar */
+  let wide = 0, tall = 0;
+  const kb = () => {
+    if (innerWidth !== wide) { wide = innerWidth; tall = 0; }
+    tall = Math.max(tall, innerHeight);
+    document.documentElement.classList.toggle('kb', tall - innerHeight > 140);
+  };
+  window.addEventListener('resize', kb); kb();
   onDataFromOtherTab = () => { checkSession(); if (!liveSectors().some(s => s.id === S.homeSec)) S.homeSec = ''; navDir = 'none'; render(); };
 }
 
@@ -3600,6 +3681,7 @@ AFTER.push(() => {
 });
 function logZero(q) {
   if (S.search.q.trim() !== q) return;
+  catchUp();
   const z = D.zero.find(x => norm(x.q) === norm(q));
   if (z) { z.n++; z.at = Date.now(); z.fresh = true; } else D.zero.unshift({ q: q, n: 1, at: Date.now(), fresh: true });
   saveData();
@@ -3796,6 +3878,11 @@ AFTER.push(scr => {
 });
 const productLink = p => APP.domain + '/p/' + p.id.replace(/^p/, '');
 const factoryLink = f => APP.domain + '/f/' + f.id.replace(/^f/, '');
+/* the app's own domain isn't on the internet yet: until it is, a shared link opens the same page in this copy */
+function sharedUrl(x) {
+  const m = /\/([pf])\/(.+)$/.exec(x);
+  return m && /^https?:$/.test(location.protocol) ? location.origin + location.pathname + '?s=' + (m[1] === 'p' ? 'product' : 'factory') + '&x=' + m[1] + m[2] : 'https://' + x;
+}
 /* copies for real; where the browser doesn't allow it, the text shows in the message so it can be copied by hand */
 function copyText(text, done) {
   const old = () => {
@@ -3806,12 +3893,13 @@ function copyText(text, done) {
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => say(true), () => say(old())); else say(old());
 }
 A.share = el => {
-  const link = 'https://' + el.dataset.x;
+  const link = sharedUrl(el.dataset.x);
   if (S.sheet) closeSheet();
   if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) { navigator.share({ url: link }).catch(() => { /* closed without sharing */ }); return; }
   copyText(link, 'اللينك اتنسخ');
 };
 A.ownProduct = () => { setMode('factory', 'products'); };
+A.ownFactory = () => { if (mode() !== 'factory') setMode('factory'); go('fprofile'); };
 
 /* contact: pick request type, quantity, then WhatsApp */
 A.contact = el => {
@@ -3835,7 +3923,7 @@ SHEETS.contact = sh => {
   if (sh.kind === 'bulk' && p) {
     const tier = tierFor(p, sh.qty);
     qtyBox = '<div class="qty-box"><span class="lbl">الكمية</span><div class="stepper-in"><button type="button" class="icon-btn" data-a="qty" data-x="-1" aria-label="أقل"' + (sh.qty <= p.moq ? ' disabled' : '') + '>' + ic('minus', 20) + '</button>' +
-      '<input id="qty" type="text" inputmode="numeric" maxlength="9" value="' + sh.qty + '" data-i="qtyType" aria-label="الكمية"><span class="unit">' + esc(unitWord(p.unit, sh.qty)) + '</span>' +
+      '<input id="qty" type="text" inputmode="numeric" maxlength="9" value="' + (sh.qty || '') + '" data-i="qtyType" aria-label="الكمية"><span class="unit">' + esc(unitWord(p.unit, sh.qty)) + '</span>' +
       '<button type="button" class="icon-btn" data-a="qty" data-x="1" aria-label="أكتر">' + ic('plus', 20) + '</button></div>' +
       (sh.qty < p.moq ? '<p class="err">أقل طلب ' + esc(qtyText(p.unit, p.moq)) + '</p>' : tier ? '<p class="est">حوالي <b>' + money(tier[1] * sh.qty) + '</b> · ' + money(tier[1]) + ' ' + esc(UNITS[p.unit].per) + '</p>' : '<p class="est">المصنع هيقولك السعر</p>') + '</div>';
   }
@@ -3853,14 +3941,15 @@ function contactMsg(sh, p, f, a) {
   const what = p ? '"' + p.name + '"' : 'منتجاتكم';
   if (sh.kind === 'sample') return 'السلام عليكم، أنا ' + who + '.\nشفت ' + what + ' على تطبيق مصنعك. ممكن عيّنة قبل الطلب؟\n' + link;
   if (sh.kind === 'visit') return 'السلام عليكم، أنا ' + who + '.\nممكن أزور المصنع وأشوف ' + what + ' على الطبيعة. إيه المواعيد المناسبة؟\n' + link;
-  return 'السلام عليكم، أنا ' + who + '.\nشفت ' + what + ' على تطبيق مصنعك' + (p ? '. ممكن أطلب ' + qtyText(p.unit, sh.qty) + '؟' : '. ممكن تفاصيل أكتر؟') + '\n' + link;
+  return 'السلام عليكم، أنا ' + who + '.\nشفت ' + what + ' على تطبيق مصنعك' + (p ? '. ممكن أطلب ' + (sh.qty ? qtyText(p.unit, sh.qty) : '…') + '؟' : '. ممكن تفاصيل أكتر؟') + '\n' + link;
 }
 A.cKind = el => { S.sheet.kind = el.dataset.x; };
 A.qty = el => {
   const p = P(S.sheet.p); const step = p.moq >= 100 ? 50 : p.moq >= 10 ? 5 : 1;
   S.sheet.qty = Math.max(p.moq, Number(S.sheet.qty || 0) + Number(el.dataset.x) * step);
 };
-A.qtyType = el => { S.sheet.qty = parseInt(el.value.replace(/\D/g, '') || '0', 10); later(); };
+/* an emptied field stays empty: a 0 written into it would end up after what is typed next (750 became 7500) */
+A.qtyType = el => { S.sheet.qty = parseInt(el.value.replace(/\D/g, ''), 10) || 0; later(); };
 A.sendWa = () => {
   const sh = S.sheet; const p = sh.p ? P(sh.p) : null; const f = F(sh.f);
   recordContact(f.id, p ? p.id : null, 'wa', sh.kind, sh.kind === 'bulk' && p ? sh.qty : 0);
@@ -3903,17 +3992,18 @@ SCREENS.buyer.factory = (id) => {
   const f = F(id);
   if (!f || !isLive(f)) return layout({ top: topbar(''), body: emptyState('factory', 'المصنع ده مش متاح دلوقتي', '') });
   const a = me(), s = SEC(f.sector), r = rating(f.id);
-  const following = a.follows.includes(f.id);
+  /* its owner sees the page as buyers do, with a way back to editing it instead of following or reporting it */
+  const following = a.follows.includes(f.id), own = a.fid === f.id;
   const prods = published().filter(p => p.f === f.id);
   const t = S.ftab;
   const head = '<div class="f-cover">' + pic(f.cover, { w: 900, sector: f.sector, cls: 'cover', eager: true }) + '<span class="fc-shade"></span>' +
     '<div class="float-top"><button type="button" class="fbtn" data-a="back" aria-label="رجوع">' + ic('back', 22) + '</button><span class="grow"></span>' +
-    '<button type="button" class="fbtn" data-a="share" data-x="' + factoryLink(f) + '" aria-label="شارك">' + ic('share', 20) + '</button><button type="button" class="fbtn" data-a="sheet" data-x="fmenu" data-y="' + f.id + '" aria-label="خيارات">' + ic('dots', 20) + '</button></div></div>' +
+    '<button type="button" class="fbtn" data-a="share" data-x="' + factoryLink(f) + '" aria-label="شارك">' + ic('share', 20) + '</button>' + (own ? '' : '<button type="button" class="fbtn" data-a="sheet" data-x="fmenu" data-y="' + f.id + '" aria-label="خيارات">' + ic('dots', 20) + '</button>') + '</div></div>' +
     '<div class="f-head">' + logoOf(f, 76) + '<h1>' + esc(f.name) + '</h1>' +
     '<button type="button" class="trust-pill ' + (f.status === 'official' ? 'gold' : '') + '" data-a="sheet" data-x="trust" data-y="' + f.id + '">' + ic('verified', 16) + (f.status === 'official' ? 'مسجّل رسميًا' : 'موثّق') + ic('info', 14) + '</button>' +
     '<p class="muted">' + esc(s.name) + ' · ' + esc((f.zone ? f.zone + '، ' : '') + f.gov) + '</p>' +
     '<div class="f-stats"><span><b>' + (r.n ? '★ ' + r.avg : '—') + '</b><small>' + (r.n ? nOf(r.n, 'review') : 'لسه مفيش تقييمات') + '</small></span><span><b>' + num(f.followers) + '</b><small>متابع</small></span><span><b>' + prods.length + '</b><small>منتج</small></span></div>' +
-    '<div class="f-actions"><button type="button" class="btn ' + (following ? 'soft' : 'primary') + ' grow" data-a="follow" data-x="' + f.id + '">' + (following ? ic('check', 18) + ' بتتابعه' : ic('plus', 18) + ' تابع') + '</button></div>' +
+    '<div class="f-actions">' + (own ? '<button type="button" class="btn soft grow" data-a="ownFactory">' + ic('edit', 18) + ' عدّل بروفايل مصنعك</button>' : '<button type="button" class="btn ' + (following ? 'soft' : 'primary') + ' grow" data-a="follow" data-x="' + f.id + '">' + (following ? ic('check', 18) + ' بتتابعه' : ic('plus', 18) + ' تابع') + '</button>') + '</div>' +
     '<p class="live-line' + (Date.now() - f.active < DAY ? ' on' : '') + '">' + esc(activeLabel(f.active)) + '</p></div>';
   const tabs = '<div class="tabs" role="tablist">' + [['products', 'المنتجات'], ['about', 'عن المصنع'], ['reviews', 'التقييمات']].map(x => '<button type="button" role="tab" class="' + (t === x[0] ? 'on' : '') + '" aria-selected="' + (t === x[0]) + '" data-a="ftab" data-x="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
   let body;
@@ -3940,7 +4030,6 @@ SCREENS.buyer.factory = (id) => {
   } else {
     body = prods.length ? '<div class="pad-x top">' + productGrid(firstOf(prods, 'fac' + f.id)) + moreBtn(prods, 'fac' + f.id) + '</div>' : emptyState('box', 'لسه مفيش منتجات', '');
   }
-  const own = a.fid === f.id;
   return layout({
     cls: 'factory', body: head + tabs + body + '<div class="end-space"></div>',
     bottom: own ? '' : '<div class="cta two"><button type="button" class="btn outline sq" data-a="call" data-x="' + f.id + '" aria-label="اتصال">' + ic('phone', 22) + '</button><button type="button" class="btn wa grow lg" data-a="contactFactory" data-x="' + f.id + '">' + ic('wa', 22) + ' كلّم المصنع على واتساب</button></div>'
