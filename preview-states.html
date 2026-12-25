@@ -778,7 +778,7 @@ function seedBatches() {
 }
 
 const REJECT_REASONS = {
-  factory: ['الفيديو ليس من داخل المصنع', 'الفيديو غير واضح', 'صورة البطاقة غير واضحة', 'الموقع غير مطابق للعنوان', 'المكان محل أو مخزن وليس مصنعًا'],
+  factory: ['الفيديو ليس من داخل المصنع', 'الفيديو غير واضح', 'صورة البطاقة غير واضحة', 'الرقم القومي لا يطابق صورة البطاقة', 'الموقع غير مطابق للعنوان', 'المكان محل أو مخزن وليس مصنعًا', 'تعذّر تأكيد ملكية صفحة البيزنس', 'الصفحة غير نشطة أو عدد المتابعين غير كافٍ'],
   product: ['الصور غير واضحة', 'الصور من الإنترنت وليست للمنتج نفسه', 'القسم غير صحيح', 'السعر غير منطقي', 'المنتج ليس من تصنيع المصنع'],
   paper: ['الصورة غير واضحة', 'الورقة منتهية الصلاحية', 'الاسم غير مطابق للمصنع أو صاحبه', 'النشاط تجارة وليس تصنيعًا', 'العنوان مختلف']
 };
@@ -787,6 +787,7 @@ const REJECT_REASONS = {
    A note typed by hand stays as it was written */
 const APP_REASONS = {
   'الفيديو ليس من داخل المصنع': 'الفيديو مش من جوه المصنع', 'الفيديو غير واضح': 'الفيديو مش واضح', 'صورة البطاقة غير واضحة': 'صورة البطاقة مش واضحة',
+  'الرقم القومي لا يطابق صورة البطاقة': 'الرقم القومي مش مطابق لصورة البطاقة', 'تعذّر تأكيد ملكية صفحة البيزنس': 'مقدرناش نتأكد إن الصفحة دي بتاعتك', 'الصفحة غير نشطة أو عدد المتابعين غير كافٍ': 'الصفحة مش نشطة أو متابعينها أقل من المطلوب',
   'الموقع غير مطابق للعنوان': 'الموقع مش مطابق للعنوان', 'المكان محل أو مخزن وليس مصنعًا': 'المكان محل أو مخزن، مش مصنع', 'الصور غير واضحة': 'الصور مش واضحة',
   'الصور من الإنترنت وليست للمنتج نفسه': 'الصور من النت، مش للمنتج نفسه', 'القسم غير صحيح': 'القسم مش مظبوط', 'السعر غير منطقي': 'السعر مش منطقي',
   'المنتج ليس من تصنيع المصنع': 'المنتج مش من تصنيع مصنعك', 'الصورة غير واضحة': 'الصورة مش واضحة', 'الورقة منتهية الصلاحية': 'الورقة منتهية',
@@ -795,7 +796,7 @@ const APP_REASONS = {
 };
 const appSays = t => Object.keys(APP_REASONS).reduce((s, k) => s.split(k).join(APP_REASONS[k]), String(t || ''));
 /* which part of the sign-up a rejection reason sends the factory back to */
-const REJECT_PART = { 'الفيديو ليس من داخل المصنع': 'video', 'الفيديو غير واضح': 'video', 'المكان محل أو مخزن وليس مصنعًا': 'video', 'صورة البطاقة غير واضحة': 'id', 'الموقع غير مطابق للعنوان': 'gps' };
+const REJECT_PART = { 'الفيديو ليس من داخل المصنع': 'video', 'الفيديو غير واضح': 'video', 'المكان محل أو مخزن وليس مصنعًا': 'video', 'صورة البطاقة غير واضحة': 'id', 'الرقم القومي لا يطابق صورة البطاقة': 'id', 'الموقع غير مطابق للعنوان': 'gps', 'تعذّر تأكيد ملكية صفحة البيزنس': 'page', 'الصفحة غير نشطة أو عدد المتابعين غير كافٍ': 'page' };
 
 const REPORT_REASONS = ['تاجر مش مصنع', 'بيانات أو صور مش حقيقية', 'السعر مختلف عن المكتوب', 'أسلوب تعامل مش كويس', 'حاجة تانية'];
 
@@ -829,14 +830,20 @@ function seedFactories() {
     { id: 'f8', name: 'برج العرب للتعبئة', sector: 's2', gov: 'الإسكندرية', zone: 'برج العرب', addr: 'المنطقة الصناعية التالتة، برج العرب', status: 'verified', founded: 2019, capacity: '150 طن أكياس في الشهر', workers: 40, hours: 'السبت للخميس',
       about: 'شنط بيد مطبوعة وأكياس شحن ورولات استرتش.', einvoice: true, certs: [], delivery: ['pickup', 'ship'], pays: ['bank', 'insta', 'deposit'],
       active: T - 1 * DAY, followers: 540, videoAt: T - 21 * DAY, gps: true, papers: [], approved: 8, plan: 'free', cover: 'photo-1621954938124-02e637ba3584', since: T - 160 * DAY },
-    /* waiting in the admin verification queue */
-    { id: 'f9', name: 'ورشة الفتح للأحذية', sector: 's4', gov: 'القاهرة', zone: 'جسر السويس', addr: 'شارع المصانع، جسر السويس', status: 'pending', founded: 2020, capacity: '3,000 زوج في الشهر', workers: 9, hours: 'السبت للخميس',
+    /* waiting in the admin verification queue (3 paths: B video, A papers, C page) + 1 live Unverified factory */
+    { id: 'f9', name: 'ورشة الفتح للأحذية', sector: 's4', gov: 'القاهرة', zone: 'جسر السويس', addr: 'شارع المصانع، جسر السويس', status: 'pending', path: 'video', nid: '29005120104827', founded: 2020, capacity: '3,000 زوج في الشهر', workers: 9, hours: 'السبت للخميس',
       about: 'صنادل وشباشب حريمي وأطفال.', einvoice: false, certs: [], delivery: ['pickup'], pays: ['cash'], active: T - 6 * HOUR, followers: 0, videoAt: T - 6 * HOUR, gps: true, papers: [], approved: 0, plan: 'free', cover: 'photo-1703304673712-6f6cb3dd32b1',
       ownerName: 'حسام فتحي', submitted: T - 6 * HOUR, since: T - 6 * HOUR,
       idMatch: { name: 'ورشة النجمة للأحذية', when: '3 نوفمبر 2026', why: 'بيع بضاعة مستوردة على أنها تصنيع محلي' }, gpsNote: 'الموقع مطابق للعنوان (فرق 40 متر)' },
-    { id: 'f10', name: 'مصنع السلام للأكياس', sector: 's2', gov: 'القليوبية', zone: 'العبور', addr: 'المنطقة الصناعية، العبور', status: 'pending', founded: 2016, capacity: '60 طن في الشهر', workers: 30, hours: 'السبت للخميس',
-      about: 'أكياس قمامة وأكياس تغليف أغذية.', einvoice: true, certs: [], delivery: ['pickup', 'ship'], pays: ['bank'], active: T - 1 * DAY, followers: 0, videoAt: T - 1 * DAY, gps: true, papers: ['بطاقة ضريبية'], approved: 0, plan: 'free', cover: 'photo-1716191299945-4c5b89703971',
-      ownerName: 'عادل السلاموني', submitted: T - 1 * DAY, since: T - 9 * DAY, resubmit: 'الفيديو من خارج المصنع فقط', gpsNote: 'الموقع مطابق للعنوان' }
+    { id: 'f10', name: 'مصنع السلام للأكياس', sector: 's2', gov: 'القليوبية', zone: 'العبور', addr: 'المنطقة الصناعية، العبور', status: 'pending', path: 'papers', founded: 2016, capacity: '60 طن في الشهر', workers: 30, hours: 'السبت للخميس',
+      about: 'أكياس قمامة وأكياس تغليف أغذية.', einvoice: true, certs: [], delivery: ['pickup', 'ship'], pays: ['bank'], active: T - 1 * DAY, followers: 0, videoAt: null, gps: true, papers: ['بطاقة ضريبية', 'سجل تجاري'], approved: 0, plan: 'free', cover: 'photo-1716191299945-4c5b89703971',
+      ownerName: 'عادل السلاموني', submitted: T - 1 * DAY, since: T - 9 * DAY, gpsNote: 'الموقع مطابق للعنوان' },
+    { id: 'f90', name: 'مصنع الرحمة للكرتون', sector: 's3', gov: 'القاهرة', zone: 'بدر', addr: 'المنطقة الصناعية، مدينة بدر', status: 'pending', path: 'page', pageUrl: 'facebook.com/elrahma.carton', pageFollowers: 18500, pageProof: 'code', pageCode: 'IDX-4829', founded: 2018, capacity: '80,000 كرتونة في الشهر', workers: 18, hours: 'السبت للخميس',
+      about: 'كراتين شحن وعلب تغليف مطبوعة للمتاجر الأونلاين.', einvoice: false, certs: [], delivery: ['pickup', 'ship'], pays: ['cash', 'insta'], active: T - 3 * HOUR, followers: 0, videoAt: null, gps: true, papers: [], approved: 0, plan: 'free', cover: 'photo-1609143739217-01b60dad1c67',
+      ownerName: 'كريم محمود', submitted: T - 3 * HOUR, since: T - 3 * HOUR, gpsNote: 'الموقع مطابق للعنوان' },
+    { id: 'f91', name: 'ورشة الإخلاص للملابس', sector: 's1', gov: 'القليوبية', zone: 'شبرا الخيمة', addr: 'شارع ترعة الشابوري، شبرا الخيمة', status: 'unverified', path: 'page', pageUrl: 'facebook.com/elekhlas.wear', pageFollowers: 14200, pageProof: 'phone', founded: 2021, capacity: '4,000 قطعة في الشهر', workers: 11, hours: 'السبت للخميس',
+      about: 'بيجامات وتيشيرتات قطن للبيع بالجملة.', einvoice: false, certs: [], delivery: ['pickup', 'local'], pays: ['cash', 'insta'], active: T - 4 * HOUR, followers: 95, videoAt: null, gps: true, papers: [], approved: 2, plan: 'free', cover: 'photo-1577894947058-cfdae4276bef',
+      ownerName: 'يوسف جمال', since: T - 15 * DAY, gpsNote: 'الموقع مطابق للعنوان' }
   ];
 }
 
@@ -862,6 +869,14 @@ function seedProducts() {
     { id: 'p22', f: 'f1', type: 's1c1t4', name: 'بنطلون جابردين رجالي سليم فيت', unit: 'piece', moq: 120, t: [[120, 185], [600, 168]], lead: '10 أيام', mode: 'made', sample: 'deduct',
       img: ['photo-1473966968600-fa801b869a1a', 'photo-1601561446301-fecc99036f4b'],
       v: { material: 'قطن مخلوط', sizes: ['S', 'M', 'L', 'XL'], colors: ['#111827', '#D6C7A1', '#1E3A8A'], season: 'كل المواسم', logo: 'لا', pl: 'نعم' }, views: 0, likes: 0, status: 'review', at: T - 2 * HOUR, submitted: T - 2 * HOUR },
+    { id: 'pu1', f: 'f91', type: 's1c1t1', name: 'تيشيرت قطن كم قصير جملة', unit: 'piece', moq: 100, t: [[100, 95], [500, 86]], lead: '5–7 أيام', mode: 'ready', sample: 'paid',
+      desc: 'تيشيرت قطن يومي متاح بعدة ألوان ومقاسات للمحلات والبراندات.',
+      img: ['photo-1581655353564-df123a1eb820'],
+      v: { material: 'قطن مخلوط', sizes: ['M', 'L', 'XL', 'XXL'], colors: ['#FFFFFF', '#111827', '#1E3A8A'], season: 'صيفي', logo: 'لا', pl: 'لا' }, views: 190, likes: 7, status: 'published', at: T - 6 * DAY },
+    { id: 'pu2', f: 'f91', type: 's1c1t6', name: 'بيجامة قطن صيفي رجالي', unit: 'series', moq: 10, t: [[10, 820], [40, 760]], lead: '7 أيام', mode: 'made', sample: 'none',
+      desc: 'بيجامة صيفي خفيفة بجودة مناسبة للتجار والمحلات.',
+      img: ['photo-1768696082915-bdc6774f94c7'],
+      v: { material: 'قطن مخلوط', sizes: ['M', 'L', 'XL'], colors: ['#1E3A8A', '#9CA3AF'], season: 'صيفي', logo: 'لا', pl: 'لا' }, views: 120, likes: 4, status: 'published', at: T - 9 * DAY },
     { id: 'p23', f: 'f1', type: 's1c1t1', name: 'تيشيرت أوفر سايز مطبوع', unit: 'piece', moq: 100, t: [[100, 125]], lead: '10 أيام', mode: 'made', sample: 'paid',
       img: ['photo-1627225793904-a2f900a6e4cf'],
       v: { material: 'قطن 100%', sizes: ['M', 'L', 'XL'], colors: ['#FFFFFF', '#111827'], season: 'صيفي', logo: 'نعم', pl: 'نعم' }, views: 0, likes: 0, status: 'rejected', at: T - 4 * DAY,
@@ -1169,7 +1184,7 @@ function seedData() {
 
 /* tabs on the same key answer each other, so a release that changes what the data holds takes a new key:
    tabs still open on the old release then can't touch the new one. The old data is moved over once */
-const DATA_KEY = 'masnaak-data-v9', OLD_KEYS = ['masnaak-data-v8', 'masnaak-data-v7', 'masnaak-data-v6'];
+const DATA_KEY = 'masnaak-data-v10', OLD_KEYS = ['masnaak-data-v9', 'masnaak-data-v8', 'masnaak-data-v7', 'masnaak-data-v6'];
 let D = null;
 /* the saved copy as this tab last saw it (seen), and its own data at that moment (known) */
 let seen = null, known = null;
@@ -1346,13 +1361,14 @@ function fieldsFor(tid) {
   return out;
 }
 
-const isLive = f => !!f && !f.hiddenByOwner && (f.status === 'verified' || f.status === 'official');
+const isVerified = f => !!f && !f.hiddenByOwner && (f.status === 'verified' || f.status === 'official');
+const isLive = f => isVerified(f) || (!!f && !f.hiddenByOwner && f.status === 'unverified');
 /* a product shows only while its sector is published (a hidden category/type keeps existing products visible) */
 function typeLive(tid) { const ti = typeInfo(tid); return !!ti && ti.s.state === 'live'; }
 const prodLive = p => !!p && p.status === 'published' && isLive(F(p.f)) && typeLive(p.type);
 const published = () => D.products.filter(prodLive);
 const liveFactories = () => D.factories.filter(isLive);
-const isTrusted = f => isLive(f) && (f.trustOverride != null ? !!f.trustOverride : f.approved >= TRUST_N);
+const isTrusted = f => isVerified(f) && (f.trustOverride != null ? !!f.trustOverride : f.approved >= TRUST_N);
 
 /* product limit of the factory's plan; the free period has no limit.
    f.demoMax only comes from the review page's "plan limit" link, so that state can be shown without 30 dummy products */
@@ -1854,7 +1870,7 @@ function expandSampleProducts(T) {
 
 const DECISIONS = [
   { id: 'T2', kind: 'tbd', at: ['factory', 'products'], title: 'كام منتج يتراجع قبل ما المصنع يبقى "موثوق"؟',
-    text: 'المسودة: أول 5 منتجات بتتراجع من الإدارة، وبعدها المنتجات الجديدة بتتنشر على طول. تعديل القسم أو الصور أو السعر بيرجّع المنتج للمراجعة في كل الأحوال.',
+    text: 'اتفقنا (25 ديسمبر): النشر التلقائي للمصنع الموثّق فقط بعد أول 5 منتجات مقبولة. وتعديل منتج منشور بيخلّي النسخة القديمة ظاهرة لحد الموافقة (Q1)، وللمصنع الموثّق تعديل السعر بينزل على طول (Q2).',
     opts: ['أول 3 منتجات', 'أول 5 منتجات', 'أول 10 منتجات', 'كل المنتجات دايمًا بتتراجع'], rec: 'أول 5 منتجات' },
   { id: 'T3', kind: 'tbd', at: ['factory', 'edit'], title: 'قواعد السعر',
     text: 'هل السعر إجباري؟ ولا مسموح "السعر عند الطلب" للتصنيع حسب الطلب؟ ولا نسمح بمدى سعر (من – إلى)؟',
@@ -1887,7 +1903,7 @@ const DECISIONS = [
   { id: 'N4', kind: 'open', at: ['buyer', 'review'], title: 'فترة الانتظار قبل التقييم',
     text: 'علشان التقييم يبقى بعد تعامل حقيقي: نستنى كام يوم بعد أول تواصل؟ والمصنع ممنوع يقيّم نفسه أو يتحسب عميل محتمل عند نفسه.', opts: ['من غير انتظار', '3 أيام', '7 أيام'], rec: '3 أيام' },
   { id: 'N5', kind: 'open', at: ['factory', 'verify'], title: 'حدود الصور والفيديو',
-    text: 'الفيديو بيتضغط على الموبايل قبل الرفع، والرفع بيكمّل لو النت قطع. محتاجين نحدد الحدود.', opts: ['فيديو لحد 3 دقايق، 8 صور للمنتج', 'فيديو لحد 5 دقايق، 10 صور للمنتج'], rec: 'فيديو لحد 3 دقايق بجودة 720p، و8 صور للمنتج' },
+    text: 'بعد تحديث 25 ديسمبر: الفيديو بقى 20 ثانية حي من كاميرا التطبيق للمسار B فقط (ممنوع الرفع من الاستوديو)، ومفيش فيديو للمسار A أو C. فاضل تثبيت حد صور المنتج.', opts: ['فيديو 20 ثانية حي (مسار B)، 8 صور للمنتج', 'فيديو 20 ثانية حي (مسار B)، 10 صور للمنتج'], rec: 'فيديو 20 ثانية حي (مسار B)، و8 صور للمنتج' },
   { id: 'N6', kind: 'open', at: ['admin', 'verify'], title: 'مدة الاحتفاظ بصورة البطاقة',
     text: 'الصورة بتتمسح تلقائي بعد التوثيق بمدة، ونحتفظ بس بنسخة مشفّرة من الرقم القومي عشان نعرف لو صاحبه حاول يسجّل تاني بعد إيقاف. المدة مستنية مراجعة قانون 151 لسنة 2020.', opts: ['30 يوم', '90 يوم', 'سنة'], rec: 'بعد مراجعة القانون' },
   { id: 'N8', kind: 'open', at: ['admin', 'staff'], title: 'صلاحيات الموظفين',
@@ -1924,9 +1940,13 @@ const STATES = [
   { t: 'التسجيل', s: 'شيت فوق الشاشة اللي كان فيها: الرقم والكود، وبيرجع يكمّل نفس اللي كان بيعمله.', q: 'demo=guest&s=product&x=p208&sheet=join&why=contact', img: 'photo-1610891015188-5369212db097', tag: 'زائر' },
   { t: 'مشتري', s: 'أحمد سامي، صاحب براند ملابس. الرئيسية والبحث والتواصل.', q: 'demo=buyer', img: 'photo-1555529771-835f59fc5efe', tag: 'مشتري' },
   { t: 'مصنع موثّق', s: 'مصنع النور للملابس: الداشبورد والمنتجات والمهتمين.', q: 'demo=factory', img: 'photo-1589793463357-5fb813435467', tag: 'مصنع' },
+  { t: 'تسجيل مصنع (3 مسارات)', s: 'بروفايل سريع في دقيقتين، وبعده اختار: ورق رسمي (A)، فيديو 20 ثانية حي (B)، أو صفحة بيزنس 10K+ (C).', q: 'auth=freg&x=2', img: 'photo-1589793463357-5fb813435467', tag: 'جديد' },
+  { t: 'مصنع مسودة (قبل التوثيق)', s: 'البروفايل اتفتح فوراً بعد دقيقتين ويقدر يجهّز منتجاته قبل ما يوثّق.', q: 'demo=draft', img: 'photo-1577894947058-cfdae4276bef', tag: 'جديد' },
+  { t: 'مصنع غير موثّق (مسار C)', s: 'ظاهر باسم «غير موثّق» تحت الموثّقين بصفحة بيزنس 10K+، ومنتجاته بتتراجع دايماً.', q: 'demo=unverified', img: 'photo-1577894947058-cfdae4276bef', tag: 'جديد' },
   { t: 'مصنع تحت المراجعة', s: 'بعد ما يبعت بياناته ومستني رد الإدارة.', q: 'demo=pending', img: 'photo-1577894947058-cfdae4276bef', tag: 'حالة' },
   { t: 'مصنع مرفوض', s: 'وصله سبب الرفض وبيعدّل ويبعت تاني.', q: 'demo=rejected', img: 'photo-1577894947058-cfdae4276bef', tag: 'حالة' },
   { t: 'مصنع موقوف', s: 'الحساب موقوف ومنتجاته مش ظاهرة، ومفيش قدامه غير الدعم.', q: 'demo=suspended', img: 'photo-1577894947058-cfdae4276bef', tag: 'حالة' },
+  { t: 'مراجعة مسار C في لوحة الإدارة', s: 'مصنع الرحمة للكرتون: صفحة فيسبوك 18,500 متابع وإثبات ملكية بكود التحقق.', q: 'page=verify&x=f90', admin: true, img: 'photo-1609143739217-01b60dad1c67', tag: 'لوحة الإدارة' },
   { t: 'مشتري موقوف', s: 'لو حسابه اتوقف من لوحة الإدارة مبيدخلش، وبيشوف السبب وزرار الدعم، ويقدر يتصفّح كزائر.', q: 'auth=blocked', img: 'photo-1610891015188-5369212db097', tag: 'حالة' },
   { t: 'الباقات على الآيفون', s: 'نفس الشاشة من غير أزرار دفع، عشان سياسة Apple.', q: 'demo=factory&platform=ios&s=plan', img: 'photo-1609143739217-01b60dad1c67', tag: 'iPhone' },
   { t: 'الباقات على أندرويد', s: 'اختيار الباقة وبيانات التحويل ورفع الإيصال.', q: 'demo=factory&platform=android&s=plan', img: 'photo-1609143739217-01b60dad1c67', tag: 'Android' },

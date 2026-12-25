@@ -757,6 +757,12 @@ td.num, th.num { text-align: center; }
 .panel:has(> .tbl) { overflow-x: auto; }
 .kv > div { grid-template-columns: 150px minmax(0, 1fr); }
 
+/* ---------- 25 Dec 2026: NID typed check & Path C page verification ---------- */
+.nid-check { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line, #e5e7eb); display: grid; gap: 8px; }
+.nid-typed { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border-radius: 8px; background: #f8fafc; font-size: 13px; }
+.nid-typed b { font-family: ui-monospace, monospace; font-size: 14px; letter-spacing: 1px; color: #111827; }
+.confirm-box { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #f8fafc; border: 1px solid #e5e7eb; }
+
 /* ===== how-to guide: the pictures (small pieces of the real app) shared by the app and the admin preview ===== */
 .ga { position: relative; display: grid; place-items: center; width: 100%; height: 300px; border-radius: 24px; background: #F9EAE5; overflow: hidden; color: #15171C; font-size: 13px; line-height: 1.5; text-align: start; }
 .ga > img { width: 100%; height: 100%; object-fit: cover; }
@@ -1529,7 +1535,7 @@ function seedBatches() {
 }
 
 const REJECT_REASONS = {
-  factory: ['الفيديو ليس من داخل المصنع', 'الفيديو غير واضح', 'صورة البطاقة غير واضحة', 'الموقع غير مطابق للعنوان', 'المكان محل أو مخزن وليس مصنعًا'],
+  factory: ['الفيديو ليس من داخل المصنع', 'الفيديو غير واضح', 'صورة البطاقة غير واضحة', 'الرقم القومي لا يطابق صورة البطاقة', 'الموقع غير مطابق للعنوان', 'المكان محل أو مخزن وليس مصنعًا', 'تعذّر تأكيد ملكية صفحة البيزنس', 'الصفحة غير نشطة أو عدد المتابعين غير كافٍ'],
   product: ['الصور غير واضحة', 'الصور من الإنترنت وليست للمنتج نفسه', 'القسم غير صحيح', 'السعر غير منطقي', 'المنتج ليس من تصنيع المصنع'],
   paper: ['الصورة غير واضحة', 'الورقة منتهية الصلاحية', 'الاسم غير مطابق للمصنع أو صاحبه', 'النشاط تجارة وليس تصنيعًا', 'العنوان مختلف']
 };
@@ -1538,6 +1544,7 @@ const REJECT_REASONS = {
    A note typed by hand stays as it was written */
 const APP_REASONS = {
   'الفيديو ليس من داخل المصنع': 'الفيديو مش من جوه المصنع', 'الفيديو غير واضح': 'الفيديو مش واضح', 'صورة البطاقة غير واضحة': 'صورة البطاقة مش واضحة',
+  'الرقم القومي لا يطابق صورة البطاقة': 'الرقم القومي مش مطابق لصورة البطاقة', 'تعذّر تأكيد ملكية صفحة البيزنس': 'مقدرناش نتأكد إن الصفحة دي بتاعتك', 'الصفحة غير نشطة أو عدد المتابعين غير كافٍ': 'الصفحة مش نشطة أو متابعينها أقل من المطلوب',
   'الموقع غير مطابق للعنوان': 'الموقع مش مطابق للعنوان', 'المكان محل أو مخزن وليس مصنعًا': 'المكان محل أو مخزن، مش مصنع', 'الصور غير واضحة': 'الصور مش واضحة',
   'الصور من الإنترنت وليست للمنتج نفسه': 'الصور من النت، مش للمنتج نفسه', 'القسم غير صحيح': 'القسم مش مظبوط', 'السعر غير منطقي': 'السعر مش منطقي',
   'المنتج ليس من تصنيع المصنع': 'المنتج مش من تصنيع مصنعك', 'الصورة غير واضحة': 'الصورة مش واضحة', 'الورقة منتهية الصلاحية': 'الورقة منتهية',
@@ -1546,7 +1553,7 @@ const APP_REASONS = {
 };
 const appSays = t => Object.keys(APP_REASONS).reduce((s, k) => s.split(k).join(APP_REASONS[k]), String(t || ''));
 /* which part of the sign-up a rejection reason sends the factory back to */
-const REJECT_PART = { 'الفيديو ليس من داخل المصنع': 'video', 'الفيديو غير واضح': 'video', 'المكان محل أو مخزن وليس مصنعًا': 'video', 'صورة البطاقة غير واضحة': 'id', 'الموقع غير مطابق للعنوان': 'gps' };
+const REJECT_PART = { 'الفيديو ليس من داخل المصنع': 'video', 'الفيديو غير واضح': 'video', 'المكان محل أو مخزن وليس مصنعًا': 'video', 'صورة البطاقة غير واضحة': 'id', 'الرقم القومي لا يطابق صورة البطاقة': 'id', 'الموقع غير مطابق للعنوان': 'gps', 'تعذّر تأكيد ملكية صفحة البيزنس': 'page', 'الصفحة غير نشطة أو عدد المتابعين غير كافٍ': 'page' };
 
 const REPORT_REASONS = ['تاجر مش مصنع', 'بيانات أو صور مش حقيقية', 'السعر مختلف عن المكتوب', 'أسلوب تعامل مش كويس', 'حاجة تانية'];
 
@@ -1580,14 +1587,20 @@ function seedFactories() {
     { id: 'f8', name: 'برج العرب للتعبئة', sector: 's2', gov: 'الإسكندرية', zone: 'برج العرب', addr: 'المنطقة الصناعية التالتة، برج العرب', status: 'verified', founded: 2019, capacity: '150 طن أكياس في الشهر', workers: 40, hours: 'السبت للخميس',
       about: 'شنط بيد مطبوعة وأكياس شحن ورولات استرتش.', einvoice: true, certs: [], delivery: ['pickup', 'ship'], pays: ['bank', 'insta', 'deposit'],
       active: T - 1 * DAY, followers: 540, videoAt: T - 21 * DAY, gps: true, papers: [], approved: 8, plan: 'free', cover: 'photo-1621954938124-02e637ba3584', since: T - 160 * DAY },
-    /* waiting in the admin verification queue */
-    { id: 'f9', name: 'ورشة الفتح للأحذية', sector: 's4', gov: 'القاهرة', zone: 'جسر السويس', addr: 'شارع المصانع، جسر السويس', status: 'pending', founded: 2020, capacity: '3,000 زوج في الشهر', workers: 9, hours: 'السبت للخميس',
+    /* waiting in the admin verification queue (3 paths: B video, A papers, C page) + 1 live Unverified factory */
+    { id: 'f9', name: 'ورشة الفتح للأحذية', sector: 's4', gov: 'القاهرة', zone: 'جسر السويس', addr: 'شارع المصانع، جسر السويس', status: 'pending', path: 'video', nid: '29005120104827', founded: 2020, capacity: '3,000 زوج في الشهر', workers: 9, hours: 'السبت للخميس',
       about: 'صنادل وشباشب حريمي وأطفال.', einvoice: false, certs: [], delivery: ['pickup'], pays: ['cash'], active: T - 6 * HOUR, followers: 0, videoAt: T - 6 * HOUR, gps: true, papers: [], approved: 0, plan: 'free', cover: 'photo-1703304673712-6f6cb3dd32b1',
       ownerName: 'حسام فتحي', submitted: T - 6 * HOUR, since: T - 6 * HOUR,
       idMatch: { name: 'ورشة النجمة للأحذية', when: '3 نوفمبر 2026', why: 'بيع بضاعة مستوردة على أنها تصنيع محلي' }, gpsNote: 'الموقع مطابق للعنوان (فرق 40 متر)' },
-    { id: 'f10', name: 'مصنع السلام للأكياس', sector: 's2', gov: 'القليوبية', zone: 'العبور', addr: 'المنطقة الصناعية، العبور', status: 'pending', founded: 2016, capacity: '60 طن في الشهر', workers: 30, hours: 'السبت للخميس',
-      about: 'أكياس قمامة وأكياس تغليف أغذية.', einvoice: true, certs: [], delivery: ['pickup', 'ship'], pays: ['bank'], active: T - 1 * DAY, followers: 0, videoAt: T - 1 * DAY, gps: true, papers: ['بطاقة ضريبية'], approved: 0, plan: 'free', cover: 'photo-1716191299945-4c5b89703971',
-      ownerName: 'عادل السلاموني', submitted: T - 1 * DAY, since: T - 9 * DAY, resubmit: 'الفيديو من خارج المصنع فقط', gpsNote: 'الموقع مطابق للعنوان' }
+    { id: 'f10', name: 'مصنع السلام للأكياس', sector: 's2', gov: 'القليوبية', zone: 'العبور', addr: 'المنطقة الصناعية، العبور', status: 'pending', path: 'papers', founded: 2016, capacity: '60 طن في الشهر', workers: 30, hours: 'السبت للخميس',
+      about: 'أكياس قمامة وأكياس تغليف أغذية.', einvoice: true, certs: [], delivery: ['pickup', 'ship'], pays: ['bank'], active: T - 1 * DAY, followers: 0, videoAt: null, gps: true, papers: ['بطاقة ضريبية', 'سجل تجاري'], approved: 0, plan: 'free', cover: 'photo-1716191299945-4c5b89703971',
+      ownerName: 'عادل السلاموني', submitted: T - 1 * DAY, since: T - 9 * DAY, gpsNote: 'الموقع مطابق للعنوان' },
+    { id: 'f90', name: 'مصنع الرحمة للكرتون', sector: 's3', gov: 'القاهرة', zone: 'بدر', addr: 'المنطقة الصناعية، مدينة بدر', status: 'pending', path: 'page', pageUrl: 'facebook.com/elrahma.carton', pageFollowers: 18500, pageProof: 'code', pageCode: 'IDX-4829', founded: 2018, capacity: '80,000 كرتونة في الشهر', workers: 18, hours: 'السبت للخميس',
+      about: 'كراتين شحن وعلب تغليف مطبوعة للمتاجر الأونلاين.', einvoice: false, certs: [], delivery: ['pickup', 'ship'], pays: ['cash', 'insta'], active: T - 3 * HOUR, followers: 0, videoAt: null, gps: true, papers: [], approved: 0, plan: 'free', cover: 'photo-1609143739217-01b60dad1c67',
+      ownerName: 'كريم محمود', submitted: T - 3 * HOUR, since: T - 3 * HOUR, gpsNote: 'الموقع مطابق للعنوان' },
+    { id: 'f91', name: 'ورشة الإخلاص للملابس', sector: 's1', gov: 'القليوبية', zone: 'شبرا الخيمة', addr: 'شارع ترعة الشابوري، شبرا الخيمة', status: 'unverified', path: 'page', pageUrl: 'facebook.com/elekhlas.wear', pageFollowers: 14200, pageProof: 'phone', founded: 2021, capacity: '4,000 قطعة في الشهر', workers: 11, hours: 'السبت للخميس',
+      about: 'بيجامات وتيشيرتات قطن للبيع بالجملة.', einvoice: false, certs: [], delivery: ['pickup', 'local'], pays: ['cash', 'insta'], active: T - 4 * HOUR, followers: 95, videoAt: null, gps: true, papers: [], approved: 2, plan: 'free', cover: 'photo-1577894947058-cfdae4276bef',
+      ownerName: 'يوسف جمال', since: T - 15 * DAY, gpsNote: 'الموقع مطابق للعنوان' }
   ];
 }
 
@@ -1613,6 +1626,14 @@ function seedProducts() {
     { id: 'p22', f: 'f1', type: 's1c1t4', name: 'بنطلون جابردين رجالي سليم فيت', unit: 'piece', moq: 120, t: [[120, 185], [600, 168]], lead: '10 أيام', mode: 'made', sample: 'deduct',
       img: ['photo-1473966968600-fa801b869a1a', 'photo-1601561446301-fecc99036f4b'],
       v: { material: 'قطن مخلوط', sizes: ['S', 'M', 'L', 'XL'], colors: ['#111827', '#D6C7A1', '#1E3A8A'], season: 'كل المواسم', logo: 'لا', pl: 'نعم' }, views: 0, likes: 0, status: 'review', at: T - 2 * HOUR, submitted: T - 2 * HOUR },
+    { id: 'pu1', f: 'f91', type: 's1c1t1', name: 'تيشيرت قطن كم قصير جملة', unit: 'piece', moq: 100, t: [[100, 95], [500, 86]], lead: '5–7 أيام', mode: 'ready', sample: 'paid',
+      desc: 'تيشيرت قطن يومي متاح بعدة ألوان ومقاسات للمحلات والبراندات.',
+      img: ['photo-1581655353564-df123a1eb820'],
+      v: { material: 'قطن مخلوط', sizes: ['M', 'L', 'XL', 'XXL'], colors: ['#FFFFFF', '#111827', '#1E3A8A'], season: 'صيفي', logo: 'لا', pl: 'لا' }, views: 190, likes: 7, status: 'published', at: T - 6 * DAY },
+    { id: 'pu2', f: 'f91', type: 's1c1t6', name: 'بيجامة قطن صيفي رجالي', unit: 'series', moq: 10, t: [[10, 820], [40, 760]], lead: '7 أيام', mode: 'made', sample: 'none',
+      desc: 'بيجامة صيفي خفيفة بجودة مناسبة للتجار والمحلات.',
+      img: ['photo-1768696082915-bdc6774f94c7'],
+      v: { material: 'قطن مخلوط', sizes: ['M', 'L', 'XL'], colors: ['#1E3A8A', '#9CA3AF'], season: 'صيفي', logo: 'لا', pl: 'لا' }, views: 120, likes: 4, status: 'published', at: T - 9 * DAY },
     { id: 'p23', f: 'f1', type: 's1c1t1', name: 'تيشيرت أوفر سايز مطبوع', unit: 'piece', moq: 100, t: [[100, 125]], lead: '10 أيام', mode: 'made', sample: 'paid',
       img: ['photo-1627225793904-a2f900a6e4cf'],
       v: { material: 'قطن 100%', sizes: ['M', 'L', 'XL'], colors: ['#FFFFFF', '#111827'], season: 'صيفي', logo: 'نعم', pl: 'نعم' }, views: 0, likes: 0, status: 'rejected', at: T - 4 * DAY,
@@ -1920,7 +1941,7 @@ function seedData() {
 
 /* tabs on the same key answer each other, so a release that changes what the data holds takes a new key:
    tabs still open on the old release then can't touch the new one. The old data is moved over once */
-const DATA_KEY = 'masnaak-data-v9', OLD_KEYS = ['masnaak-data-v8', 'masnaak-data-v7', 'masnaak-data-v6'];
+const DATA_KEY = 'masnaak-data-v10', OLD_KEYS = ['masnaak-data-v9', 'masnaak-data-v8', 'masnaak-data-v7', 'masnaak-data-v6'];
 let D = null;
 /* the saved copy as this tab last saw it (seen), and its own data at that moment (known) */
 let seen = null, known = null;
@@ -2097,13 +2118,14 @@ function fieldsFor(tid) {
   return out;
 }
 
-const isLive = f => !!f && !f.hiddenByOwner && (f.status === 'verified' || f.status === 'official');
+const isVerified = f => !!f && !f.hiddenByOwner && (f.status === 'verified' || f.status === 'official');
+const isLive = f => isVerified(f) || (!!f && !f.hiddenByOwner && f.status === 'unverified');
 /* a product shows only while its sector is published (a hidden category/type keeps existing products visible) */
 function typeLive(tid) { const ti = typeInfo(tid); return !!ti && ti.s.state === 'live'; }
 const prodLive = p => !!p && p.status === 'published' && isLive(F(p.f)) && typeLive(p.type);
 const published = () => D.products.filter(prodLive);
 const liveFactories = () => D.factories.filter(isLive);
-const isTrusted = f => isLive(f) && (f.trustOverride != null ? !!f.trustOverride : f.approved >= TRUST_N);
+const isTrusted = f => isVerified(f) && (f.trustOverride != null ? !!f.trustOverride : f.approved >= TRUST_N);
 
 /* product limit of the factory's plan; the free period has no limit.
    f.demoMax only comes from the review page's "plan limit" link, so that state can be shown without 30 dummy products */
@@ -2605,8 +2627,8 @@ const GUIDE_NAMES = { factory: 'دليل المصنع', buyer: 'دليل الم�
 const GUIDES = {
   factory: { auto: true, slides: [
     { id: 'g1', art: 'page', t: 'اعرض مصنعك للمشترين', d: 'محلات وبراندات وشركات بيدوّروا على مصنع يتعاملوا معاه على طول. صفحتك فيها منتجاتك وأسعارك وبيانات مصنعك.' },
-    { id: 'g2', art: 'steps', t: 'سجّل في 3 خطوات', d: 'بيانات المصنع، وبعدها التوثيق، وبعدها راجع وابعت. جهّز بطاقة صاحب المصنع، وسجّل وإنت جوه المصنع عشان الموقع.' },
-    { id: 'g3', art: 'video', t: 'صوّر المصنع من جوه', d: 'فيديو من دقيقة لـ 3 دقايق بموبايلك. ورّينا المكن والعمال وهما شغالين. ده اللي بيطمّن المشتري إنك بتصنّع فعلًا.' },
+    { id: 'g2', art: 'steps', t: 'سجّل في دقيقتين', d: 'اكتب بيانات مصنعك الأساسية ويتفتحلك البروفايل على طول. تقدر تضيف صورك ومنتجاتك كمسودة وإنت في بيتك قبل ما تختار طريقة الظهور.' },
+    { id: 'g3', art: 'video', t: 'اختار أسهل طريق للظهور', d: 'الأسرع: سجل تجاري أو صناعي أو بطاقة ضريبية (شارة دهبي من غير فيديو). ولو ورشة بدون ورق: فيديو 20 ثانية حي من كاميرا التطبيق + GPS. أو صفحة بيزنس نشطة (10K+) بإثبات ملكية وتظهر «غير موثّق».' },
     { id: 'g4', art: 'review', t: 'بنراجع ونرد عليك', d: 'غالبًا خلال 24 ساعة، وهيوصلك إشعار. لو فيه حاجة ناقصة هنقولك هي إيه بالظبط، وتعدّلها وتبعت تاني.' },
     { id: 'g5', art: 'product', t: 'ضيف منتجاتك', d: 'صور واضحة، وسعر لكل كمية، وأقل طلب، ومدة التنفيذ. أول منتجاتك بنراجعها قبل ما تظهر للمشترين.' },
     { id: 'g6', art: 'chat', t: 'المشتري بيكلّمك على طول', d: 'واتساب أو مكالمة على رقمك، ورسالة الواتساب فيها المنتج والكمية. تتفقوا مع بعض، وتتابع اللي كلّموك من "المهتمين".' }
@@ -2614,7 +2636,7 @@ const GUIDES = {
   buyer: { auto: false, slides: [
     { id: 'g1', art: 'search', t: 'دوّر على اللي محتاجه', d: 'من الأقسام أو البحث. وصفّي النتايج بالمحافظة وأقل طلب والسعر.' },
     { id: 'g2', art: 'price', t: 'السعر على قد الكمية', d: 'كل ما الكمية تزيد السعر بيقل. اختار كميتك في صفحة المنتج، وشوف أقل طلب ومدة التنفيذ.' },
-    { id: 'g3', art: 'trust', t: 'اعرف مين قدامك', d: 'علامة "موثّق" معناها إننا راجعنا فيديو من جوه المصنع وبطاقة صاحبه وموقعه. الدهبي معناها إن معاه أوراق رسمية كمان.' },
+    { id: 'g3', art: 'trust', t: 'اعرف مين قدامك', d: 'علامة «مسجّل رسميًا» الدهبي معناها راجعنا ورق رسمي. علامة «موثّق» معناها راجعنا فيديو حي من جوه المصنع والبطاقة والموقع. ولو «غير موثّق» فده لسه بيظهر بصفحة بيزنس بس ومن غير شارة.' },
     { id: 'g4', art: 'chat', t: 'كلّم المصنع على طول', d: 'واتساب أو مكالمة، والرسالة بتتكتب لوحدها بالمنتج والكمية. التصفّح من غير حساب، وبنطلب رقمك بس لما تيجي تتواصل.' }
   ] }
 };
@@ -2622,14 +2644,14 @@ const GUIDE_PIC = { cover: 'photo-1589793463357-5fb813435467', inside: 'photo-16
 const gaTiers = on => '<div class="ga-tier">' + [[240, 50], [215, 200], [190, 500]].map((x, i) => '<span' + (i === on ? ' class="on"' : '') + '><b>' + x[0] + '</b>من ' + x[1] + '</span>').join('') + '</div>';
 const GUIDE_ART = {
   page: { n: 'صفحة المصنع', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.cover, { w: 500 }) + '</span><div class="ga-p"><div class="ga-row"><b>مصنع النور للملابس</b><span class="ga-gold">' + ic('verified', 18) + '</span></div><span class="ga-mut">ملابس · شبرا الخيمة</span><div class="ga-three">' + GUIDE_PIC.p.map(x => pic(x, { w: 200 })).join('') + '</div></div></div>' },
-  steps: { n: 'خطوات التسجيل', h: () => '<div class="ga-c"><div class="ga-p">' + [['list', 'بيانات المصنع'], ['video', 'الفيديو والبطاقة والموقع'], ['check', 'راجع وابعت']].map((x, i) => (i ? '<div class="ga-line"></div>' : '') + '<div class="ga-row"><span class="ga-dot">' + ic(x[0], 18) + '</span><b>' + x[1] + '</b></div>').join('') + '</div></div>' },
-  video: { n: 'تصوير الفيديو', h: () => '<div class="ga-c ga-video"><span class="ga-cover">' + pic(GUIDE_PIC.inside, { w: 500 }) + '</span><span class="ga-rec"><i></i><span dir="ltr">1:20</span></span><span class="ga-shut"></span></div>' },
+  steps: { n: 'خطوات التسجيل', h: () => '<div class="ga-c"><div class="ga-p">' + [['list', 'بروفايل سريع (دقيقتين)'], ['shield', 'ورق رسمي أو فيديو 20 ثانية أو صفحة'], ['check', 'راجع وابعت']].map((x, i) => (i ? '<div class="ga-line"></div>' : '') + '<div class="ga-row"><span class="ga-dot">' + ic(x[0], 18) + '</span><b>' + x[1] + '</b></div>').join('') + '</div></div>' },
+  video: { n: 'تصوير الفيديو', h: () => '<div class="ga-c ga-video"><span class="ga-cover">' + pic(GUIDE_PIC.inside, { w: 500 }) + '</span><span class="ga-rec"><i></i><span dir="ltr">0:20</span></span><span class="ga-shut"></span></div>' },
   review: { n: 'المراجعة والرد', h: () => '<div class="ga-c"><div class="ga-p"><div class="ga-row"><span class="ga-dot ok">' + ic('check', 18) + '</span><b>طلبك وصلنا</b></div><div class="ga-line"></div><div class="ga-row"><span class="ga-dot">' + ic('clock', 18) + '</span><span><b>بنراجع مصنعك</b><br><span class="ga-mut">غالبًا خلال 24 ساعة</span></span></div><div class="ga-line"></div><div class="ga-row"><span class="ga-dot ok">' + ic('bell', 18) + '</span><b>مصنعك اتوثّق</b><span class="ga-gold">' + ic('verified', 20) + '</span></div></div></div>' },
   product: { n: 'إضافة منتج', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.p[0], { w: 500 }) + '</span><div class="ga-p"><b>هودي ميلتون</b>' + gaTiers(-1) + '<div class="ga-btn">انشر المنتج</div></div></div>' },
   chat: { n: 'رسالة واتساب', h: () => '<div class="ga-c"><div class="ga-p"><div class="ga-bub">السلام عليكم، محتاج <b>500 قطعة</b> من <b>هودي ميلتون</b>. السعر والتسليم إيه؟</div><div class="ga-bub me">وعليكم السلام، أهلًا بيك</div><div class="ga-btn wa">' + ic('wa', 18) + ' واتساب</div></div></div>' },
   search: { n: 'البحث والأقسام', h: () => '<div class="ga-c"><div class="ga-p"><div class="ga-search"><span>كرتون، تيشيرتات…</span>' + ic('search', 18) + '</div><div class="ga-tiles">' + [['jeans', 'ملابس'], ['sofa', 'أثاث'], ['box', 'كرتون'], ['tubs', 'بلاستيك']].map(x => '<span>' + x[1] + tileImg(x[0]) + '</span>').join('') + '</div></div></div>' },
   price: { n: 'السعر حسب الكمية', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.p[0], { w: 500 }) + '</span><div class="ga-p"><b>190 ج.م للقطعة</b>' + gaTiers(2) + '</div></div>' },
-  trust: { n: 'شارة التوثيق', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.inside, { w: 500 }) + '<span class="ga-play">' + ic('play', 22) + '</span></span><div class="ga-p">' + ['فيديو من جوه المصنع', 'بطاقة صاحب المصنع', 'الموقع على الخريطة'].map(x => '<div class="ga-row"><span class="ga-ok">' + ic('check', 18) + '</span><span>' + x + '</span></div>').join('') + '</div></div>' }
+  trust: { n: 'شارة التوثيق', h: () => '<div class="ga-c"><span class="ga-cover">' + pic(GUIDE_PIC.inside, { w: 500 }) + '<span class="ga-play">' + ic('play', 22) + '</span></span><div class="ga-p">' + ['ورق رسمي للشارة الدهبي', 'أو فيديو 20 ثانية حي + GPS', 'أو صفحة 10K+ (غير موثّق)'].map(x => '<div class="ga-row"><span class="ga-ok">' + ic('check', 18) + '</span><span>' + x + '</span></div>').join('') + '</div></div>' }
 };
 /* a slide's picture: one of the ready ones, or a photo the admin uploaded */
 const guideArt = s => '<div class="ga" aria-hidden="true">' + (s.img ? '<img src="' + s.img + '" alt="">' : GUIDE_ART[s.art] ? GUIDE_ART[s.art].h() : '') + '</div>';
@@ -2647,7 +2669,7 @@ function seedAUI() { return { v: 3, logged: false, page: 'dash', x: null, tab: {
 function loadAUI() {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(AUI_KEY) || 'null'); } catch (e) { s = null; }
-  S = (s && s.v === 3) ? s : seedAUI(); S.modal = null; S.toast = null; S.idOpen = {}; S.playing = null;
+  S = (s && s.v === 3) ? s : seedAUI(); S.modal = null; S.toast = null; S.idOpen = {}; S.nidOk = {}; S.pageOk = {}; S.playing = null;
 }
 function saveAUI() { try { localStorage.setItem(AUI_KEY, JSON.stringify(Object.assign({}, S, { modal: null, toast: null }))); } catch (e) { /* ignore */ } }
 const ME = { n: 'دينا', r: 'admin' };
@@ -2694,7 +2716,7 @@ const NAV = [
 /* ---------- queues ---------- */
 const qVerify = () => D.factories.filter(f => f.status === 'pending').sort((a, b) => (b.idMatch ? 1 : 0) - (a.idMatch ? 1 : 0) || a.submitted - b.submitted);
 const qPapers = () => D.factories.filter(f => f.l2 === 'pending');
-const qProducts = () => D.products.filter(p => p.status === 'review').sort((a, b) => (a.submitted || 0) - (b.submitted || 0));
+const qProducts = () => D.products.filter(p => p.status === 'review' || p.pendingEdit).sort((a, b) => ((a.pendingEdit && a.pendingEdit.submitted) || a.submitted || 0) - ((b.pendingEdit && b.pendingEdit.submitted) || b.submitted || 0));
 const qReviews = () => D.reviews.filter(r => r.status === 'pending');
 const qReports = () => D.reports.filter(r => r.status === 'open');
 const qPlans = () => D.planReqs.filter(r => r.status === 'pending');
@@ -2770,7 +2792,7 @@ function pill(t, c) { return '<span class="pill ' + c + '">' + t + '</span>'; }
 function facCell(f) { return '<span class="fcell">' + logoOf(f, 36) + '<span><b>' + esc(f.name) + '</b><small>' + esc(SEC(f.sector).short + ' · ' + (f.zone ? f.zone + '، ' : '') + f.gov) + '</small></span></span>'; }
 function empty(icon, t, s) { return '<div class="empty">' + ic(icon, 32) + '<b>' + t + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</div>'; }
 function back(label, page) { return '<button type="button" class="back" data-a="nav" data-x="' + page + '">' + ic('back', 18) + label + '</button>'; }
-const statusPill = f => ({ official: pill('مسجّل رسميًا', 'gold'), verified: pill('موثّق', 'ok'), pending: pill('قيد الانتظار', 'wait'), rejected: pill('مرفوض', 'bad'), suspended: pill('موقوف', 'bad') }[f.status] || '');
+const statusPill = f => ({ official: pill('مسجّل رسميًا', 'gold'), verified: pill('موثّق', 'ok'), unverified: pill('غير موثّق', 'mute'), draft: pill('مسودة', 'mute'), pending: pill('قيد الانتظار', 'wait'), rejected: pill('مرفوض', 'bad'), suspended: pill('موقوف', 'bad') }[f.status] || '');
 
 /* ---------- login ---------- */
 function loginHtml() {
@@ -2785,7 +2807,7 @@ A.logout = () => { S.logged = false; };
 /* ---------- dashboard ---------- */
 PAGES.dash = () => {
   const c = counts(), st = D.stats;
-  const liveN = D.factories.filter(isLive).length;
+  const liveN = D.factories.filter(isVerified).length;
   const cards = [
     ['verify', 'مصانع بانتظار التوثيق', qVerify().length + qPapers().length, 'shield', qVerify().some(f => f.idMatch) ? 'يوجد تنبيه بشأن رقم قومي' : ''],
     ['products', 'منتجات بانتظار المراجعة', c.products, 'box', qBatches().length ? 'ملفات Excel: ' + qBatches().length : ''],
@@ -2816,8 +2838,9 @@ PAGES.verify = x => {
   let body;
   if (t === 'queue') {
     const list = qVerify();
-    body = list.length ? '<table class="tbl click"><thead><tr><th>المصنع</th><th>صاحب المصنع</th><th>تاريخ التقديم</th><th>ملاحظات</th><th></th></tr></thead><tbody>' + list.map(f =>
-      '<tr data-a="openVerify" data-x="' + f.id + '" tabindex="0"><td>' + facCell(f) + '</td><td>' + esc(f.ownerName || '—') + '</td><td class="nowrap">' + ago(f.submitted) + '</td><td>' +
+    const pLabel = f => f.path === 'papers' ? pill('ورق رسمي (A)', 'gold') : f.path === 'page' ? pill('صفحة 10K+ (C)', 'mute') : pill('فيديو 20 ث (B)', 'ok');
+    body = list.length ? '<table class="tbl click"><thead><tr><th>المصنع</th><th>المسار</th><th>صاحب المصنع</th><th>تاريخ التقديم</th><th>ملاحظات</th><th></th></tr></thead><tbody>' + list.map(f =>
+      '<tr data-a="openVerify" data-x="' + f.id + '" tabindex="0"><td>' + facCell(f) + '</td><td class="nowrap">' + pLabel(f) + '</td><td>' + esc(f.ownerName || '—') + '</td><td class="nowrap">' + ago(f.submitted) + '</td><td>' +
       (f.idMatch ? pill(ic('alert', 13) + ' رقم قومي مرتبط بحساب موقوف', 'bad') + ' ' : '') + (f.resubmit ? pill('إعادة تقديم', 'wait') : '') + (!f.idMatch && !f.resubmit ? '<span class="muted">—</span>' : '') +
       '</td><td><span class="link">مراجعة ' + ic('fwd', 16) + '</span></td></tr>').join('') + '</tbody></table>' : empty('check', 'لا توجد مصانع بانتظار التوثيق', 'لا توجد طلبات حاليًا.');
   } else if (t === 'papers') {
@@ -2833,7 +2856,7 @@ PAGES.verify = x => {
     }).join('') + '</tbody></table>' : empty('layers', 'لا توجد طلبات قطاعات', 'تظهر هنا طلبات المصانع الموثّقة لإضافة قطاع إنتاج آخر.');
   } else {
     const list = D.factories.filter(f => f.status !== 'pending').sort((a, b) => b.since - a.since).slice(0, 12);
-    body = '<table class="tbl"><thead><tr><th>المصنع</th><th>الحالة</th><th>الفيديو</th><th>عضو منذ</th></tr></thead><tbody>' + list.map(f => '<tr><td>' + facCell(f) + '</td><td>' + statusPill(f) + '</td><td class="nowrap">' + dateText(f.videoAt) + '</td><td class="nowrap">' + dateText(f.since) + '</td></tr>').join('') + '</tbody></table>';
+    body = '<table class="tbl"><thead><tr><th>المصنع</th><th>الحالة</th><th>المسار / التوثيق</th><th>عضو منذ</th></tr></thead><tbody>' + list.map(f => '<tr><td>' + facCell(f) + '</td><td>' + statusPill(f) + '</td><td class="nowrap">' + (f.path === 'papers' || (f.papers && f.papers.length) ? 'أوراق رسمية' : f.path === 'page' ? 'صفحة بيزنس' : f.videoAt ? dateText(f.videoAt) : '—') + '</td><td class="nowrap">' + dateText(f.since) + '</td></tr>').join('') + '</tbody></table>';
   }
   return head('توثيق المصانع', '') +
     tabs('verify', [['queue', 'قيد الانتظار', qVerify().length], ['papers', 'أوراق رسمية', qPapers().length], ['sectors', 'قطاعات إضافية', qSectors().length], ['done', 'تمت مراجعتها']]) + '<section class="panel flush">' + body + '</section>';
@@ -2876,19 +2899,31 @@ function verifyDetail(f) {
   const idShown = S.idOpen[f.id];
   const playing = S.playing === f.id;
   const pending = f.status === 'pending', l2 = f.l2 === 'pending';
+  const fPath = f.path || (f.papers && f.papers.length && !f.videoAt ? 'papers' : f.pageUrl && !f.videoAt ? 'page' : 'video');
   const pv = paperState(f);
+  const canApprove = fPath === 'papers' ? (pv.done && pv.ok.length > 0) : fPath === 'page' ? !!S.pageOk[f.id] : !!S.nidOk[f.id];
+  const approveTxt = fPath === 'papers' ? ' اعتماد الشارة الذهبية' : fPath === 'page' ? ' قبول كمصنع غير موثّق' : ' توثيق المصنع';
+  const acts = l2 ? paperActs(f, pv) : pending
+    ? '<button type="button" class="btn outline danger" data-a="rejectF" data-x="' + f.id + '">' + ic('close', 18) + ' رفض</button><button type="button" class="btn ' + (fPath === 'papers' ? 'gold' : 'primary') + '" data-a="approveF" data-x="' + f.id + '"' + (canApprove ? '' : ' disabled') + '>' + ic('check', 18) + approveTxt + '</button>'
+    : statusPill(f);
+  const videoCard = f.videoAt ? '<section class="panel"><div class="ph"><h2>' + ic('video', 20) + ' فيديو 20 ثانية حي (مسار B)</h2><span class="muted">0:20 · ' + ago(f.videoAt) + '</span></div><button type="button" class="video' + (playing ? ' playing' : '') + '" data-a="play" data-x="' + f.id + '" aria-label="تشغيل الفيديو">' + pic(f.cover, { w: 900, sector: f.sector, cls: 'cover' }) +
+    (playing ? '<span class="vprog"><i></i></span><span class="vtime">0:08 / 0:20</span>' : '<span class="play">' + ic('play', 30) + '</span>') + '</button>' +
+    '<ul class="checks"><li>' + ic('check', 16) + ' الموقع وقت التصوير داخل حدود المصنع</li><li>' + ic('check', 16) + ' صُوّر مباشرة من كاميرا التطبيق (ممنوع الاستوديو)</li></ul></section>' : '';
+  const idPanel = fPath === 'video' ? '<section class="panel"><div class="ph"><h2>' + ic('card', 20) + ' بطاقة صاحب المصنع والرقم القومي</h2>' + (idShown && !['verified', 'official'].includes(f.status) ? '<button type="button" class="link" data-a="hideId" data-x="' + f.id + '">' + ic('eyeoff', 16) + ' إخفاء</button>' : '') + '</div>' +
+    (['verified', 'official'].includes(f.status) ? '<div class="idlock">' + ic('check', 30) + '<b>حُذفت صورة البطاقة بعد التوثيق</b><span>يُحفظ الرقم القومي مشفّرًا (HMAC) لمطابقته مع الحسابات الموقوفة فقط.</span></div>'
+      : idShown ? idCard(f, phone) : '<div class="idlock">' + ic('lock', 30) + '<b>البطاقة محمية</b><span>يُسجَّل كل اطلاع باسم الموظف في سجل العمليات، وتُحذف الصورة تلقائيًا بعد التوثيق.</span><button type="button" class="btn outline" data-a="showId" data-x="' + f.id + '">' + ic('eye', 18) + ' عرض البطاقة</button></div>') +
+    (pending ? '<div class="nid-check"><div class="nid-typed"><span>الرقم القومي الذي كتبه صاحب المصنع:</span><b dir="ltr">' + esc(f.nid || '—') + '</b></div>' +
+      '<label class="cbx"><input type="checkbox" data-c="toggleNidOk" data-x="' + f.id + '"' + (S.nidOk[f.id] ? ' checked' : '') + '><span>طابقت الرقم القومي المكتوب مع صورة البطاقة</span></label></div>' : '') + '</section>' : '';
+  const pagePanel = fPath === 'page' ? '<section class="panel"><div class="ph"><h2>' + ic('link', 20) + ' صفحة البيزنس وإثبات الملكية (مسار C)</h2>' + pill('يظهر: غير موثّق', 'mute') + '</div>' +
+    '<dl class="kv">' + kv('رابط الصفحة', '<span dir="ltr">' + esc(f.pageUrl || '—') + '</span>', true) + kv('عدد المتابعين', num(f.pageFollowers || 0) + ' متابع') +
+    kv('طريقة إثبات الملكية', f.pageProof === 'phone' ? 'مطابقة رقم الموبايل (OTP): ' + phone : 'كود تحقق: ' + (f.pageCode || 'IDX-4829')) + '</dl>' +
+    (pending ? '<label class="cbx confirm-box"><input type="checkbox" data-c="togglePageOk" data-x="' + f.id + '"' + (S.pageOk[f.id] ? ' checked' : '') + '><span>تأكدت أن الصفحة نشطة (10K+) وأن الملكية مطابقة</span></label>' : '') + '</section>' : '';
   return back('قائمة التوثيق', 'verify') +
-    head(esc(f.name), (l2 ? 'تاريخ إرسال الأوراق: ' + ago(f.l2at) : 'تاريخ التقديم ' + ago(f.submitted || f.since)) + (f.ownerName ? ' · ' + esc(f.ownerName) : ''), l2 ? paperActs(f, pv) : pending ? '<button type="button" class="btn outline danger" data-a="rejectF" data-x="' + f.id + '">' + ic('close', 18) + ' رفض</button><button type="button" class="btn primary" data-a="approveF" data-x="' + f.id + '">' + ic('check', 18) + (pv.done && pv.ok.length ? ' توثيق + مسجّل رسميًا' : ' توثيق المصنع') + '</button>' : statusPill(f)) +
+    head(esc(f.name), (l2 ? 'تاريخ إرسال الأوراق: ' + ago(f.l2at) : 'تاريخ التقديم ' + ago(f.submitted || f.since)) + (f.ownerName ? ' · ' + esc(f.ownerName) : '') + ' · ' + (fPath === 'papers' ? 'مسار A: ورق رسمي' : fPath === 'page' ? 'مسار C: صفحة بيزنس' : 'مسار B: فيديو 20 ثانية'), acts) +
     (f.idMatch ? '<div class="alert-red" role="alert">' + ic('alert', 24) + '<div><b>تنبيه: هذا الرقم القومي مسجّل على حساب موقوف</b><p>الحساب: <b>' + esc(f.idMatch.name) + '</b> · تاريخ الإيقاف: ' + esc(f.idMatch.when) + '</p><p>السبب: ' + esc(f.idMatch.why) + '</p><small>يُرجى التحقق بعناية قبل اتخاذ القرار، فالنظام لا يرفض الطلبات تلقائيًا.</small></div></div>' : '') +
     (f.resubmit ? '<div class="alert-amber">' + ic('info', 20) + '<span>إعادة تقديم. سبب الرفض السابق: ' + esc(f.resubmit) + '</span></div>' : '') +
-    papersPanel(f, pv) +
-    '<div class="vgrid">' +
-    '<section class="panel"><div class="ph"><h2>' + ic('video', 20) + ' فيديو المصنع</h2><span class="muted">2:10 دقيقة · ' + ago(f.videoAt) + '</span></div><button type="button" class="video' + (playing ? ' playing' : '') + '" data-a="play" data-x="' + f.id + '" aria-label="تشغيل الفيديو">' + pic(f.cover, { w: 900, sector: f.sector, cls: 'cover' }) +
-    (playing ? '<span class="vprog"><i></i></span><span class="vtime">0:42 / 2:10</span>' : '<span class="play">' + ic('play', 30) + '</span>') + '</button>' +
-    '<ul class="checks"><li>' + ic('check', 16) + ' الموقع وقت التصوير داخل حدود المصنع</li><li>' + ic('check', 16) + ' صُوّر من الهاتف مباشرة</li></ul></section>' +
-    '<section class="panel"><div class="ph"><h2>' + ic('card', 20) + ' بطاقة صاحب المصنع</h2>' + (idShown && !['verified', 'official'].includes(f.status) ? '<button type="button" class="link" data-a="hideId" data-x="' + f.id + '">' + ic('eyeoff', 16) + ' إخفاء</button>' : '') + '</div>' +
-    (['verified', 'official'].includes(f.status) ? '<div class="idlock">' + ic('check', 30) + '<b>حُذفت صورة البطاقة بعد التوثيق</b><span>يُحفظ الرقم القومي مشفّرًا لمطابقته مع الحسابات الموقوفة فقط.</span></div>'
-      : idShown ? idCard(f, phone) : '<div class="idlock">' + ic('lock', 30) + '<b>البطاقة محمية</b><span>يُسجَّل كل اطلاع باسم الموظف في سجل العمليات، وتُحذف الصورة تلقائيًا بعد التوثيق.</span><button type="button" class="btn outline" data-a="showId" data-x="' + f.id + '">' + ic('eye', 18) + ' عرض البطاقة</button></div>') + '</section>' +
+    papersPanel(f, pv) + pagePanel +
+    '<div class="vgrid">' + videoCard + idPanel +
     '<section class="panel"><div class="ph"><h2>' + ic('pin', 20) + ' الموقع</h2><span class="ok-t">' + esc(f.gpsNote || 'الموقع مطابق للعنوان') + '</span></div><div class="map">' + '<span class="mp">' + ic('pin', 34) + '</span><span class="ml">' + esc(f.addr) + '</span></div></section>' +
     '<section class="panel"><div class="ph"><h2>' + ic('factory', 20) + ' بيانات المصنع</h2></div><dl class="kv">' +
     kv('القطاع', SEC(f.sector).name) + kv('المحافظة', f.gov) + kv('المنطقة الصناعية', f.zone || '—') + kv('العنوان', f.addr) + kv('سنة التأسيس', f.founded) + kv('الطاقة الإنتاجية', f.capacity || '—') + kv('عدد العمال', f.workers || '—') + kv('هاتف صاحب المصنع', '<span dir="ltr">' + esc(phone) + '</span>', true) +
@@ -2953,13 +2988,23 @@ function idCard(f, phone) {
 A.play = el => { S.playing = S.playing === el.dataset.x ? null : el.dataset.x; };
 A.showId = el => { const f = F(el.dataset.x); S.idOpen[f.id] = true; logAct(ME.n, 'الاطلاع على بطاقة "' + f.name + '"'); };
 A.hideId = el => { S.idOpen[el.dataset.x] = false; };
+A.toggleNidOk = el => { S.nidOk[el.dataset.x] = el.checked; };
+A.togglePageOk = el => { S.pageOk[el.dataset.x] = el.checked; };
 A.approveF = el => {
-  const f = F(el.dataset.x), pv = paperState(f), gold = pv.done && pv.ok.length > 0;
-  f.status = gold ? 'official' : 'verified'; delete f.resubmit; f.since = f.since || Date.now();
+  const f = F(el.dataset.x), pv = paperState(f);
+  const fPath = f.path || (f.papers && f.papers.length && !f.videoAt ? 'papers' : f.pageUrl && !f.videoAt ? 'page' : 'video');
+  if (fPath === 'page') {
+    f.status = 'unverified'; delete f.resubmit; f.since = f.since || Date.now();
+    notifyFactory(f.id, 'مصنعك ظهر للمشترين كـ «غير موثّق». تقدر توثّق بورق رسمي أو فيديو 20 ثانية في أي وقت.', ['verify']);
+    logAct(ME.n, 'قبول "' + f.name + '" كمصنع غير موثّق (مسار C: صفحة بيزنس)');
+    S.x = null; toast('تم قبول المصنع كـ "غير موثّق"'); return;
+  }
+  const gold = pv.done && pv.ok.length > 0;
+  f.status = gold ? 'official' : 'verified'; delete f.resubmit; delete f.nid; f.since = f.since || Date.now();
   if (pv.done) closePapers(f, pv);
   else if (pv.list.length) { f.l2 = 'pending'; f.l2files = pv.list; f.l2at = f.submitted || Date.now(); f.papers = []; }
   notifyFactory(f.id, (gold ? 'مبروك! مصنعك اتوثّق وخد الشارة الدهبي' : 'مبروك! مصنعك اتوثّق وبقى ظاهر للمشترين') + (pv.done && pv.bad.length ? '. ' + appSays(badText(pv)) : ''), ['verify']);
-  logAct(ME.n, 'توثيق "' + f.name + '"' + (gold ? ' كمصنع مسجّل رسميًا' : ''));
+  logAct(ME.n, 'توثيق "' + f.name + '"' + (gold ? ' كمصنع مسجّل رسميًا (مسار A)' : ' (مسار B)'));
   S.x = null; toast(f.l2 === 'pending' ? 'تم توثيق المصنع، وأوراقه بانتظار المراجعة في "أوراق رسمية"' : 'تم توثيق المصنع');
 };
 A.rejectF = el => { S.modal = { t: 'reject', kind: 'factory', id: el.dataset.x, picks: [], note: '' }; };
@@ -2996,8 +3041,10 @@ A.confirmReject = () => {
     const f = F(m.id); f.status = 'rejected'; f.rejectReason = why; f.rejectWhat = [...new Set(m.picks.map(r => REJECT_PART[r]).filter(Boolean))];
     notifyFactory(f.id, 'محتاجين تعديل بسيط في بيانات مصنعك: ' + appSays(why), ['verify']); logAct(ME.n, 'رفض توثيق "' + f.name + '"'); S.x = null;
   } else {
-    const p = P(m.id); p.status = 'rejected'; p.reason = why;
-    notifyFactory(p.f, 'منتج "' + p.name + '" محتاج تعديل', ['product-edit', p.id]); logAct(ME.n, 'رفض منتج "' + p.name + '"'); S.x = null;
+    const p = P(m.id);
+    if (p.pendingEdit) { p.editRejected = why; delete p.pendingEdit; notifyFactory(p.f, 'التعديل على "' + p.name + '" محتاج تعديل والنسخة القديمة لسه ظاهرة', ['products']); logAct(ME.n, 'رفض تعديل منتج "' + p.name + '" (بقيت النسخة القديمة ظاهرة)'); }
+    else { p.status = 'rejected'; p.reason = why; notifyFactory(p.f, 'منتج "' + p.name + '" محتاج تعديل', ['product-edit', p.id]); logAct(ME.n, 'رفض منتج "' + p.name + '"'); }
+    S.x = null;
   }
   S.modal = null; toast('تم إرسال الرفض');
 };
@@ -3006,7 +3053,7 @@ A.confirmReject = () => {
 function productsHead() {
   const all = qProducts();
   return head('مراجعة المنتجات', '', '<button type="button" class="btn outline" data-a="bkBlank">' + ic('download', 18) + ' نموذج فارغ للمصنع</button><button type="button" class="btn primary" data-a="bkNew">' + ic('upload', 18) + ' رفع ملف Excel</button>') +
-    tabs('products', [['new', 'منتجات جديدة', all.filter(p => !p.edit).length], ['edit', 'تعديلات', all.filter(p => p.edit).length], ['files', '<bdi>ملفات Excel</bdi>', qBatches().length]]);
+    tabs('products', [['new', 'منتجات جديدة', all.filter(p => !p.edit && !p.pendingEdit).length], ['edit', 'تعديلات', all.filter(p => p.edit || p.pendingEdit).length], ['files', '<bdi>ملفات Excel</bdi>', qBatches().length]]);
 }
 PAGES.products = x => {
   if (x && B(x)) return batchDetail(B(x));
@@ -3014,7 +3061,7 @@ PAGES.products = x => {
   if (tabOf('products', 'new') === 'files') return batchList();
   const t = tabOf('products', 'new');
   const all = qProducts();
-  const list = all.filter(p => t === 'new' ? !p.edit : p.edit);
+  const list = all.filter(p => t === 'new' ? (!p.edit && !p.pendingEdit) : (p.edit || p.pendingEdit));
   const body = list.length ? '<table class="tbl click"><thead><tr><th>المنتج</th><th>المصنع</th><th>القسم</th><th>تاريخ الإرسال</th><th></th></tr></thead><tbody>' + list.map(p => {
     const f = F(p.f), ti = typeInfo(p.type);
     return '<tr data-a="openProduct" data-x="' + p.id + '" tabindex="0"><td><span class="pcell">' + productPic(p, 'th', 160) + '<b>' + esc(p.name) + '</b></span></td><td>' + esc(f.name) + '<br><small class="muted">' + (isLive(f) ? (isTrusted(f) ? 'موثوق' : Math.min(f.approved, TRUST_N) + ' من ' + TRUST_N + ' منتجات') : 'المصنع قيد التوثيق') + '</small></td><td>' + esc(ti.c.name + ' › ' + ti.t.name) + '</td><td class="nowrap">' + ago(p.submitted || p.at) + '</td><td><span class="link">مراجعة ' + ic('fwd', 16) + '</span></td></tr>';
@@ -3029,10 +3076,12 @@ function productDetail(p) {
     const v = p.v[x.k];
     return kv(x.l, x.t === 'colors' ? '<span class="sw">' + v.map(c => '<i style="background:' + c + '"></i>').join('') + '</span> <small class="muted">' + v.map(c => COLOR_NAMES[c] || c).join('، ') + '</small>' : esc(Array.isArray(v) ? v.join('، ') : x.unit && String(v).indexOf(x.unit) < 0 ? v + ' ' + x.unit : v), true);
   }).join('');
-  const rev = p.status === 'review';
+  const pe = p.pendingEdit, isEdit = !!(p.edit || pe), rev = p.status === 'review' || !!pe;
+  const diffRows = (pe && pe.diff) || p.diff || [];
   return back('قائمة المنتجات', 'products') +
-    head(esc(p.name), esc(f.name) + ' · ' + esc(ti.s.name + ' › ' + ti.c.name + ' › ' + ti.t.name), rev ? '<button type="button" class="btn outline danger" data-a="rejectP" data-x="' + p.id + '">' + ic('close', 18) + ' رفض</button><button type="button" class="btn primary" data-a="approveP" data-x="' + p.id + '">' + ic('check', 18) + (p.edit ? ' الموافقة على التعديل' : ' موافقة ونشر') + '</button>' : '') +
-    (p.edit && p.diff && p.diff.length ? '<section class="panel"><div class="ph"><h2>' + ic('edit', 20) + ' التغييرات</h2></div><table class="tbl diff"><thead><tr><th>الخانة</th><th>قبل</th><th>بعد</th></tr></thead><tbody>' + p.diff.map(d => '<tr><td>' + esc(d[0]) + '</td><td class="old">' + esc(d[1]) + '</td><td class="new">' + esc(d[2]) + '</td></tr>').join('') + '</tbody></table></section>' : '') +
+    head(esc(p.name), esc(f.name) + ' · ' + esc(ti.s.name + ' › ' + ti.c.name + ' › ' + ti.t.name), rev ? '<button type="button" class="btn outline danger" data-a="rejectP" data-x="' + p.id + '">' + ic('close', 18) + ' رفض</button><button type="button" class="btn primary" data-a="approveP" data-x="' + p.id + '">' + ic('check', 18) + (isEdit ? ' الموافقة على التعديل' : ' موافقة ونشر') + '</button>' : '') +
+    (pe ? '<div class="alert-amber">' + ic('info', 20) + '<span>النسخة القديمة ما زالت ظاهرة للمشترين حتى اعتماد التعديل (قرار Q1).</span></div>' : '') +
+    (isEdit && diffRows.length ? '<section class="panel"><div class="ph"><h2>' + ic('edit', 20) + ' التغييرات</h2></div><table class="tbl diff"><thead><tr><th>الخانة</th><th>قبل</th><th>بعد</th></tr></thead><tbody>' + diffRows.map(d => '<tr><td>' + esc(d[0]) + '</td><td class="old">' + esc(d[1]) + '</td><td class="new">' + esc(d[2]) + '</td></tr>').join('') + '</tbody></table></section>' : '') +
     '<div class="vgrid"><section class="panel"><div class="ph"><h2>' + ic('image', 20) + ' الصور (' + p.img.length + ')</h2></div><div class="gal">' + p.img.map(im => pic(im, { w: 500, sector: ti.s.id })).join('') + '</div></section>' +
     '<section class="panel"><div class="ph"><h2>' + ic('tag', 20) + ' السعر والكمية</h2></div><dl class="kv">' + (p.code ? kv('كود المنتج', '<bdi>' + esc(p.code) + '</bdi>', true) : '') + kv('وحدة البيع', UNIT_NAMES[p.unit]) + kv('الحد الأدنى للطلب', qtyText(p.unit, p.moq)) +
     kv(priceLabel(p.unit), p.t ? p.t.map(t => 'من ' + num(t[0]) + ': ' + money(t[1])).join(' · ') : 'السعر عند الطلب') + kv('نظام الإنتاج', MODES[p.mode].l) + kv('مدة التنفيذ', p.lead) + kv('العيّنات', SAMPLE_NAMES[p.sample]) + '</dl></section>' +
@@ -3041,13 +3090,16 @@ function productDetail(p) {
 }
 A.approveP = el => {
   const p = P(el.dataset.x), f = F(p.f);
-  const wasEdit = p.edit;
+  const wasEdit = !!(p.edit || p.pendingEdit);
+  if (p.pendingEdit) { Object.assign(p, p.pendingEdit.data); delete p.pendingEdit; delete p.editRejected; }
   p.status = 'published'; delete p.submitted; delete p.edit; delete p.diff;
-  if (!wasEdit) { f.approved++; p.at = Date.now(); notifyFollowers(p); }
+  const ver = isVerified(f);
+  if (!wasEdit && ver) { f.approved++; p.at = Date.now(); notifyFollowers(p); }
+  else if (!wasEdit) { p.at = Date.now(); notifyFollowers(p); }
   notifyFactory(f.id, wasEdit ? 'التعديل على "' + p.name + '" اتنشر' : 'منتج "' + p.name + '" اتنشر', ['products']);
-  if (!wasEdit && f.approved === TRUST_N) notifyFactory(f.id, 'مبروك! من دلوقتي منتجاتك الجديدة هتتنشر على طول', ['products']);
+  if (!wasEdit && ver && f.approved === TRUST_N) notifyFactory(f.id, 'مبروك! من دلوقتي منتجاتك الجديدة هتتنشر على طول', ['products']);
   logAct(ME.n, 'الموافقة على ' + (wasEdit ? 'تعديل ' : '') + 'منتج "' + p.name + '"');
-  S.x = null; toast(f.approved === TRUST_N && !wasEdit ? 'تم نشر المنتج، وأصبح المصنع موثوقًا' : 'تم نشر المنتج');
+  S.x = null; toast(ver && f.approved === TRUST_N && !wasEdit ? 'تم نشر المنتج، وأصبح المصنع موثوقًا' : 'تم نشر المنتج');
 };
 A.rejectP = el => { S.modal = { t: 'reject', kind: 'product', id: el.dataset.x, picks: [], note: '' }; };
 
